@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c0g17nlbhw34b"]
+
+[ext_resource type="Script" uid="uid://deiqyg2aw17mh" path="res://components/flashback.gd" id="1_nijsq"]
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="2_xnv20"]
+[ext_resource type="PackedScene" uid="uid://cxarnsiv8tkbt" path="res://entities/player.tscn" id="3_u7q7u"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="4_trqyb"]
+[ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/parol.dialogue" id="5_nl3l2"]
+[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloon_cold.tscn" id="6_h4n0s"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloon_warm.tscn" id="7_kte75"]
+
+[sub_resource type="Environment" id="Environment_trqyb"]
+ambient_light_color = Color(0.6925882, 0.34103286, 0.26228532, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7q7u"]
+
+[node name="ParolFlashback" type="Node3D" unique_id=2119407484]
+script = ExtResource("1_nijsq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=215404239]
+environment = SubResource("Environment_trqyb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1841950589]
+transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.26991037, 0.7986542, -0.840901, 0.23906232, -0.48552525, 0, 5.8405437, -7.6867056)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=350546276]
+transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.26991037, 0.7986542, -0.840901, 0.23906232, -0.48552525, 0, 5.8405437, -7.6867056)
+
+[node name="House" type="CSGCombiner3D" parent="." unique_id=1339366496]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="House" unique_id=1962210647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010510534, -0.29760742)
+size = Vector3(8, 0.15, 8.595215)
+
+[node name="Roof" type="CSGBox3D" parent="House" unique_id=256003658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029814959, 3.1717386, -0.28274775)
+size = Vector3(8.096191, 0.15, 8.62286)
+
+[node name="WallBack" type="CSGBox3D" parent="House" unique_id=234180919]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.061706543, 1.6100461, 3.9511285)
+size = Vector3(8.03186, 0.15, 3.1767578)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="House/WallBack" unique_id=2064579384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9997722, -0.020512342, -1.1006917)
+operation = 2
+size = Vector3(1, 0.2, 0.28076172)
+
+[node name="WallRight" type="CSGBox3D" parent="House" unique_id=1320780401]
+transform = Transform3D(-4.371139e-08, 1, 3.821371e-15, -4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, 4.371139e-08, -3.9878902, 1.5640867, -0.27585936)
+size = Vector3(8.595047, 0.15, 3.0848389)
+
+[node name="WallLeft" type="CSGBox3D" parent="House" unique_id=141032158]
+transform = Transform3D(-4.371139e-08, 1, 3.821371e-15, -4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, 4.371139e-08, 3.9412162, 1.6303098, -0.2848401)
+size = Vector3(8.615082, 0.15, 3.2172852)
+
+[node name="WallFront" type="CSGBox3D" parent="House" unique_id=1183472413]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.002319336, 1.6439817, -4.535989)
+size = Vector3(8.032959, 0.15, 3.244629)
+
+[node name="Door" type="CSGBox3D" parent="House/WallFront" unique_id=1417564049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5440218, 0, 0.3774866)
+operation = 2
+size = Vector3(0.9, 0.15, 2.1)
+
+[node name="Cutout" type="CSGBox3D" parent="House" unique_id=1855102127]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.304912, 1.5216672, -1.306437)
+size = Vector3(3.5626495, 0.15, 3)
+
+[node name="Cutout3" type="CSGBox3D" parent="House" unique_id=1584140141]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -1.2774531, 1.5216672, 2.9423332)
+size = Vector3(1.988, 0.15, 3)
+
+[node name="Cutout2" type="CSGBox3D" parent="House" unique_id=1464622227]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.02699542, 1.5216672, 1.947607)
+size = Vector3(8.067114, 0.15, 3)
+
+[node name="Door1" type="CSGBox3D" parent="House/Cutout2" unique_id=1316712269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2690637, 0.02192092, 0.46265507)
+operation = 2
+size = Vector3(0.9, 0.2, 1.936)
+
+[node name="Door2" type="CSGBox3D" parent="House/Cutout2" unique_id=312565659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6845906, 0.021921039, 0.46265507)
+operation = 2
+size = Vector3(0.9, 0.2, 1.936)
+
+[node name="ExitCube" type="StaticBody3D" parent="." unique_id=15971199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0227795, 0.9908749, 0)
+script = ExtResource("2_xnv20")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitCube" unique_id=661055642]
+shape = SubResource("BoxShape3D_u7q7u")
+debug_color = Color(0.64552623, 0.50819653, 0.34397018, 0.41960785)
+
+[node name="Player" parent="." unique_id=1661544216 instance=ExtResource("3_u7q7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82490814, 0)
+
+[node name="Intro" type="Node" parent="." unique_id=125278525]
+script = ExtResource("4_trqyb")
+dialogue = ExtResource("5_nl3l2")
+balloon_scene = ExtResource("6_h4n0s")
+auto_start = true
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"
+
+[node name="Outro" type="Node" parent="." unique_id=380679627]
+script = ExtResource("4_trqyb")
+dialogue = ExtResource("5_nl3l2")
+title = "finish"
+balloon_scene = ExtResource("7_kte75")
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"
+
+[connection signal="interacted" from="ExitCube" to="." method="complete"]
+[connection signal="finished" from="Outro" to="." method="complete"]

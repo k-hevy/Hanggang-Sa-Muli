@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cddp8my2jh6s0"]
+
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_20dn6"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="2_febdw"]
+[ext_resource type="Resource" uid="uid://bhqnxkrkq5ktu" path="res://data/dialogue/opening.dialogue" id="3_5kkob"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloon_warm.tscn" id="4_febdw"]
+[ext_resource type="Script" uid="uid://chrkju84swvr5" path="res://components/pick_up.gd" id="5_febdw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1276g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_43ukr"]
+
+[node name="Mistletoe" type="StaticBody3D" unique_id=1322469987]
+script = ExtResource("1_20dn6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=581247560]
+shape = SubResource("BoxShape3D_1276g")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=1965376373]
+mesh = SubResource("BoxMesh_43ukr")
+
+[node name="DialogueTriger" type="Node" parent="." unique_id=1344066988]
+script = ExtResource("2_febdw")
+dialogue = ExtResource("3_5kkob")
+title = "mistletoe"
+balloon_scene = ExtResource("4_febdw")
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"
+
+[node name="Pickup" type="Node" parent="." unique_id=65011971 node_paths=PackedStringArray("interactable", "visual", "dialogue")]
+script = ExtResource("5_febdw")
+interactable = NodePath("..")
+visual = NodePath("..")
+flag = &"mistletoe"
+dialogue = NodePath("../DialogueTriger")
+metadata/_custom_type_script = "uid://chrkju84swvr5"

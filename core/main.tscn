@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://oxd10it6fm0x"]
+
+[ext_resource type="PackedScene" uid="uid://cxarnsiv8tkbt" path="res://entities/player.tscn" id="1_xiose"]
+[ext_resource type="PackedScene" uid="uid://cddp8my2jh6s0" path="res://entities/props/mistletoe.tscn" id="3_kagtj"]
+[ext_resource type="PackedScene" uid="uid://u4n57wj3jbh7" path="res://entities/props/parol.tscn" id="4_xa854"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="5_cus2n"]
+[ext_resource type="Resource" uid="uid://bhqnxkrkq5ktu" path="res://data/dialogue/opening.dialogue" id="6_brq4u"]
+[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloon_cold.tscn" id="7_jsmgm"]
+
+[sub_resource type="Environment" id="Environment_xiose"]
+
+[node name="Main" type="Node3D" unique_id=1060209654]
+
+[node name="Game" type="Node3D" parent="." unique_id=1180771778]
+
+[node name="House" type="CSGCombiner3D" parent="Game" unique_id=2050383605]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Game/House" unique_id=902854880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.010510534, -0.29760742)
+size = Vector3(8, 0.15, 8.595215)
+
+[node name="Roof" type="CSGBox3D" parent="Game/House" unique_id=1107158299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029814959, 3.1717386, -0.28274775)
+size = Vector3(8.096191, 0.15, 8.62286)
+
+[node name="WallBack" type="CSGBox3D" parent="Game/House" unique_id=1159614972]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.061706543, 1.6100461, 3.9511285)
+size = Vector3(8.03186, 0.15, 3.1767578)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Game/House/WallBack" unique_id=1450858929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9997722, -0.020512342, -1.1006917)
+operation = 2
+size = Vector3(1, 0.2, 0.28076172)
+
+[node name="WallRight" type="CSGBox3D" parent="Game/House" unique_id=1438586720]
+transform = Transform3D(-4.371139e-08, 1, 3.821371e-15, -4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, 4.371139e-08, -3.9878902, 1.5640867, -0.27585936)
+size = Vector3(8.595047, 0.15, 3.0848389)
+
+[node name="WallLeft" type="CSGBox3D" parent="Game/House" unique_id=1614085068]
+transform = Transform3D(-4.371139e-08, 1, 3.821371e-15, -4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, 4.371139e-08, 3.9412162, 1.6303098, -0.2848401)
+size = Vector3(8.615082, 0.15, 3.2172852)
+
+[node name="WallFront" type="CSGBox3D" parent="Game/House" unique_id=350879127]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.002319336, 1.6439817, -4.535989)
+size = Vector3(8.032959, 0.15, 3.244629)
+
+[node name="Door" type="CSGBox3D" parent="Game/House/WallFront" unique_id=1182644669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5440218, 0, 0.3774866)
+operation = 2
+size = Vector3(0.9, 0.15, 2.1)
+
+[node name="Cutout" type="CSGBox3D" parent="Game/House" unique_id=2055161890]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.304912, 1.5216672, -1.306437)
+size = Vector3(3.5626495, 0.15, 3)
+
+[node name="Cutout3" type="CSGBox3D" parent="Game/House" unique_id=934189212]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -1.2774531, 1.5216672, 2.9423332)
+size = Vector3(1.988, 0.15, 3)
+
+[node name="Cutout2" type="CSGBox3D" parent="Game/House" unique_id=48750980]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.02699542, 1.5216672, 1.947607)
+size = Vector3(8.067114, 0.15, 3)
+
+[node name="Door1" type="CSGBox3D" parent="Game/House/Cutout2" unique_id=636094756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2690637, 0.02192092, 0.46265507)
+operation = 2
+size = Vector3(0.9, 0.2, 1.936)
+
+[node name="Door2" type="CSGBox3D" parent="Game/House/Cutout2" unique_id=313181252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6845906, 0.021921039, 0.46265507)
+operation = 2
+size = Vector3(0.9, 0.2, 1.936)
+
+[node name="Player" parent="Game" unique_id=12387003 instance=ExtResource("1_xiose")]
+transform = Transform3D(-0.99999475, 0, 0.003236614, 0, 1, 0, -0.003236614, 0, -0.99999475, 0, 1.6567955, -3.3751385)
+
+[node name="Parol" parent="Game" unique_id=929453876 instance=ExtResource("4_xa854")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7687044, 1.255767, 0.38898826)
+
+[node name="Mistletoe" parent="Game" unique_id=1322469987 instance=ExtResource("3_kagtj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3052692, 1.0415789, -2.9477544)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Game" unique_id=749093600]
+environment = SubResource("Environment_xiose")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Game" unique_id=1295517810]
+transform = Transform3D(-0.48979643, 0.22150533, 0.8432288, 0.87125057, 0.088892795, 0.48272207, 0.031968534, 0.97109914, -0.236526, 1.718471, 6.1915565, -3.1323204)
+
+[node name="DialogueTriger" type="Node" parent="." unique_id=981529725]
+script = ExtResource("5_cus2n")
+dialogue = ExtResource("6_brq4u")
+balloon_scene = ExtResource("7_jsmgm")
+auto_start = true
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"

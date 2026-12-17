@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://douu6qe3v5m1k"
+path="res://.godot/imported/parol.dialogue-331892183117c01e141b9adabf4f1820.tres"
+
+[deps]
+
+source_file="res://data/dialogue/parol.dialogue"
+dest_files=["res://.godot/imported/parol.dialogue-331892183117c01e141b9adabf4f1820.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxarnsiv8tkbt"]
+
+[ext_resource type="Script" uid="uid://wisfcqgok57m" path="res://entities/player.gd" id="1_b0kkn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u3f3p"]
+radius = 0.3
+height = 1.7
+
+[node name="Player" type="CharacterBody3D" unique_id=1661544216]
+script = ExtResource("1_b0kkn")
+
+[node name="Head" type="Node3D" parent="." unique_id=456531168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3104611, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2090004852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.097703576, 0)
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=6927849 groups=["player"]]
+target_position = Vector3(0, 0, -4)
+collide_with_areas = true
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=129567381]
+shape = SubResource("CapsuleShape3D_u3f3p")
+debug_color = Color(0.58851814, 0.47739553, 0.7197829, 0.41960785)

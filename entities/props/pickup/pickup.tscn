@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://4ppouv5nsqt7"]
+
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_kovgd"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="2_vasjn"]
+[ext_resource type="Script" uid="uid://chrkju84swvr5" path="res://components/pick_up.gd" id="3_kdh6h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3lw0m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1mu1e"]
+
+[node name="Pickup" type="StaticBody3D" unique_id=1749186721]
+script = ExtResource("1_kovgd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1006865552]
+shape = SubResource("BoxShape3D_3lw0m")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=1232356127]
+mesh = SubResource("BoxMesh_1mu1e")
+
+[node name="DialogueTrigger" type="Node" parent="." unique_id=71102791]
+script = ExtResource("2_vasjn")
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"
+
+[node name="PickupLogic" type="Node" parent="." unique_id=33676530 node_paths=PackedStringArray("interactable", "body", "visual", "dialogue")]
+script = ExtResource("3_kdh6h")
+interactable = NodePath("..")
+body = NodePath("..")
+visual = NodePath("../Visual")
+flag = &"mistletoe"
+dialogue = NodePath("../DialogueTrigger")
+metadata/_custom_type_script = "uid://chrkju84swvr5"
