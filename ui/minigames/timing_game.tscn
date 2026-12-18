@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://crwxqpx3hu3ew"]
+
+[ext_resource type="Script" uid="uid://0p8xg28b0r3n" path="res://ui/minigames/timing_game.gd" id="1_f713j"]
+
+[node name="TimingGame" type="Control" unique_id=1429845224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_f713j")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ktceen0mm1sm"]
 
-[ext_resource type="Script" uid="uid://bw6e0xa6w1ln6" path="res://ui/balloon.gd" id="1_aidg4"]
+[ext_resource type="Script" uid="uid://bw6e0xa6w1ln6" path="res://ui/balloons/balloon.gd" id="1_aidg4"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_p4a1t"]
 [ext_resource type="FontFile" uid="uid://bpcjfbrfm37j1" path="res://assets/fonts/EduQLDBeginner-VariableFont_wght.ttf" id="3_p4a1t"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_qmwb3"]

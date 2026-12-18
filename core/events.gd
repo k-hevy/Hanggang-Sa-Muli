@@ -6,4 +6,6 @@ signal task_completed(task_id: StringName)
 signal flashback_started(stage_id: int)
 signal flashback_finished(stage_id: int)
 signal dialogue_requested(line_id: StringName)
+signal prompt_changed(text: String)
+signal ending_triggered
 @warning_ignore_restore("unused_signal")

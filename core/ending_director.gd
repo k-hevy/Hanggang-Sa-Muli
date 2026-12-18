@@ -1,0 +1,60 @@
+extends Node
+class_name EndingDirector
+## Runs when the player uses the phone after all tasks are done.
+## Everything it touches is assigned in the inspector.
+
+@export var phone_prop: Interactable
+@export var phone_ui: PhoneUI
+@export var title_card: TitleCard
+@export var ending_camera: Camera3D   ## aim this at the empty chair in the editor
+
+@export var chat_lines: PackedStringArray = ["Nanay: Uuwi ka ba?"]
+@export var reply_text: String = "Opo, nandito ako. Punta kayo."
+@export var call_contact: String = "Nanay"
+@export var doorbell_delay: float = 1.5
+@export var hold_time: float = 4.0
+
+var _running := false
+
+
+func _ready() -> void:
+	phone_prop.interacted.connect(_on_phone_used)
+
+
+func _on_phone_used(_by: Node) -> void:
+	if _running or not GameState.has_flag(&"all_tasks_done"):
+		return
+	_running = true
+	Events.ending_triggered.emit()
+	await _run()
+
+
+func _run() -> void:
+	phone_ui.open()
+	await phone_ui.play_chat(chat_lines)
+	await phone_ui.ask_reply(reply_text)
+	await get_tree().create_timer(1.0).timeout
+	await phone_ui.offer_call(call_contact)
+	phone_ui.close()
+	_lock_player()
+
+	await get_tree().create_timer(doorbell_delay).timeout
+	Audio.play_sfx("doorbell")
+	await get_tree().create_timer(2.0).timeout
+
+	Audio.play_sfx("door_open")
+	GameState.set_flag(&"door_open")        # FlagToggles show the guests / hide the closed door
+	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
+		warmth.light_up()
+	await get_tree().create_timer(2.0).timeout
+
+	if ending_camera:
+		ending_camera.make_current()
+	await get_tree().create_timer(hold_time).timeout
+	await title_card.play()
+
+
+func _lock_player() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player:
+		player.can_move = false

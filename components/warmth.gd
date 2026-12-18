@@ -14,6 +14,7 @@ var is_lit: bool = false
 var _mat: StandardMaterial3D
 
 func _ready() -> void:
+	add_to_group(&"warmth")
 	if glow_mesh:
 		_mat = (glow_mesh.get_active_material(0) as StandardMaterial3D).duplicate()
 		glow_mesh.set_surface_override_material(0, _mat)

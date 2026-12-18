@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://omynleassfdm"]
+
+[ext_resource type="Script" uid="uid://pcrbps3nfvo1" path="res://ui/phone_ui/phone_ui.gd" id="1_j4e7s"]
+
+[node name="PhoneUi" type="CanvasLayer" unique_id=1524535276]
+layer = 10
+script = ExtResource("1_j4e7s")
+
+[node name="Phone" type="Panel" parent="." unique_id=819807342]
+custom_minimum_size = Vector2(360, 600)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Phone" unique_id=648292832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Phone/VBoxContainer" unique_id=190273020]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Phone/VBoxContainer" unique_id=1352396004]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Messages" type="VBoxContainer" parent="Phone/VBoxContainer/Scroll" unique_id=75086056]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReplyButton" type="Button" parent="Phone/VBoxContainer" unique_id=1679628072]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CallButton" type="Button" parent="Phone/VBoxContainer" unique_id=1533366335]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CallStatus" type="Label" parent="Phone/VBoxContainer" unique_id=545023213]
+unique_name_in_owner = true
+layout_mode = 2

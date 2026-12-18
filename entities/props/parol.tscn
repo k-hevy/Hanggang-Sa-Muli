@@ -1,25 +1,26 @@
 [gd_scene format=3 uid="uid://u4n57wj3jbh7"]
 
-[ext_resource type="Script" uid="uid://d06limrxgguhu" path="res://entities/props/parol.gd" id="1_jqigq"]
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_chwa3"]
 [ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_chwa3"]
 [ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_ngg0d"]
 [ext_resource type="PackedScene" uid="uid://c0g17nlbhw34b" path="res://levels/flashbacks/parol_flashback.tscn" id="4_chwa3"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
+[ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="5_ngg0d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cus2n"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1085x"]
 material = SubResource("StandardMaterial3D_cus2n")
 
-[node name="Parol" type="StaticBody3D" unique_id=929453876]
-script = ExtResource("1_jqigq")
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
-shape = SubResource("BoxShape3D_pvrhs")
+[node name="Parol" type="StaticBody3D" unique_id=929453876]
+script = ExtResource("1_chwa3")
 
 [node name="Visual" type="MeshInstance3D" parent="." unique_id=283184395]
 mesh = SubResource("BoxMesh_1085x")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
+shape = SubResource("BoxShape3D_pvrhs")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125066288]
 
@@ -31,9 +32,14 @@ metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
 
 [node name="Task" type="Node" parent="." unique_id=1206040571 node_paths=PackedStringArray("interactable", "warmth")]
 script = ExtResource("3_ngg0d")
-requires_flag = &"mistletoe"
-task_id = &"1"
+task_id = &"parol"
+stage_id = 3
+requires_flag = &"noche_buena_donew"
 interactable = NodePath("..")
 warmth = NodePath("../Warmth")
 flashback_scene = ExtResource("4_chwa3")
 metadata/_custom_type_script = "uid://c6ydbph0agvl8"
+
+[node name="FlagToggle" type="Node" parent="." unique_id=226420154]
+script = ExtResource("5_ngg0d")
+metadata/_custom_type_script = "uid://dmsqu7n3dvcud"

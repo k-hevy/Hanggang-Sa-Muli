@@ -7,8 +7,10 @@ extends CharacterBody3D
 @onready var head : Node3D = $Head
 @onready var ray : RayCast3D = $Head/Camera3D/InteractRay
 
+
 #Runtime variables
 var can_move : bool = true
+var _looked_at: Interactable
 
 
 func _ready() -> void:
@@ -26,6 +28,7 @@ func _process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
+	_update_prompt()
 
 
 func _try_interact() -> void:
@@ -71,3 +74,14 @@ func ensure_inputs() -> void:
 			var event := InputEventKey.new()
 			event.physical_keycode = keys[action]
 			InputMap.action_add_event(action, event)
+
+
+func _update_prompt() -> void:
+	var target: Interactable = null
+	if can_move and ray.is_colliding():
+		target = ray.get_collider() as Interactable
+		if target and not target.can_interact():
+			target = null
+	if target != _looked_at:
+		_looked_at = target
+		Events.prompt_changed.emit(target.prompt_text if target else "")

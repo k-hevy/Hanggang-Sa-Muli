@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dbdj6htuylsof"]
+
+[ext_resource type="Script" uid="uid://dy4y48chp7mxl" path="res://ui/prompt.gd" id="1_ujsk1"]
+
+[node name="Prompt" type="CanvasLayer" unique_id=2103081985]
+script = ExtResource("1_ujsk1")
+
+[node name="Label" type="Label" parent="." unique_id=1446478696]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1

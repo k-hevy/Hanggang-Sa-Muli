@@ -6,7 +6,7 @@
 radius = 0.3
 height = 1.7
 
-[node name="Player" type="CharacterBody3D" unique_id=1661544216]
+[node name="Player" type="CharacterBody3D" unique_id=1661544216 groups=["player"]]
 script = ExtResource("1_b0kkn")
 
 [node name="Head" type="Node3D" parent="." unique_id=456531168]

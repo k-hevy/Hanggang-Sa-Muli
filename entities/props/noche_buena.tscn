@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cog3p22thg2qc"]
+
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_s3t4h"]
+[ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_nujnc"]
+[ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_sjalx"]
+[ext_resource type="PackedScene" uid="uid://rle8m3r0qvtr" path="res://levels/flashbacks/noche_buena_flashback.tscn" id="4_s3t4h"]
+[ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="5_nujnc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cus2n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1085x"]
+material = SubResource("StandardMaterial3D_cus2n")
+
+[node name="NocheBuena" type="StaticBody3D" unique_id=929453876]
+script = ExtResource("1_s3t4h")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
+shape = SubResource("BoxShape3D_pvrhs")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=283184395]
+mesh = SubResource("BoxMesh_1085x")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125066288]
+
+[node name="Warmth" type="Node3D" parent="." unique_id=723765297 node_paths=PackedStringArray("light", "glow_mesh")]
+script = ExtResource("2_nujnc")
+light = NodePath("../OmniLight3D")
+glow_mesh = NodePath("../Visual")
+metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
+
+[node name="Task" type="Node" parent="." unique_id=1206040571 node_paths=PackedStringArray("interactable", "warmth")]
+script = ExtResource("3_sjalx")
+task_id = &"noche_buena"
+stage_id = 1
+requires_flag = &"mistletoe"
+interactable = NodePath("..")
+warmth = NodePath("../Warmth")
+flashback_scene = ExtResource("4_s3t4h")
+metadata/_custom_type_script = "uid://c6ydbph0agvl8"
+
+[node name="FlagToggle" type="Node" parent="." unique_id=1521504602]
+script = ExtResource("5_nujnc")
+metadata/_custom_type_script = "uid://dmsqu7n3dvcud"

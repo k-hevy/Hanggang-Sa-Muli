@@ -5,16 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://cxarnsiv8tkbt" path="res://entities/player.tscn" id="3_u7q7u"]
 [ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="4_trqyb"]
 [ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/parol.dialogue" id="5_nl3l2"]
-[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloon_cold.tscn" id="6_h4n0s"]
-[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloon_warm.tscn" id="7_kte75"]
+[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloons/balloon_cold.tscn" id="6_h4n0s"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="7_kte75"]
+[ext_resource type="PackedScene" uid="uid://crwxqpx3hu3ew" path="res://ui/minigames/timing_game.tscn" id="8_kte75"]
 
 [sub_resource type="Environment" id="Environment_trqyb"]
 ambient_light_color = Color(0.6925882, 0.34103286, 0.26228532, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7q7u"]
 
-[node name="ParolFlashback" type="Node3D" unique_id=2119407484]
+[node name="ParolFlashback" type="Node3D" unique_id=2119407484 node_paths=PackedStringArray("exit_cube")]
 script = ExtResource("1_nijsq")
+exit_cube = NodePath("ExitCube")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=215404239]
 environment = SubResource("Environment_trqyb")
@@ -109,5 +111,15 @@ title = "finish"
 balloon_scene = ExtResource("7_kte75")
 metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
-[connection signal="interacted" from="ExitCube" to="." method="complete"]
-[connection signal="finished" from="Outro" to="." method="complete"]
+[node name="TimingGame" parent="." unique_id=1065706094 instance=ExtResource("8_kte75")]
+steps_required = 5
+spin_speed = 200.0
+speed_up_per_step = 50.0
+shrink_per_step = 10.0
+min_zone_size = 20.0
+
+[connection signal="task_done" from="." to="Outro" method="play"]
+[connection signal="interacted" from="ExitCube" to="." method="leave"]
+[connection signal="finished" from="Intro" to="TimingGame" method="start"]
+[connection signal="finished" from="Outro" to="." method="leave"]
+[connection signal="solved" from="TimingGame" to="." method="complete_task"]

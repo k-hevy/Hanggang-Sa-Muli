@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_20dn6"]
 [ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="2_febdw"]
 [ext_resource type="Resource" uid="uid://bhqnxkrkq5ktu" path="res://data/dialogue/opening.dialogue" id="3_5kkob"]
-[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloon_warm.tscn" id="4_febdw"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="4_febdw"]
 [ext_resource type="Script" uid="uid://chrkju84swvr5" path="res://components/pick_up.gd" id="5_febdw"]
+[ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="6_5kkob"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1276g"]
 
@@ -33,3 +34,7 @@ visual = NodePath("..")
 flag = &"mistletoe"
 dialogue = NodePath("../DialogueTriger")
 metadata/_custom_type_script = "uid://chrkju84swvr5"
+
+[node name="FlagToggle" type="Node" parent="." unique_id=1121863089]
+script = ExtResource("6_5kkob")
+metadata/_custom_type_script = "uid://dmsqu7n3dvcud"

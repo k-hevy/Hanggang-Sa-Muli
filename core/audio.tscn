@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d35oge27n8tj7"]
+
+[ext_resource type="Script" uid="uid://daa1p4tw14xfd" path="res://core/audio.gd" id="1_luv1j"]
+
+[node name="Audio" type="Node2D" unique_id=36256427]
+script = ExtResource("1_luv1j")
+
+[node name="AmbientPresent" type="AudioStreamPlayer" parent="." unique_id=280983552]
+
+[node name="AmbientFlashback" type="AudioStreamPlayer" parent="." unique_id=2128751041]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1491957892]
