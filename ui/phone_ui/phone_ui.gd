@@ -32,15 +32,13 @@ func _ready() -> void:
 
 
 func open() -> void:
-	_set_player_can_move(false)
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Player.freeze(self, true)
 	show()
 
 
 func close() -> void:
 	hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_set_player_can_move(true)
+	Player.unfreeze(self)
 
 
 func add_message(sender: String, text: String, from_me: bool = false) -> void:
@@ -94,9 +92,3 @@ func _on_call_pressed() -> void:
 	await get_tree().create_timer(1.0).timeout
 	call_status.hide()
 	call_unanswered.emit()
-
-
-func _set_player_can_move(value: bool) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
-	if player:
-		player.can_move = value

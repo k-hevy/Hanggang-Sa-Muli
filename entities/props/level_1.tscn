@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_s3t4h"]
 [ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_nujnc"]
 [ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_sjalx"]
-[ext_resource type="PackedScene" uid="uid://rle8m3r0qvtr" path="res://levels/flashbacks/noche_buena_flashback.tscn" id="4_s3t4h"]
+[ext_resource type="PackedScene" uid="uid://c27g7ohhtw881" path="res://levels/flashbacks/level_1.tscn" id="4_5qhvu"]
 [ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="5_nujnc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
@@ -13,7 +13,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_1085x"]
 material = SubResource("StandardMaterial3D_cus2n")
 
-[node name="NocheBuena" type="StaticBody3D" unique_id=929453876]
+[node name="Level1" type="StaticBody3D" unique_id=929453876]
 script = ExtResource("1_s3t4h")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
@@ -37,7 +37,7 @@ stage_id = 1
 requires_flag = &"mistletoe"
 interactable = NodePath("..")
 warmth = NodePath("../Warmth")
-flashback_scene = ExtResource("4_s3t4h")
+flashback_scene = ExtResource("4_5qhvu")
 metadata/_custom_type_script = "uid://c6ydbph0agvl8"
 
 [node name="FlagToggle" type="Node" parent="." unique_id=1521504602]

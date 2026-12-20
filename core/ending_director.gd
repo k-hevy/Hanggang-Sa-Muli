@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _on_phone_used(_by: Node) -> void:
-	if _running or not GameState.has_flag(&"all_tasks_done"):
+	if _running or not GameState.has_flag(Flags.ALL_TASKS_DONE):
 		return
 	_running = true
 	Events.ending_triggered.emit()
@@ -36,14 +36,14 @@ func _run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	await phone_ui.offer_call(call_contact)
 	phone_ui.close()
-	_lock_player()
+	Player.freeze(self)
 
 	await get_tree().create_timer(doorbell_delay).timeout
 	Audio.play_sfx("doorbell")
 	await get_tree().create_timer(2.0).timeout
 
 	Audio.play_sfx("door_open")
-	GameState.set_flag(&"door_open")        # FlagToggles show the guests / hide the closed door
+	GameState.set_flag(Flags.DOOR_OPEN)        # FlagToggles show the guests / hide the closed door
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
 	await get_tree().create_timer(2.0).timeout
@@ -52,9 +52,3 @@ func _run() -> void:
 		ending_camera.make_current()
 	await get_tree().create_timer(hold_time).timeout
 	await title_card.play()
-
-
-func _lock_player() -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
-	if player:
-		player.can_move = false

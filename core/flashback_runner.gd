@@ -1,0 +1,70 @@
+class_name FlashbackRunner
+extends Node
+## Owns the whole trip into a memory and back.
+## Task asks (Events.task_requested). This script travels.
+## It knows nothing about unlock rules or scoring.
+
+@export var world: Node3D   ## the present-day house, taken out of the tree while we're away
+@export var host: Node3D    ## where a flashback scene gets instanced
+@export var player: Player
+
+var _busy := false
+var _world_parent: Node
+
+
+func _ready() -> void:
+	Events.task_requested.connect(_on_task_requested)
+
+
+func _on_task_requested(task: Task) -> void:
+	if _busy:
+		return
+	_busy = true
+	await _travel(task)
+	_busy = false
+
+
+func _travel(task: Task) -> void:
+	var return_transform := player.global_transform   # remember where we stood
+
+	# --- go there ---
+	player.lock(self)
+	await Transition.fade_out()
+	_hide_world()
+	var memory: Flashback = task.flashback_scene.instantiate()
+	host.add_child(memory)
+	_place_player(memory.player_spawn.global_transform)
+	Events.flashback_started.emit(task.stage_id)
+	await Transition.fade_in()
+	player.unlock(self)
+
+	# --- live the memory ---
+	memory.begin()
+	await memory.finished
+
+	# --- come back ---
+	player.lock(self)
+	await Transition.fade_out()
+	memory.queue_free()
+	_show_world()
+	_place_player(return_transform)
+	Events.flashback_finished.emit(task.stage_id)
+	await Transition.fade_in()
+	player.unlock(self)
+
+	task.complete()   # the prop lights up only once the house is visible again
+
+
+func _place_player(t: Transform3D) -> void:
+	player.global_transform = t
+	player.velocity = Vector3.ZERO
+
+
+# World is removed (not just hidden) so its walls can't collide with the memory.
+func _hide_world() -> void:
+	_world_parent = world.get_parent()
+	_world_parent.remove_child(world)
+
+
+func _show_world() -> void:
+	_world_parent.add_child(world)

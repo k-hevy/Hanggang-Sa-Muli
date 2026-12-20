@@ -1,19 +1,18 @@
 class_name Task
 extends Node
-
 ## One task = one object in the house (parol, stove, tree...).
-## Flow: LOCKED -> READY -> ACTIVE (flashback running) -> DONE]
+## It owns only its own state: LOCKED -> READY -> ACTIVE -> DONE.
+## It never swaps scenes. It asks the FlashbackRunner, through Events.
 
 signal state_changed(new_state: State)
 enum State { LOCKED, READY, ACTIVE, DONE }
 
 @export var task_id: StringName
 @export var stage_id: int               ## which memory this is (sent with the flashback events)
-@export var requires_flag: StringName   ## flag in GameState that unlocks this task ("mistletoe", "parol_done"...)
+@export var requires_flag: StringName   ## GameState flag that unlocks this task
 @export var interactable: Interactable
 @export var warmth: Warmth
 @export var flashback_scene: PackedScene
-
 
 var state: State = State.LOCKED:
 	set(value):
@@ -24,14 +23,29 @@ var state: State = State.LOCKED:
 
 
 func _ready() -> void:
+	add_to_group(&"tasks")
 	interactable.interacted.connect(_on_interacted)
 	GameState.flag_changed.connect(_on_flag_changed)
-	state_changed.connect(func(_s): _sync_interactable())   # new
+	state_changed.connect(func(_s): _sync_interactable())
 	_refresh_lock()
-	_sync_interactable()                                     # new
+	_sync_interactable()
 
 
-func _sync_interactable() -> void:                           # new function
+## Called by the FlashbackRunner when the memory is finished.
+func complete() -> void:
+	state = State.DONE
+	warmth.light_up()
+	Events.task_completed.emit(task_id)
+
+
+func _on_interacted(_by: Node) -> void:
+	if state != State.READY:
+		return
+	state = State.ACTIVE
+	Events.task_requested.emit(self)
+
+
+func _sync_interactable() -> void:
 	interactable.enabled = state == State.READY
 
 
@@ -44,36 +58,3 @@ func _refresh_lock() -> void:
 		return
 	var unlocked := requires_flag == &"" or GameState.has_flag(requires_flag)
 	state = State.READY if unlocked else State.LOCKED
-
-
-func _on_interacted(by: Node) -> void:
-	if state != State.READY:
-		return
-	_run_flashback(by as Player)
-
-func _run_flashback(player : Player) -> void:
-	state = State.ACTIVE
-	# grab these BEFORE detaching: get_tree() returns null once we leave the tree
-	var main := get_tree().current_scene
-	var game := main.get_node("Game")
-	player.can_move = false
-	await Transition.fade_out()
-
-	main.remove_child(game)
-	var fb: Flashback = flashback_scene.instantiate()
-	main.add_child(fb)
-	Events.flashback_started.emit(stage_id)
-	await Transition.fade_in()
-
-	await fb.finished   # only fires when the task inside the flashback is done
-
-	await Transition.fade_out()
-	fb.queue_free()
-	main.add_child(game)
-	Events.flashback_finished.emit(stage_id)
-	await Transition.fade_in()
-	player.can_move = true
-
-	state = State.DONE
-	warmth.light_up()
-	Events.task_completed.emit(task_id)

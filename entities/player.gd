@@ -1,24 +1,46 @@
 class_name Player
 extends CharacterBody3D
+## The only script allowed to do three jobs:
+##   1. walk and look
+##   2. decide whether the player may (locks)
+##   3. own the mouse cursor
 
-@export var speed : float = 4.0
-@export var mouse_sensitivity : float = 0.002
-@export var gravity : float = 9.8
-@onready var head : Node3D = $Head
-@onready var ray : RayCast3D = $Head/Camera3D/InteractRay
+signal control_changed(can_move: bool)
+
+## The player in the scene right now. Anyone can write Player.current.
+static var current: Player
+
+@export var speed: float = 4.0
+@export var mouse_sensitivity: float = 0.002
+@export var gravity: float = 9.8
+
+@onready var head: Node3D = $Head
+@onready var interactor: Interactor = $Head/Camera3D/InteractRay
+
+## Who is freezing us right now, and whether that source needs the mouse cursor.
+var _locks: Dictionary[Object, bool] = {}
+
+## Read-only on purpose. Change it with lock() and unlock().
+var can_move: bool:
+	get:
+		_prune_locks()
+		return _locks.is_empty()
 
 
-#Runtime variables
-var can_move : bool = true
-var _looked_at: Interactable
+func _enter_tree() -> void:
+	current = self   # runs every time we enter the tree, so it survives scene swaps
+
+
+func _exit_tree() -> void:
+	if current == self:
+		current = null
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	ensure_inputs()
+	_refresh_control()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	var dir := Vector3.ZERO
@@ -28,23 +50,6 @@ func _process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
-	_update_prompt()
-
-
-func _try_interact() -> void:
-	if not ray.is_colliding():
-		print("Ray hit nothing")
-		return
-	var collider := ray.get_collider()
-	print("Ray hit collider: ", collider, " | parent: ", collider.get_parent())
-	var target := collider as Node
-	while target and not target.has_method("interact"):
-		target = target.get_parent()
-	if target:
-		print("Calling interact on: ", target)
-		target.interact(self)
-	else:
-		print("No node with interact() found")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -53,35 +58,49 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 	elif event.is_action_pressed("ui_cancel"):
+		# TEMPORARY dev shortcut. It moves to the debug panel in step 8.
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED) else Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("interact") and can_move:
-		_try_interact()
+		interactor.try_interact(self)
 
 
-# change Height
-func set_eye_height(h: float, duration: float = 0.5) -> void: 
+## Freeze the player. `source` is whoever asks, usually `self`.
+func lock(source: Object, needs_cursor := false) -> void:
+	_locks[source] = needs_cursor
+	_refresh_control()
+
+
+func unlock(source: Object) -> void:
+	_locks.erase(source)
+	_refresh_control()
+
+
+## One-line versions for everyone else. There is always exactly one Player now,
+## so the "is there a player?" check lives here once instead of in every script.
+static func freeze(source: Object, needs_cursor := false) -> void:
+	if current:
+		current.lock(source, needs_cursor)
+
+
+static func unfreeze(source: Object) -> void:
+	if current:
+		current.unlock(source)
+
+
+func set_eye_height(h: float, duration: float = 0.5) -> void:
 	create_tween().tween_property(head, "position:y", h, duration)
-	
-
-func ensure_inputs() -> void:
-	var keys := {
-		"move_forward": KEY_W, "move_backward": KEY_S,
-		"move_left": KEY_A, "move_right": KEY_D, "interact": KEY_E
-	}
-	for action in keys:
-		if not InputMap.has_action(action):
-			InputMap.add_action(action)
-			var event := InputEventKey.new()
-			event.physical_keycode = keys[action]
-			InputMap.action_add_event(action, event)
 
 
-func _update_prompt() -> void:
-	var target: Interactable = null
-	if can_move and ray.is_colliding():
-		target = ray.get_collider() as Interactable
-		if target and not target.can_interact():
-			target = null
-	if target != _looked_at:
-		_looked_at = target
-		Events.prompt_changed.emit(target.prompt_text if target else "")
+func _refresh_control() -> void:
+	var allowed := can_move
+	interactor.enable = allowed
+	var wants_cursor := _locks.values().has(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if wants_cursor else Input.MOUSE_MODE_CAPTURED
+	control_changed.emit(allowed)
+
+
+## A source that was freed while locking us must never freeze us forever.
+func _prune_locks() -> void:
+	for source in _locks.keys():
+		if not is_instance_valid(source):
+			_locks.erase(source)

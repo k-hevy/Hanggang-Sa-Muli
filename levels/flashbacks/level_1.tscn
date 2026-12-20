@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c27g7ohhtw881"]
+
+[ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_hqvgv"]
+[ext_resource type="Resource" uid="uid://ckwmtu5sgq6m3" path="res://data/dialogue/level_1.dialogue" id="2_o4q0j"]
+
+[node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv")]
+
+[node name="Intro" parent="." index="5" unique_id=125278525]
+dialogue = ExtResource("2_o4q0j")
+
+[node name="Outro" parent="." index="6" unique_id=380679627]
+dialogue = ExtResource("2_o4q0j")

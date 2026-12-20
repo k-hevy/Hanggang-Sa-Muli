@@ -1,21 +1,22 @@
-[gd_scene format=3 uid="uid://c0g17nlbhw34b"]
+[gd_scene format=3 uid="uid://c5ttavhr5dgoy"]
 
-[ext_resource type="Script" uid="uid://deiqyg2aw17mh" path="res://components/flashback.gd" id="1_nijsq"]
-[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="2_xnv20"]
-[ext_resource type="PackedScene" uid="uid://cxarnsiv8tkbt" path="res://entities/player.tscn" id="3_u7q7u"]
-[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="4_trqyb"]
-[ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/parol.dialogue" id="5_nl3l2"]
-[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloons/balloon_cold.tscn" id="6_h4n0s"]
-[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="7_kte75"]
-[ext_resource type="PackedScene" uid="uid://crwxqpx3hu3ew" path="res://ui/minigames/timing_game.tscn" id="8_kte75"]
+[ext_resource type="Script" uid="uid://deiqyg2aw17mh" path="res://components/flashback.gd" id="1_8rjod"]
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="2_ilff4"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="3_oid4k"]
+[ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/level_3.dialogue" id="4_s316v"]
+[ext_resource type="PackedScene" uid="uid://ktceen0mm1sm" path="res://ui/balloons/balloon_cold.tscn" id="5_hs5f2"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="6_tucvc"]
+[ext_resource type="PackedScene" uid="uid://crwxqpx3hu3ew" path="res://ui/minigames/timing_game.tscn" id="7_kmuaf"]
 
 [sub_resource type="Environment" id="Environment_trqyb"]
 ambient_light_color = Color(0.6925882, 0.34103286, 0.26228532, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7q7u"]
 
-[node name="ParolFlashback" type="Node3D" unique_id=2119407484 node_paths=PackedStringArray("exit_cube")]
-script = ExtResource("1_nijsq")
+[node name="Level3" type="Node3D" unique_id=2119407484 node_paths=PackedStringArray("player_spawn", "intro", "exit_cube")]
+script = ExtResource("1_8rjod")
+player_spawn = NodePath("PlayerSpawn")
+intro = NodePath("Intro")
 exit_cube = NodePath("ExitCube")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=215404239]
@@ -88,35 +89,34 @@ size = Vector3(0.9, 0.2, 1.936)
 
 [node name="ExitCube" type="StaticBody3D" parent="." unique_id=15971199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0227795, 0.9908749, 0)
-script = ExtResource("2_xnv20")
+script = ExtResource("2_ilff4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExitCube" unique_id=661055642]
 shape = SubResource("BoxShape3D_u7q7u")
 debug_color = Color(0.64552623, 0.50819653, 0.34397018, 0.41960785)
 
-[node name="Player" parent="." unique_id=1661544216 instance=ExtResource("3_u7q7u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82490814, 0)
-
 [node name="Intro" type="Node" parent="." unique_id=125278525]
-script = ExtResource("4_trqyb")
-dialogue = ExtResource("5_nl3l2")
-balloon_scene = ExtResource("6_h4n0s")
-auto_start = true
+script = ExtResource("3_oid4k")
+dialogue = ExtResource("4_s316v")
+balloon_scene = ExtResource("5_hs5f2")
 metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
 [node name="Outro" type="Node" parent="." unique_id=380679627]
-script = ExtResource("4_trqyb")
-dialogue = ExtResource("5_nl3l2")
+script = ExtResource("3_oid4k")
+dialogue = ExtResource("4_s316v")
 title = "finish"
-balloon_scene = ExtResource("7_kte75")
+balloon_scene = ExtResource("6_tucvc")
 metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
-[node name="TimingGame" parent="." unique_id=1065706094 instance=ExtResource("8_kte75")]
-steps_required = 5
+[node name="TimingGame" parent="." unique_id=1065706094 instance=ExtResource("7_kmuaf")]
+steps_required = 1
 spin_speed = 200.0
 speed_up_per_step = 50.0
 shrink_per_step = 10.0
 min_zone_size = 20.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1132546942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
 
 [connection signal="task_done" from="." to="Outro" method="play"]
 [connection signal="interacted" from="ExitCube" to="." method="leave"]

@@ -58,7 +58,7 @@ func start() -> void:
 	_active = true
 	show()
 	if lock_player:
-		_set_player_can_move(false)
+		Player.freeze(self)
 
 
 func _process(delta: float) -> void:
@@ -90,7 +90,7 @@ func _on_hit() -> void:
 	if _progress >= steps_required:
 		_active = false
 		if lock_player:
-			_set_player_can_move(true)
+			Player.unfreeze(self)
 		await get_tree().create_timer(0.4).timeout
 		hide()
 		solved.emit()
@@ -117,12 +117,6 @@ func _reset_difficulty() -> void:
 ## New zone somewhere ahead of the arrow, never right under it.
 func _pick_target() -> void:
 	_target = fposmod(_angle + randf_range(90.0, 270.0), 360.0)
-
-
-func _set_player_can_move(value: bool) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Player
-	if player:
-		player.can_move = value
 
 
 func _draw() -> void:
