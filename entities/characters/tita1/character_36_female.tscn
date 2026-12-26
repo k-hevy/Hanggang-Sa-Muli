@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ltklkm6iolq8"]
+
+[ext_resource type="PackedScene" uid="uid://bitwyxa68h0pr" path="res://entities/characters/tita1/Character_36_Female.fbx" id="1_2abq0"]
+
+[node name="Character_36_Female" unique_id=1213169819 instance=ExtResource("1_2abq0")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=872650150]
+bones/0/position = Vector3(-0.00010383502, 0.9143892, -0.014786414)
+bones/0/rotation = Quaternion(9.204833e-06, -3.3497654e-05, 0.0010666032, 0.9999995)
+bones/1/rotation = Quaternion(-0.014375049, 4.8817572e-05, -0.0010660117, 0.99989617)
+bones/7/rotation = Quaternion(-0.55223745, -0.43958715, 0.5573406, -0.43722805)
+bones/8/rotation = Quaternion(-0.116423056, 0.016841851, 0.0019178351, 0.9930551)
+bones/9/rotation = Quaternion(-1.1771219e-07, -0.0009968873, -3.4639018e-07, 0.9999996)
+bones/10/rotation = Quaternion(3.3374022e-07, -0.002682625, 4.345202e-08, 0.9999964)
+bones/11/rotation = Quaternion(-3.7576106e-07, -5.7847446e-05, -1.782737e-07, 1)
+bones/12/rotation = Quaternion(-0.10352755, -8.235214e-08, -0.030838158, 0.99414843)
+bones/13/rotation = Quaternion(0.10456582, 0.03411148, -0.1307008, 0.98530185)
+bones/15/rotation = Quaternion(0.55255306, -0.43941268, 0.55704737, 0.43737844)
+bones/16/rotation = Quaternion(-0.1164459, -0.019120775, -0.0011665263, 0.9930123)
+bones/17/rotation = Quaternion(6.0582224e-08, 0.0008698023, -7.4789575e-08, 0.9999997)
+bones/18/rotation = Quaternion(-2.384883e-07, -0.0014125741, 2.2236057e-07, 0.9999991)
+bones/19/rotation = Quaternion(1.13711085e-08, 0.2188926, -7.450581e-09, 0.97574896)
+bones/20/rotation = Quaternion(0.07180703, -1.6598105e-09, -0.16754991, 0.983245)
+bones/21/rotation = Quaternion(-0.14313656, -0.041876823, 0.05713302, 0.9871647)
+bones/23/rotation = Quaternion(-0.00058872736, 0.011643432, 0.999923, -0.0042749993)
+bones/24/rotation = Quaternion(-0.0539518, 0.000115633746, -0.011003253, 0.9984829)
+bones/25/rotation = Quaternion(0.5124287, 0.004011774, 0.010370159, 0.8586578)
+bones/28/rotation = Quaternion(0.0007255564, 0.015161238, 0.9998644, 0.006392234)
+bones/29/rotation = Quaternion(-0.063135475, -0.00012886249, 0.010984013, 0.9979446)
+bones/30/rotation = Quaternion(0.50977534, -0.0038202733, -0.01043198, 0.86023587)

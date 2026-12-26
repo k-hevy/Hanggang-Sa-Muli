@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfrqpfaqxyy8x"]
 
 [ext_resource type="Script" uid="uid://deiqyg2aw17mh" path="res://components/flashback.gd" id="1_ogox1"]
-[ext_resource type="PackedScene" uid="uid://cld1svl642p20" path="res://ui/house/house.tscn" id="2_ogox1"]
+[ext_resource type="PackedScene" uid="uid://u0gnaprhvaop" path="res://levels/house/house.tscn" id="2_ogox1"]
 [ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="2_ygo3e"]
 [ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="3_t60io"]
 [ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="5_a5gjg"]
@@ -34,7 +34,7 @@ transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.2
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=350546276]
 transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.26991037, 0.7986542, -0.840901, 0.23906232, -0.48552525, 0, 5.8405437, -7.6867056)
 
-[node name="House" parent="." unique_id=2114776108 instance=ExtResource("2_ogox1")]
+[node name="House" parent="." unique_id=1677042501 instance=ExtResource("2_ogox1")]
 
 [node name="ExitCube" type="StaticBody3D" parent="." unique_id=15971199]
 transform = Transform3D(0.99332947, -0.11119276, -0.030541113, 0.11073965, 0.9937182, -0.01615274, 0.03214532, 0.012662893, 0.999403, 2.0227795, 1.1836227, -2.3096542)

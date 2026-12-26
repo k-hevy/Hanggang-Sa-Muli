@@ -8,7 +8,8 @@
 
 [node name="TaskProp1" unique_id=579780432 instance=ExtResource("1_kl1cv")]
 
-[node name="Task" parent="." index="4" unique_id=1977868893]
+[node name="Task" parent="." index="4" unique_id=1977868893 node_paths=PackedStringArray("echo")]
+echo = NodePath("../DialogueTrigger")
 task_id = &"level_1"
 stage_id = 1
 requires_flag = &"mistletoe"

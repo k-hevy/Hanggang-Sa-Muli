@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://omynleassfdm"]
 
-[ext_resource type="Script" uid="uid://pcrbps3nfvo1" path="res://ui/phone_ui/phone_ui.gd" id="1_j4e7s"]
+[ext_resource type="Script" uid="uid://pcrbps3nfvo1" path="res://phone_ui/phone_ui.gd" id="1_fumuu"]
 
 [node name="PhoneUi" type="CanvasLayer" unique_id=1524535276]
 layer = 10
-script = ExtResource("1_j4e7s")
+script = ExtResource("1_fumuu")
 
 [node name="Phone" type="Panel" parent="." unique_id=819807342]
 custom_minimum_size = Vector2(360, 600)

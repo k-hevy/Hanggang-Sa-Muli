@@ -3,7 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://cnn3k2piefsp0" path="res://entities/props/tasks/task_prop.tscn" id="1_rqnmt"]
 [ext_resource type="PackedScene" uid="uid://b8nau74h86sr6" path="res://levels/flashbacks/level_3.tscn" id="2_plhtl"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6acp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xoyir"]
+material = SubResource("StandardMaterial3D_a6acp")
+
 [node name="TaskProp3" unique_id=579780432 instance=ExtResource("1_rqnmt")]
+
+[node name="Visual" parent="." index="1" unique_id=121436233]
+mesh = SubResource("BoxMesh_xoyir")
 
 [node name="Task" parent="." index="4" unique_id=1977868893]
 task_id = &"level_3"

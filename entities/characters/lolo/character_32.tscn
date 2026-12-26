@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d3n4vh81284bv"]
+
+[ext_resource type="PackedScene" uid="uid://djf6otkku1qrc" path="res://entities/characters/lolo/Character_32.fbx" id="1_kr1hl"]
+
+[node name="Character_32" unique_id=1949936503 instance=ExtResource("1_kr1hl")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=828476123]
+bones/2/position = Vector3(0, 0.09487636, 3.3881318e-21)
+bones/2/rotation = Quaternion(-1.8003305e-23, -1.1409689e-30, 6.3348914e-08, 1)
+bones/3/position = Vector3(2.7755576e-17, 0.10843006, 3.3881318e-21)
+bones/3/rotation = Quaternion(0, 1.0595972e-33, 0, 1)
+bones/4/position = Vector3(1.38688625e-08, 0.12198387, 3.3881318e-21)
+bones/8/position = Vector3(-1.3877788e-17, 0.10510637, 4.440892e-16)
+bones/9/position = Vector3(-2.7755576e-17, 0.25567204, 0)
+bones/10/position = Vector3(-1.3877788e-16, 0.21420822, 0)
+bones/11/position = Vector3(-2.7755576e-17, 0.048788965, -5.551115e-17)
+bones/12/position = Vector3(0, 0.036486305, -2.7755576e-17)
+bones/12/rotation = Quaternion(6.7762636e-18, 8.6736174e-19, 0, 1)
+bones/13/rotation = Quaternion(6.7762636e-18, 8.6736174e-19, 0, 1)
+bones/16/position = Vector3(1.3877788e-17, 0.105106376, 0)
+bones/17/position = Vector3(5.551115e-17, 0.25559568, 1.110223e-16)
+bones/18/position = Vector3(-7.632783e-17, 0.21404372, 5.551115e-17)
+bones/20/position = Vector3(0, 0.036076784, 1.110223e-16)
+bones/20/rotation = Quaternion(-5.014435e-19, 1.7347235e-18, 1.0164395e-20, 1)
+bones/21/rotation = Quaternion(8.131516e-20, -1.7347235e-18, -3.4821524e-18, 1)
+bones/24/position = Vector3(-6.938894e-18, 0.41466582, -1.3877788e-17)
+bones/25/position = Vector3(-7.632783e-17, 0.41560373, 1.3877788e-17)
+bones/26/position = Vector3(2.7755576e-17, 0.14260897, -6.938894e-18)
+bones/29/position = Vector3(6.938894e-18, 0.41465223, 1.3877788e-17)
+bones/30/position = Vector3(2.0122792e-16, 0.4155836, 0)
+bones/31/position = Vector3(0, 0.14218543, 3.469447e-17)

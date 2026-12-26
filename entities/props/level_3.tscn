@@ -5,29 +5,23 @@
 [ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_ngg0d"]
 [ext_resource type="PackedScene" uid="uid://b8nau74h86sr6" path="res://levels/flashbacks/level_3.tscn" id="4_8sbhy"]
 [ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="5_ngg0d"]
+[ext_resource type="PackedScene" uid="uid://dp2aya2ug1rm6" path="res://assets/kit/props/suitcase__itachi_justlogo921.glb" id="6_7v6co"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cus2n"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_1085x"]
-material = SubResource("StandardMaterial3D_cus2n")
+size = Vector3(0.2966919, 0.50756836, 0.16174316)
 
 [node name="Level3" type="StaticBody3D" unique_id=929453876]
 script = ExtResource("1_chwa3")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006866455, 0.24621582, -0.062316895)
 shape = SubResource("BoxShape3D_pvrhs")
-
-[node name="Visual" type="MeshInstance3D" parent="." unique_id=283184395]
-mesh = SubResource("BoxMesh_1085x")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125066288]
 
-[node name="Warmth" type="Node3D" parent="." unique_id=723765297 node_paths=PackedStringArray("light", "glow_mesh")]
+[node name="Warmth" type="Node3D" parent="." unique_id=723765297 node_paths=PackedStringArray("light")]
 script = ExtResource("2_chwa3")
 light = NodePath("../OmniLight3D")
-glow_mesh = NodePath("../Visual")
 metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
 
 [node name="Task" type="Node" parent="." unique_id=1206040571 node_paths=PackedStringArray("interactable", "warmth")]
@@ -43,3 +37,5 @@ metadata/_custom_type_script = "uid://c6ydbph0agvl8"
 [node name="FlagToggle" type="Node" parent="." unique_id=226420154]
 script = ExtResource("5_ngg0d")
 metadata/_custom_type_script = "uid://dmsqu7n3dvcud"
+
+[node name="Sketchfab_Scene" parent="." unique_id=1104682553 instance=ExtResource("6_7v6co")]
