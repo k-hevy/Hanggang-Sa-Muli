@@ -1,0 +1,46 @@
+~ start
+Ikaw: Tahimik ang bahay. Walang ubo. Walang kuwento sa kabilang kuwarto.
+Ate: Hindi na tayo maglalagay ng parol ngayong taon, 'di ba?
+Ikaw: ...
+=> END
+
+~ finish
+Ikaw: Ako na po, Lo.
+Ate: Ang ganda. Parang nandito pa rin siya.
+Ikaw: Opo. Nandito pa rin siya.
+=> END
+
+~ chair
+Ikaw: Ang upuan ni Lolo sa tabi ng bintana. Walang gumagalaw dito.
+=> END
+
+~ photo
+Ikaw: Ang ngiti niya sa litrato. Ganyan din siya ngumiti noong huling Pasko.
+=> END
+
+~ siblings
+Ikaw: Tahimik ang mga kapatid ko. Walang gustong magsalita.
+=> END
+
+
+~ phone_nanay
+Ikaw: Si Nanay, nasa video call lang. Hindi siya nakauwi.
+Ikaw: Hindi namin siya mayakap.
+=> END
+
+~ food
+Ikaw: Nakahain ang pagkain. Walang gumagalaw ng kutsara.
+=> END
+
+~ candle
+Ikaw: Kandila sa tabi ng litrato niya. Dahan-dahang natutunaw.
+=> END
+
+~ drawer
+Ikaw: Ang drawer ni Lolo. Hindi ko pa kayang buksan.
+=> END
+
+~ echo
+Ikaw: Ako na po, Lo.
+Lolo: Ikaw na...
+=> END

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cnn3k2piefsp0"]
+
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_rwx8e"]
+[ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_whr45"]
+[ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_julx1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmtqi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6acp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0cl76"]
+material = SubResource("StandardMaterial3D_a6acp")
+
+[node name="TaskProp" type="StaticBody3D" unique_id=579780432]
+script = ExtResource("1_rwx8e")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1617855735]
+shape = SubResource("BoxShape3D_gmtqi")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=121436233]
+mesh = SubResource("BoxMesh_0cl76")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1780665447]
+
+[node name="Warmth" type="Node3D" parent="." unique_id=1776194740 node_paths=PackedStringArray("light", "glow_mesh")]
+script = ExtResource("2_whr45")
+light = NodePath("../OmniLight3D")
+glow_mesh = NodePath("../Visual")
+metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
+
+[node name="Task" type="Node" parent="." unique_id=1977868893 node_paths=PackedStringArray("interactable", "warmth")]
+script = ExtResource("3_julx1")
+interactable = NodePath("..")
+warmth = NodePath("../Warmth")
+metadata/_custom_type_script = "uid://c6ydbph0agvl8"

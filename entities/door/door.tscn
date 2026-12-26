@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3aimg77c3f7p"]
+
+[ext_resource type="Script" uid="uid://42v06h73yhbx" path="res://entities/door/door.gd" id="1_door"]
+
+[node name="Door" type="Node3D" unique_id=164764472]
+script = ExtResource("1_door")

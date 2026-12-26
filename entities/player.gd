@@ -57,9 +57,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
-	elif event.is_action_pressed("ui_cancel"):
-		# TEMPORARY dev shortcut. It moves to the debug panel in step 8.
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED) else Input.MOUSE_MODE_CAPTURED
 	elif event.is_action_pressed("interact") and can_move:
 		interactor.try_interact(self)
 

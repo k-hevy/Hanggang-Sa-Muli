@@ -3,6 +3,14 @@ class_name EndingDirector
 ## Runs when the player uses the phone after all tasks are done.
 ## Everything it touches is assigned in the inspector.
 
+@export_group("Lines (all optional)")
+@export var phone_line: DialogueTrigger
+@export var no_answer_line: DialogueTrigger
+@export var doorbell_line: DialogueTrigger
+@export var guests_line: DialogueTrigger
+@export var mistletoe_line: DialogueTrigger
+
+
 @export var phone_prop: Interactable
 @export var phone_ui: PhoneUI
 @export var title_card: TitleCard
@@ -30,6 +38,7 @@ func _on_phone_used(_by: Node) -> void:
 
 
 func _run() -> void:
+	await _say(phone_line)
 	phone_ui.open()
 	await phone_ui.play_chat(chat_lines)
 	await phone_ui.ask_reply(reply_text)
@@ -37,18 +46,30 @@ func _run() -> void:
 	await phone_ui.offer_call(call_contact)
 	phone_ui.close()
 	Player.freeze(self)
+	await _say(no_answer_line)
 
 	await get_tree().create_timer(doorbell_delay).timeout
 	Audio.play_sfx("doorbell")
-	await get_tree().create_timer(2.0).timeout
+	await _say(doorbell_line)
+	await get_tree().create_timer(1.0).timeout
 
 	Audio.play_sfx("door_open")
-	GameState.set_flag(Flags.DOOR_OPEN)        # FlagToggles show the guests / hide the closed door
+	GameState.set_flag(Flags.DOOR_OPEN)
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
 	await get_tree().create_timer(2.0).timeout
+	await _say(guests_line)
+	await _say(mistletoe_line)
 
 	if ending_camera:
 		ending_camera.make_current()
 	await get_tree().create_timer(hold_time).timeout
 	await title_card.play()
+	await get_tree().create_timer(6.0).timeout
+	GameState.reset()
+	get_tree().change_scene_to_file("res://ui/start_screen.tscn")
+
+
+func _say(trigger: DialogueTrigger) -> void:
+	if trigger:
+		await trigger.play()

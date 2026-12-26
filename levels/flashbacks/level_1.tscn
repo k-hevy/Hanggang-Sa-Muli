@@ -1,12 +1,26 @@
 [gd_scene format=3 uid="uid://c27g7ohhtw881"]
 
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_hqvgv"]
+[ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="2_1l3v7"]
 [ext_resource type="Resource" uid="uid://ckwmtu5sgq6m3" path="res://data/dialogue/level_1.dialogue" id="2_o4q0j"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="4_i8fl0"]
 
 [node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv")]
 
-[node name="Intro" parent="." index="5" unique_id=125278525]
+[node name="ExitCube" parent="." index="4" unique_id=15971199]
+prompt_text = "Go back"
+
+[node name="Examinables" type="Node3D" parent="." index="6" unique_id=1904140565]
+
+[node name="Examinable" parent="Examinables" index="0" unique_id=1131070216 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.610783, 0.42950416, -2.4358778)
+dialogue = ExtResource("2_o4q0j")
+title = "table"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "interact"
+
+[node name="Intro" parent="." index="7" unique_id=125278525]
 dialogue = ExtResource("2_o4q0j")
 
-[node name="Outro" parent="." index="6" unique_id=380679627]
+[node name="Outro" parent="." index="8" unique_id=380679627]
 dialogue = ExtResource("2_o4q0j")

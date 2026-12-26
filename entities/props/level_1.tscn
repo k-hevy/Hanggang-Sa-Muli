@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cog3p22thg2qc"]
+[gd_scene format=3 uid="uid://j1dqh6fqdmiq"]
 
 [ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_s3t4h"]
 [ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_nujnc"]
@@ -32,7 +32,7 @@ metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
 
 [node name="Task" type="Node" parent="." unique_id=1206040571 node_paths=PackedStringArray("interactable", "warmth")]
 script = ExtResource("3_sjalx")
-task_id = &"noche_buena"
+task_id = &"level_1"
 stage_id = 1
 requires_flag = &"mistletoe"
 interactable = NodePath("..")

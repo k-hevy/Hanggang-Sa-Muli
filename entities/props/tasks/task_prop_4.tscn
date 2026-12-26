@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://hiwsarux1l04"]
+
+[ext_resource type="PackedScene" uid="uid://cnn3k2piefsp0" path="res://entities/props/tasks/task_prop.tscn" id="1_7k30r"]
+[ext_resource type="PackedScene" uid="uid://dnsbr1tnbanvg" path="res://levels/flashbacks/level_4.tscn" id="2_54tpq"]
+[ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="3_twhwv"]
+[ext_resource type="Resource" uid="uid://eyevme7w2e1d" path="res://data/dialogue/level_4.dialogue" id="4_3iq7l"]
+[ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="5_qww24"]
+
+[node name="TaskProp4" unique_id=579780432 instance=ExtResource("1_7k30r")]
+
+[node name="Task" parent="." index="4" unique_id=1977868893 node_paths=PackedStringArray("echo")]
+echo = NodePath("../DialogueTrigger")
+task_id = &"level_4"
+stage_id = 4
+requires_flag = &"level_3_done"
+flashback_scene = ExtResource("2_54tpq")
+
+[node name="DialogueTrigger" type="Node" parent="." index="5" unique_id=1458695447]
+script = ExtResource("3_twhwv")
+dialogue = ExtResource("4_3iq7l")
+title = "echo"
+balloon_scene = ExtResource("5_qww24")
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"

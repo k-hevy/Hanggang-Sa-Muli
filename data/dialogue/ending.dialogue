@@ -1,0 +1,24 @@
+~ phone
+Ikaw: Ang tahimik pa rin dito.
+Ikaw: Pero ngayon, alam ko na kung bakit may ilaw.
+=> END
+
+~ no_answer
+Ikaw: Walang sumasagot.
+Ikaw: Okay lang. Hindi ito ang unang beses na naghintay sila.
+=> END
+
+~ doorbell
+Ikaw: May nag-doorbell?
+=> END
+
+~ guests
+Ate: Ang liwanag naman dito!
+Nanay: Anak, nandito na kami.
+Ikaw: Pasok po kayo.
+=> END
+
+~ mistletoe_door
+Ikaw: Dito ka na muna, Lo.
+Ikaw: Salamat sa ilaw.
+=> END

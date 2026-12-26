@@ -1,0 +1,50 @@
+~ start
+Tatay: Anak, tulungan mo ako dito sa puno. Konti lang ang regalo ngayong taon, ha.
+Lolo: Ubo-ubo man ako, ako pa rin ang pinakamaingay dito sa bahay!
+Tatay: Tay, magpahinga na po kayo.
+Lolo: Magpapahinga ako pagkatapos ng Pasko.
+=> END
+
+~ finish
+Tatay: Ayan, kumpleto na. Maliit lang, pero atin ito.
+Lolo: Ang ganda! Mas maganda pa kaysa noong nakaraang taon.
+Ikaw: Opo, Lo.
+Lolo: Pasko pa rin naman, 'di ba?
+=> END
+
+~ piggybank
+Ikaw: Ang alkansya ng pamilya. Kaunti lang ang laman.
+Ikaw: Pero araw-araw, may nadadagdag.
+=> END
+
+~ medicine
+Ikaw: Gamot ni Lolo sa tabi ng bintana. Tatlo na ang iniinom niya ngayon.
+Ikaw: Pero tumatawa pa rin siya.
+=> END
+
+~ calendar
+Ikaw: May bilog sa petsa ng sahod. Tatlong araw pa.
+=> END
+
+~ bills
+Ikaw: Bayarin sa kuryente. Nakatupi sa ilalim ng alkansya.
+=> END
+
+~ handmade
+Ikaw: Mga regalong gawa sa papel at lumang tela. Si Nanay ang nagtahi.
+Ikaw: Mas gusto ko pa ito kaysa sa binili.
+=> END
+
+~ lolo_blanket
+Lolo: Huwag n'yo akong tingnan nang ganyan. Malakas pa ako!
+Ikaw: Opo, Lo.
+=> END
+
+~ radio
+Ikaw: Pasko sa radyo. Kahit sira ang antena, kumakanta pa rin.
+=> END
+
+~ echo
+Ikaw: Maliit lang ang puno namin noon.
+Lolo: Pasko pa rin naman, 'di ba?
+=> END

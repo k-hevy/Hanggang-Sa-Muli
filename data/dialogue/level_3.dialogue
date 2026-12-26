@@ -1,16 +1,48 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
-- Start again => start
-- End the conversation => END
-Nathan: For more information see the online documentation.
+Nanay: Anak, tulungan mo akong ayusin ang maleta. Maaga ang lipad ko bukas.
+Nanay: Isa-isa lang. Una ang damit, tapos ang mga papeles. At isama mo ang litrato natin. Para may kasama ako.
 => END
 
 ~ finish
-Ikaw: Sulat ni Lolo.
-Lolo (note): "Hawakan mo lang kapag nalulungkot ka."
+Nanay: Ayan, handa na. Aalis ako, pero babalik ako, anak. Pangako.
+Ikaw: Mag-ingat po kayo, Nay.
+Lolo: Anak? Halika dito saglit.
+Lolo: Ang parol natin... baka hindi ko na maisabit ngayong taon.
+Lolo: Ikaw na...
+=> END
+
+~ photo
+Ikaw: Litrato nating lahat. Kumpleto pa kami dito.
+=> END
+
+~ lolo_room
+Ikaw: Mas madalas na siyang nakahiga.
+Ikaw: Mas mahina na ang boses niya.
+=> END
+
+~ luggage
+Ikaw: Ang laki ng maleta. Ang liit ng bahay kapag wala si Nanay.
+=> END
+
+~ passport
+Ikaw: Pasaporte at mga papeles. Ang daming kailangang ayusin para lang makaalis.
+=> END
+
+~ bunso
+Ikaw: Mahigpit ang yakap ni Bunso sa binti ni Nanay.
+Ikaw: Ayaw niyang bumitaw.
+=> END
+
+~ tatay_door
+Tatay: Sa labas lang ako, anak.
+Tatay: Hindi ko kayang makita siyang magbitbit ng maleta.
+=> END
+
+~ taxi
+Ikaw: Nasa labas na ang sasakyan. Maaga pa, pero naghihintay na.
+=> END
+
+~ echo
+Ikaw: Mag-ingat po kayo, Nay.
+Nanay: Aalis ako, pero babalik ako, anak.
 => END

@@ -1,0 +1,48 @@
+extends Control
+class_name PauseMenu
+
+@onready var volume_slider: HSlider = %VolumeSlider
+@onready var resume_button: Button = %ResumeButton
+@onready var quit_button: Button = %QuitButton
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # keep working while the game is paused
+	hide()
+	volume_slider.min_value = 0.0
+	volume_slider.max_value = 1.0
+	volume_slider.step = 0.05
+	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
+	volume_slider.value_changed.connect(_on_volume_changed)
+	resume_button.pressed.connect(close)
+	quit_button.pressed.connect(get_tree().quit)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if visible:
+		close()
+	elif Player.current and Player.current.can_move:   # not during dialogue or minigames
+		open()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func open() -> void:
+	show()
+	get_tree().paused = true
+	Player.freeze(self, true)
+	resume_button.grab_focus()
+
+
+func close() -> void:
+	hide()
+	get_tree().paused = false
+	Player.unfreeze(self)
+
+
+func _on_volume_changed(value: float) -> void:
+	AudioServer.set_bus_volume_db(0, linear_to_db(value))
+	AudioServer.set_bus_mute(0, value <= 0.001)

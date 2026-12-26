@@ -9,7 +9,7 @@
 
 [node name="Phone" type="StaticBody3D" unique_id=1758812145]
 script = ExtResource("1_8p6ax")
-prompt_text = ""
+prompt_text = "Use phone"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1672435056]
 shape = SubResource("BoxShape3D_5ni41")

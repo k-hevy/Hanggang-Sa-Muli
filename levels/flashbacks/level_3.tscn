@@ -5,8 +5,8 @@
 
 [node name="Level3" unique_id=2119407484 instance=ExtResource("1_ll1m1")]
 
-[node name="Intro" parent="." index="5" unique_id=125278525]
+[node name="Intro" parent="." index="6" unique_id=125278525]
 dialogue = ExtResource("2_7ei7j")
 
-[node name="Outro" parent="." index="6" unique_id=380679627]
+[node name="Outro" parent="." index="7" unique_id=380679627]
 dialogue = ExtResource("2_7ei7j")

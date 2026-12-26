@@ -7,6 +7,7 @@ extends Node
 signal state_changed(new_state: State)
 enum State { LOCKED, READY, ACTIVE, DONE }
 
+@export var echo: DialogueTrigger   ## optional line that plays in the present after the memory
 @export var task_id: StringName
 @export var stage_id: int               ## which memory this is (sent with the flashback events)
 @export var requires_flag: StringName   ## GameState flag that unlocks this task
@@ -26,16 +27,18 @@ func _ready() -> void:
 	add_to_group(&"tasks")
 	interactable.interacted.connect(_on_interacted)
 	GameState.flag_changed.connect(_on_flag_changed)
-	state_changed.connect(func(_s): _sync_interactable())
+	state_changed.connect(_on_state_changed)
 	_refresh_lock()
 	_sync_interactable()
 
 
-## Called by the FlashbackRunner when the memory is finished.
 func complete() -> void:
 	state = State.DONE
 	warmth.light_up()
 	Events.task_completed.emit(task_id)
+	if echo:
+		await get_tree().create_timer(1.5).timeout   # let the player see it light up first
+		await echo.play()
 
 
 func _on_interacted(_by: Node) -> void:
@@ -58,3 +61,13 @@ func _refresh_lock() -> void:
 		return
 	var unlocked := requires_flag == &"" or GameState.has_flag(requires_flag)
 	state = State.READY if unlocked else State.LOCKED
+
+
+func _on_state_changed(_s: State) -> void:
+	_sync_interactable()
+	if warmth == null:
+		return
+	match state:
+		State.READY: warmth.start_hint()   # "go here next"
+		State.DONE: pass                   # complete() lights it up
+		_: warmth.stop_hint()

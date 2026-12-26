@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dbc5pxk1ok7mb"]
+
+[ext_resource type="Script" uid="uid://65md8kah8m4m" path="res://ui/menus/start_menu.gd" id="1_kyr7s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bxb74"]
+font_size = 32
+
+[node name="StartMenu" type="Control" unique_id=744599182]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kyr7s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1932513582]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2105422091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=141969327]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1438018489]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HANGGANG SA MULI"
+label_settings = SubResource("LabelSettings_bxb74")
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=873172436]
+unique_name_in_owner = true
+layout_mode = 2
+text = "START"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=921199801]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"

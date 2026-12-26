@@ -1,16 +1,42 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
-- Start again => start
-- End the conversation => END
-Nathan: For more information see the online documentation.
+Nanay: Anak, halika dito! Malapit nang maghatinggabi.
+Nanay: Ikaw ang taga-halo ngayong taon, ha? Nandiyan lang ang kaldero.
 => END
 
 ~ finish
-Ikaw: Sulat ni Lolo.
-Lolo (note): "Hawakan mo lang kapag nalulungkot ka."
+Nanay: Ayan! Ang bango na. Ganyan nga.
+Nanay: Tandaan mo, anak. Hindi mahalaga kung gaano karami ang handa. Ang mahalaga, kumpleto tayo sa mesa.
+Ikaw: Opo, Nay.
+=> END
+
+~ table
+Ikaw: Ang dami nating lahat noon.
+Ikaw: Walang bakanteng upuan.
+=> END
+
+~ sala
+Ikaw: Ang ingay sa sala. Tawanan, kantahan, videoke.
+Ikaw: Hindi ko pa alam noon na hindi ito laging ganito.
+=> END
+
+~ lolo_song
+Lolo: Isa pa! Para kay Nanay n'yo ito!
+Ikaw: Ang lakas ng boses ni Lolo sa videoke. Pumapalakpak pa rin ang lahat.
+=> END
+
+~ kids
+Ikaw: Si Ate at si Bunso, naghahabulan sa sala. Ang bilis nilang tumakbo.
+=> END
+
+~ parol
+Ikaw: Ang parol sa bintana. Si Lolo ang nagsasabit niyan taon-taon.
+=> END
+
+~ spaghetti
+Ikaw: Spaghetti, hamon, queso de bola. Amoy Pasko ang buong bahay.
+=> END
+
+~ echo
+Ikaw: Parang naamoy ko pa ang luto ni Nanay.
+Nanay: Ang mahalaga, kumpleto tayo sa mesa.
 => END

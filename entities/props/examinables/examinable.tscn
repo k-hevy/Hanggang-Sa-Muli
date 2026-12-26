@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://br35qftd51o5i"]
+
+[ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="4_6phbe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fnul5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8veen"]
+
+[node name="Examinable" type="StaticBody3D" unique_id=1131070216]
+script = ExtResource("4_6phbe")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1391387367]
+shape = SubResource("BoxShape3D_fnul5")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=573185333]
+mesh = SubResource("BoxMesh_8veen")

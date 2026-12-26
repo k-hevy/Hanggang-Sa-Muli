@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cl6p66rnpx6r8"]
+
+[ext_resource type="Script" uid="uid://c64tcrwlp64k3" path="res://components/interactable.gd" id="1_81rbx"]
+[ext_resource type="Script" uid="uid://e0ju0j1l7p8h" path="res://components/warmth.gd" id="2_glby5"]
+[ext_resource type="Script" uid="uid://c6ydbph0agvl8" path="res://components/task.gd" id="3_qm24o"]
+[ext_resource type="PackedScene" uid="uid://c27g7ohhtw881" path="res://levels/flashbacks/level_1.tscn" id="4_u004v"]
+[ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="5_m6cip"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvrhs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cus2n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1085x"]
+material = SubResource("StandardMaterial3D_cus2n")
+
+[node name="Level1" type="StaticBody3D" unique_id=929453876]
+script = ExtResource("1_81rbx")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1672672807]
+shape = SubResource("BoxShape3D_pvrhs")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=283184395]
+mesh = SubResource("BoxMesh_1085x")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2125066288]
+
+[node name="Warmth" type="Node3D" parent="." unique_id=723765297 node_paths=PackedStringArray("light", "glow_mesh")]
+script = ExtResource("2_glby5")
+light = NodePath("../OmniLight3D")
+glow_mesh = NodePath("../Visual")
+metadata/_custom_type_script = "uid://e0ju0j1l7p8h"
+
+[node name="Task" type="Node" parent="." unique_id=1206040571 node_paths=PackedStringArray("interactable", "warmth")]
+script = ExtResource("3_qm24o")
+task_id = &"level_4"
+stage_id = 4
+requires_flag = &"level_3_done"
+interactable = NodePath("..")
+warmth = NodePath("../Warmth")
+flashback_scene = ExtResource("4_u004v")
+metadata/_custom_type_script = "uid://c6ydbph0agvl8"
+
+[node name="FlagToggle" type="Node" parent="." unique_id=1521504602]
+script = ExtResource("5_m6cip")
+metadata/_custom_type_script = "uid://dmsqu7n3dvcud"
