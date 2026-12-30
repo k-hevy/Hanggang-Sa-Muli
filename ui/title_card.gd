@@ -16,6 +16,7 @@ func _ready() -> void:
 func play() -> void:
 	background.modulate.a = 0.0
 	show()
+	Audio.play_sfx("title_card")
 	var t := create_tween()
 	t.tween_property(background, "modulate:a", 1.0, fade_time)
 	await t.finished

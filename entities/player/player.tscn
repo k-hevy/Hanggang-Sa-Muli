@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cxarnsiv8tkbt"]
 
+[ext_resource type="Script" path="res://components/footsteps.gd" id="steps"]
 [ext_resource type="Script" uid="uid://wisfcqgok57m" path="res://entities/player/player.gd" id="1_b0kkn"]
 [ext_resource type="Script" uid="uid://dlugqg50ce5d3" path="res://components/interactor.gd" id="2_b0kkn"]
 
@@ -28,3 +29,6 @@ script = ExtResource("2_b0kkn")
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=129567381]
 shape = SubResource("CapsuleShape3D_u3f3p")
 debug_color = Color(0.58851814, 0.47739553, 0.7197829, 0.41960785)
+
+[node name="Footsteps" type="Node" parent="."]
+script = ExtResource("steps")

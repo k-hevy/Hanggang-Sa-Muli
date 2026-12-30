@@ -23,6 +23,7 @@ func start() -> void:
 	if lock_player:
 		Player.freeze(self, needs_cursor)
 	_on_start()
+	Audio.play_sfx("minigame_start")
 
 
 ## Override in the minigame to build its UI or reset its state.
@@ -33,6 +34,7 @@ func _on_start() -> void:
 ## Call this when the player wins.
 func finish() -> void:
 	active = false
+	Audio.play_sfx("minigame_solved")
 	if lock_player:
 		Player.unfreeze(self)
 	await get_tree().create_timer(0.4).timeout

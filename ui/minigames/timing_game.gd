@@ -84,11 +84,13 @@ func _attempt() -> void:
 
 func _on_hit() -> void:
 	_progress += 1
+	Audio.play_sfx("minigame_hit")
 	_flash = 1.0
 	_flash_color = success_color
 	step_succeeded.emit(_progress, steps_required)
 	if _progress >= steps_required:
 		_active = false
+		Audio.play_sfx("minigame_solved")
 		if lock_player:
 			Player.unfreeze(self)
 		await get_tree().create_timer(0.4).timeout
@@ -103,6 +105,7 @@ func _on_hit() -> void:
 func _on_miss() -> void:
 	_progress = 0
 	_flash = 1.0
+	Audio.play_sfx("minigame_miss")
 	_flash_color = fail_color
 	_reset_difficulty()
 	_pick_target()

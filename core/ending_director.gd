@@ -53,7 +53,6 @@ func _run() -> void:
 	await _say(doorbell_line)
 	await get_tree().create_timer(1.0).timeout
 
-	Audio.play_sfx("door_open")
 	GameState.set_flag(Flags.DOOR_OPEN)
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
@@ -66,6 +65,7 @@ func _run() -> void:
 	await get_tree().create_timer(hold_time).timeout
 	await title_card.play()
 	await get_tree().create_timer(6.0).timeout
+	Audio.stop_music()
 	GameState.reset()
 	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
 

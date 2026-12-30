@@ -79,6 +79,7 @@ func _ready() -> void:
 	if responses_menu.next_action.is_empty():
 		responses_menu.next_action = next_action
 
+	dialogue_label.spoke.connect(_on_spoke)
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
 
@@ -177,6 +178,16 @@ func next(next_id: String) -> void:
 #region Signals
 
 
+## A soft blip while text types, pitched by who is speaking.
+func _on_spoke(letter: String, letter_index: int, _speed: float) -> void:
+	if letter_index % 3 != 0 or letter == " ":
+		return
+	match dialogue_line.character:
+		"Lolo", "Tatay": Audio.blip("dialogue_blip_low")
+		"Ate", "Bunso": Audio.blip("dialogue_blip_high")
+		_: Audio.blip("dialogue_blip")
+
+
 func _on_mutation_cooldown_timeout() -> void:
 	if will_hide_balloon:
 		will_hide_balloon = false
@@ -208,7 +219,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		next(dialogue_line.next_id)
-	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
+	elif (event.is_action_pressed(next_action) or event.is_action_pressed(&"interact")) and get_viewport().gui_get_focus_owner() == balloon:
 		next(dialogue_line.next_id)
 
 

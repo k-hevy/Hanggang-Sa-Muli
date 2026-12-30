@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3n4vh81284bv"]
 
+[ext_resource type="Script" path="res://components/idle_life.gd" id="idle"]
 [ext_resource type="PackedScene" uid="uid://djf6otkku1qrc" path="res://entities/characters/lolo/Character_32.fbx" id="1_kr1hl"]
 
 [node name="Character_32" unique_id=1949936503 instance=ExtResource("1_kr1hl")]
@@ -29,3 +30,6 @@ bones/26/position = Vector3(2.7755576e-17, 0.14260897, -6.938894e-18)
 bones/29/position = Vector3(6.938894e-18, 0.41465223, 1.3877788e-17)
 bones/30/position = Vector3(2.0122792e-16, 0.4155836, 0)
 bones/31/position = Vector3(0, 0.14218543, 3.469447e-17)
+
+[node name="IdleLife" type="Node" parent="."]
+script = ExtResource("idle")

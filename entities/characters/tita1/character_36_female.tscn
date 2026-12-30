@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ltklkm6iolq8"]
 
+[ext_resource type="Script" path="res://components/idle_life.gd" id="idle"]
 [ext_resource type="PackedScene" uid="uid://bitwyxa68h0pr" path="res://entities/characters/tita1/Character_36_Female.fbx" id="1_2abq0"]
 
 [node name="Character_36_Female" unique_id=1213169819 instance=ExtResource("1_2abq0")]
@@ -28,3 +29,6 @@ bones/25/rotation = Quaternion(0.5124287, 0.004011774, 0.010370159, 0.8586578)
 bones/28/rotation = Quaternion(0.0007255564, 0.015161238, 0.9998644, 0.006392234)
 bones/29/rotation = Quaternion(-0.063135475, -0.00012886249, 0.010984013, 0.9979446)
 bones/30/rotation = Quaternion(0.50977534, -0.0038202733, -0.01043198, 0.86023587)
+
+[node name="IdleLife" type="Node" parent="."]
+script = ExtResource("idle")

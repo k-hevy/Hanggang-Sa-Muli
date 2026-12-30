@@ -16,14 +16,14 @@ ambient_light_color = Color(0.6925882, 0.34103286, 0.26228532, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ygo3e"]
 
-[node name="FlasbackBase" type="Node3D" unique_id=2119407484 node_paths=PackedStringArray("player_spawn", "intro", "outro", "activity", "activity_trigger", "exit_cube")]
+[node name="FlasbackBase" type="Node3D" unique_id=2119407484 node_paths=PackedStringArray("player_spawn", "intro", "outro", "activity", "activity_trigger")]
 script = ExtResource("1_ogox1")
 player_spawn = NodePath("PlayerSpawn")
 intro = NodePath("Intro")
 outro = NodePath("Outro")
 activity = NodePath("TimingGame")
 activity_trigger = NodePath("ActivityTrigger")
-exit_cube = NodePath("ExitCube")
+auto_leave = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=215404239]
 environment = SubResource("Environment_trqyb")
@@ -35,14 +35,6 @@ transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.2
 transform = Transform3D(-0.059879843, -0.93273664, -0.35555142, -0.5378661, -0.26991037, 0.7986542, -0.840901, 0.23906232, -0.48552525, 0, 5.8405437, -7.6867056)
 
 [node name="House" parent="." unique_id=1677042501 instance=ExtResource("2_ogox1")]
-
-[node name="ExitCube" type="StaticBody3D" parent="." unique_id=15971199]
-transform = Transform3D(0.99332947, -0.11119276, -0.030541113, 0.11073965, 0.9937182, -0.01615274, 0.03214532, 0.012662893, 0.999403, 2.0227795, 1.1836227, -2.3096542)
-script = ExtResource("2_ygo3e")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitCube" unique_id=661055642]
-shape = SubResource("BoxShape3D_u7q7u")
-debug_color = Color(0.64552623, 0.50819653, 0.34397018, 0.41960785)
 
 [node name="ActivityTrigger" type="StaticBody3D" parent="." unique_id=1355398491]
 transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, 0, 0.9609637, -4.7683716e-07)
@@ -69,4 +61,4 @@ metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 steps_required = 1
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=360265812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 0, 0.825, -1.2)

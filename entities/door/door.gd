@@ -99,6 +99,8 @@ func _set_open(value: bool) -> void:
 		opened.emit()
 	else:
 		closed.emit()
+	if not Engine.is_editor_hint():
+		Audio.play_sfx("door_open" if value else "door_close")
 
 
 func _on_flag_changed(flag: StringName) -> void:

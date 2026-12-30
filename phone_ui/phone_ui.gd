@@ -48,6 +48,8 @@ func add_message(sender: String, text: String, from_me: bool = false) -> void:
 	label.custom_minimum_size.x = 300
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if from_me else HORIZONTAL_ALIGNMENT_LEFT
 	messages.add_child(label)
+	if not from_me:
+		Audio.play_sfx("phone_message")
 
 
 ## Lines look like "Nanay: Uuwi ka ba?"
@@ -78,6 +80,7 @@ func offer_call(contact: String) -> void:
 func _on_reply_pressed() -> void:
 	reply_button.hide()
 	add_message("Ikaw", reply_button.text, true)
+	Audio.play_sfx("phone_send")
 	reply_sent.emit(reply_button.text)
 
 

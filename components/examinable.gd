@@ -21,6 +21,7 @@ func _ready() -> void:
 
 
 func _on_interacted(_by: Node) -> void:
+	Audio.play_sfx("interact_look")
 	await _trigger.play()
 	if once:
 		enabled = false

@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://oxd10it6fm0x"]
 
+[ext_resource type="PackedScene" path="res://entities/characters/tita2/character_38_female.tscn" id="guest2"]
+[ext_resource type="PackedScene" path="res://entities/characters/tita1/character_36_female.tscn" id="guest1"]
+[ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="guest0"]
+[ext_resource type="Script" path="res://components/flag_toggle.gd" id="g_toggle"]
+[ext_resource type="Script" path="res://components/character_pose.gd" id="g_pose"]
 [ext_resource type="PackedScene" uid="uid://u0gnaprhvaop" path="res://levels/house/house.tscn" id="1_getpj"]
 [ext_resource type="PackedScene" uid="uid://conhj0n6vdapn" path="res://entities/props/tasks/task_prop_1.tscn" id="2_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cddp8my2jh6s0" path="res://entities/props/mistletoe.tscn" id="3_074og"]
@@ -83,7 +88,7 @@ light_energy = 0.08
 light_color = Color(0.06386407, 0.1448164, 0.25510463, 1)
 
 [node name="EndingCamera" type="Camera3D" parent="World" unique_id=2087445479]
-transform = Transform3D(-0.9887564, 0, 0.14953527, 0, 1, 0, -0.14953527, 0, -0.9887564, 1.6834972, 2.033372, -12.489905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.5, -1.0)
 fov = 65.55618
 
 [node name="TaskProps" type="Node3D" parent="World" unique_id=925192833]
@@ -300,6 +305,30 @@ shape = SubResource("BoxShape3D_0cp0l")
 
 [node name="Visual" parent="World/Examinables/teddy" index="1" unique_id=573185333]
 visible = false
+
+[node name="Guests" type="Node3D" parent="World"]
+
+[node name="FlagToggle" type="Node" parent="World/Guests"]
+script = ExtResource("g_toggle")
+flag = &"door_open"
+
+[node name="Nanay" parent="World/Guests" instance=ExtResource("guest0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -3.7)
+
+[node name="CharacterPose" type="Node" parent="World/Guests/Nanay"]
+script = ExtResource("g_pose")
+
+[node name="Ate" parent="World/Guests" instance=ExtResource("guest1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -3.7)
+
+[node name="CharacterPose" type="Node" parent="World/Guests/Ate"]
+script = ExtResource("g_pose")
+
+[node name="Tita" parent="World/Guests" instance=ExtResource("guest2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -3.7)
+
+[node name="CharacterPose" type="Node" parent="World/Guests/Tita"]
+script = ExtResource("g_pose")
 
 [node name="Systems" type="Node3D" parent="." unique_id=430552784]
 

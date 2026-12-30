@@ -17,7 +17,7 @@ func try_interact(by: Node) -> void:
 
 
 func _find_target() -> Interactable:
-	if not enabled or not is_colliding():
+	if not enable or not is_colliding():
 		return null
 	var hit := get_collider() as Interactable   # the first thing hit must be an Interactable
 	if hit and hit.can_interact():

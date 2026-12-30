@@ -18,7 +18,7 @@ static var current: Player
 @onready var interactor: Interactor = $Head/Camera3D/InteractRay
 
 ## Who is freezing us right now, and whether that source needs the mouse cursor.
-var _locks: Dictionary[Object, bool] = {}
+var _locks: Dictionary = {}   # untyped: a freed key must still be erasable
 
 ## Read-only on purpose. Change it with lock() and unlock().
 var can_move: bool:

@@ -27,10 +27,23 @@ var _step := 0
 func _ready() -> void:
 	super._ready()
 	needs_cursor = true   # click-based, so the mouse cursor must show
+	if buttons_box.get_child_count() == 0:
+		_make_buttons()
 	for child in buttons_box.get_children():
 		if child is Button:
 			child.pressed.connect(_on_button_pressed.bind(child))
 	_validate()
+
+
+## One button per item, in random places. Add your own under %Buttons to style them by hand.
+func _make_buttons() -> void:
+	var items := Array(sequence)
+	items.shuffle()
+	for item: String in items:
+		var button := Button.new()
+		button.text = item
+		button.custom_minimum_size = Vector2(130, 56)
+		buttons_box.add_child(button)
 
 
 func _on_start() -> void:
@@ -73,6 +86,7 @@ func _on_button_pressed(button: Button) -> void:
 
 func _correct(button: Button) -> void:
 	button.disabled = true   # used up
+	Audio.play_sfx("minigame_hit")
 	_step += 1
 	step_succeeded.emit(_step, _order.size())
 	if _step >= _order.size():
@@ -84,6 +98,7 @@ func _correct(button: Button) -> void:
 
 func _mistake(button: Button) -> void:
 	button.modulate = Color(1.0, 0.4, 0.4)
+	Audio.play_sfx("minigame_miss")
 	create_tween().tween_property(button, "modulate", Color.WHITE, 0.4)
 	if reset_on_mistake:
 		failed.emit()

@@ -35,6 +35,7 @@ func _ready() -> void:
 func complete() -> void:
 	state = State.DONE
 	warmth.light_up()
+	Audio.play_sfx("light_up")
 	Events.task_completed.emit(task_id)
 	if echo:
 		await get_tree().create_timer(1.5).timeout   # let the player see it light up first

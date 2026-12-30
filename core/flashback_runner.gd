@@ -29,6 +29,7 @@ func _travel(task: Task) -> void:
 
 	# --- go there ---
 	player.lock(self)
+	Audio.play_sfx("memory_in")
 	await Transition.fade_out()
 	_hide_world()
 	var memory: Flashback = task.flashback_scene.instantiate()
@@ -44,6 +45,7 @@ func _travel(task: Task) -> void:
 
 	# --- come back ---
 	player.lock(self)
+	Audio.play_sfx("memory_out")
 	await Transition.fade_out()
 	memory.queue_free()
 	_show_world()
@@ -58,6 +60,7 @@ func _travel(task: Task) -> void:
 func _place_player(t: Transform3D) -> void:
 	player.global_transform = t
 	player.velocity = Vector3.ZERO
+	player.head.rotation.x = 0.0   # look straight ahead on arrival
 
 
 # World is removed (not just hidden) so its walls can't collide with the memory.

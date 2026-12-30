@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c27g7ohhtw881"]
 
+[ext_resource type="Script" path="res://components/character_pose.gd" id="nanay_pose"]
+[ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
+[ext_resource type="PackedScene" path="res://ui/minigames/sequence_game.tscn" id="seq_game"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_hqvgv"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="2_1l3v7"]
 [ext_resource type="Resource" uid="uid://ckwmtu5sgq6m3" path="res://data/dialogue/level_1.dialogue" id="2_o4q0j"]
@@ -33,15 +36,13 @@ size = Vector3(0.88839805, 1.4188455, 0.28399998)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uqxm0"]
 size = Vector3(0.3024521, 0.25, 0.3024521)
 
-[node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv")]
+[node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv") node_paths=PackedStringArray("activity")]
+activity = NodePath("SequenceGame")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016423225, 0.081284404, 0.13043547)
 light_energy = 1.4
 light_color = Color(0.97004265, 0.68417907, 0.1433348, 1)
-
-[node name="ExitCube" parent="." index="4" unique_id=15971199]
-prompt_text = "Go back"
 
 [node name="ActivityTrigger" parent="." index="5" unique_id=1355398491]
 transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, -3.0013201, 0.7572155, 1.2891557)
@@ -176,3 +177,19 @@ transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
 [editable path="Examinables/kids"]
 [editable path="Examinables/parol"]
 [editable path="Examinables/spaghetti"]
+
+[node name="Glow" type="OmniLight3D" parent="ActivityTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.3)
+light_color = Color(1, 0.78, 0.4, 1)
+light_energy = 1.2
+omni_range = 1.8
+
+[node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
+speaker = "Nanay"
+sequence = PackedStringArray("Sibuyas", "Bawang", "Manok", "Tubig", "Haluin")
+
+[node name="Nanay" parent="." instance=ExtResource("nanay")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0, 1.85)
+
+[node name="CharacterPose" type="Node" parent="Nanay"]
+script = ExtResource("nanay_pose")

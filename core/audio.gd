@@ -12,17 +12,56 @@ const SILENT := -80.0
 @onready var music: AudioStreamPlayer = $Music
 
 
+const SFX_DIR := "res://assets/audio/sfx/"
+const LOOPS := "res://assets/audio/loops/"
+
+var _blip := AudioStreamPlayer.new()
+
+
 func _ready() -> void:
+	# every file in the sfx folder is playable by its file name
+	for file in ResourceLoader.list_directory(SFX_DIR):
+		sfx[file.get_basename()] = load(SFX_DIR + file)
+	_blip.volume_db = -12.0
+	add_child(_blip)
+	present.stream = _loop("ambient_present")
+	flashback.stream = _loop("ambient_memory")
+	GameState.flag_changed.connect(_on_flag)
 	present.volume_db = 0.0
 	if present.stream:
 		present.play()
 	flashback.volume_db = SILENT
 	music.volume_db = SILENT
-	Events.flashback_started.connect(func(_s): _enter_flashback())
+	Events.flashback_started.connect(_enter_flashback)
 	Events.flashback_finished.connect(func(_s): _leave_flashback())
 
 
-func _enter_flashback() -> void:
+func _loop(file: String) -> AudioStream:
+	var stream: AudioStreamOggVorbis = load(LOOPS + file + ".ogg")
+	stream.loop = true
+	return stream
+
+
+func _on_flag(flag: StringName) -> void:
+	if flag == Flags.MISTLETOE:
+		play_sfx("pickup_mistletoe")
+	elif flag == Flags.DOOR_OPEN:
+		music.stream = _loop("music_ending")
+		_fade(music, -6.0)
+
+
+func stop_music() -> void:
+	_fade(music, SILENT)
+
+
+func blip(sfx_name: String) -> void:
+	_blip.stream = sfx.get(sfx_name)
+	_blip.play()
+
+
+func _enter_flashback(stage_id: int) -> void:
+	music.stream = _loop("music_memory" if stage_id < 3 else "music_sad")
+	music.stop()
 	_fade(present, SILENT)
 	_fade(flashback, 0.0)
 	_fade(music, -6.0)

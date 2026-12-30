@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d4b06lyc273si"]
 
+[ext_resource type="Script" path="res://components/idle_life.gd" id="idle"]
 [ext_resource type="PackedScene" uid="uid://bttfv2dm6evoy" path="res://entities/characters/mama/Character_33_Female.fbx" id="1_xl4i0"]
 
 [node name="Character_33_Female" unique_id=905392898 instance=ExtResource("1_xl4i0")]
@@ -34,3 +35,6 @@ bones/33/rotation = Quaternion(0.3365101, -0.6018373, 0.37243977, 0.62116146)
 bones/36/rotation = Quaternion(8.752488e-05, -0.012108741, 0.99982846, 0.014017341)
 bones/37/rotation = Quaternion(0.024406431, 8.186557e-05, -0.0014964163, 0.999701)
 bones/38/rotation = Quaternion(0.36086068, -0.6278469, 0.32511908, 0.6081821)
+
+[node name="IdleLife" type="Node" parent="."]
+script = ExtResource("idle")
