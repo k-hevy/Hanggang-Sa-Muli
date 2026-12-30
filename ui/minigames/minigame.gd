@@ -22,6 +22,7 @@ func start() -> void:
 	show()
 	if lock_player:
 		Player.freeze(self, needs_cursor)
+	get_tree().call_group(&"hud", "hide")
 	_on_start()
 	Audio.play_sfx("minigame_start")
 
@@ -39,4 +40,5 @@ func finish() -> void:
 		Player.unfreeze(self)
 	await get_tree().create_timer(0.4).timeout
 	hide()
+	get_tree().call_group(&"hud", "show")
 	solved.emit()

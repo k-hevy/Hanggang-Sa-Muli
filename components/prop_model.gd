@@ -34,7 +34,8 @@ var _visual: Node3D
 
 
 func _enter_tree() -> void:
-	_rebuild()
+	if _visual == null:   # rebuilding on every return would throw away the glow
+		_rebuild()
 
 
 func has_model() -> bool:

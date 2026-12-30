@@ -15,6 +15,9 @@ func _ready() -> void:
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
 	volume_slider.value_changed.connect(_on_volume_changed)
 	resume_button.pressed.connect(close)
+	quit_button.visible = not OS.has_feature("web")
+	%Sensitivity.value_changed.connect(func(v: float): Player.current.mouse_sensitivity = v)
+	%MenuButton.pressed.connect(_to_menu)
 	quit_button.pressed.connect(get_tree().quit)
 
 
@@ -32,6 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open() -> void:
 	show()
+	Audio.play_sfx("ui_pause")
 	get_tree().paused = true
 	Player.freeze(self, true)
 	resume_button.grab_focus()
@@ -46,3 +50,9 @@ func close() -> void:
 func _on_volume_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(value))
 	AudioServer.set_bus_mute(0, value <= 0.001)
+
+func _to_menu() -> void:
+	close()
+	Audio.stop_music()
+	GameState.reset()
+	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")

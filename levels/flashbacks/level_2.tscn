@@ -43,7 +43,8 @@ activity = NodePath("SequenceGame")
 light_color = Color(0.8847677, 0.7145957, 0.43766835, 1)
 
 [node name="ActivityTrigger" parent="." index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1, -3.9)
+prompt_text = "Balutin"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.2, -3.3)
 
 [node name="ActivityModel" parent="ActivityTrigger" instance=ExtResource("act_model")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -194,5 +195,7 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
+title = "Balutin ang mga regalo"
+hit_sound = "cloth_fold"
 speaker = "Tatay"
 sequence = PackedStringArray("Kay Nanay", "Kay Ate", "Kay Bunso", "Kay Lolo")

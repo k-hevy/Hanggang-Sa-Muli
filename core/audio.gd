@@ -24,6 +24,8 @@ func _ready() -> void:
 		sfx[file.get_basename()] = load(SFX_DIR + file)
 	_blip.volume_db = -12.0
 	add_child(_blip)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().node_added.connect(_wire_button)
 	present.stream = _loop("ambient_present")
 	flashback.stream = _loop("ambient_memory")
 	GameState.flag_changed.connect(_on_flag)
@@ -95,3 +97,8 @@ func play_sfx(sfx_name: String, volume_db: float = 0.0) -> void:
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
+
+func _wire_button(node: Node) -> void:
+	if node is BaseButton:
+		node.pressed.connect(play_sfx.bind("ui_click", -6.0))
+		node.mouse_entered.connect(play_sfx.bind("ui_hover", -10.0))

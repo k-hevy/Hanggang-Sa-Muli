@@ -9,6 +9,7 @@ enum State { LOCKED, READY, ACTIVE, DONE }
 
 @export var echo: DialogueTrigger   ## optional line that plays in the present after the memory
 @export var task_id: StringName
+@export var prompt := "Interact"   ## what "[E] ..." says for this task
 @export var stage_id: int               ## which memory this is (sent with the flashback events)
 @export var requires_flag: StringName   ## GameState flag that unlocks this task
 @export var interactable: Interactable
@@ -25,6 +26,7 @@ var state: State = State.LOCKED:
 
 func _ready() -> void:
 	add_to_group(&"tasks")
+	interactable.prompt_text = prompt
 	interactable.interacted.connect(_on_interacted)
 	GameState.flag_changed.connect(_on_flag_changed)
 	state_changed.connect(_on_state_changed)

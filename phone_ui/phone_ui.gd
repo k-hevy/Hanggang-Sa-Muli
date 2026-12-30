@@ -21,6 +21,22 @@ signal call_unanswered
 
 func _ready() -> void:
 	hide()
+	var frame := _box(Color(0.09, 0.06, 0.05), 36, 14)
+	frame.border_color = Color(0.02, 0.02, 0.02)
+	frame.set_border_width_all(10)
+	$Phone.add_theme_stylebox_override("panel", frame)
+	var column: VBoxContainer = $Phone/VBoxContainer
+	column.offset_left = 22
+	column.offset_top = 22
+	column.offset_right = -22
+	column.offset_bottom = -22
+	var header: Label = $Phone/VBoxContainer/Label
+	header.text = "Pamilya ♥"
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.add_theme_font_size_override("font_size", 30)
+	call_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	call_status.add_theme_font_size_override("font_size", 30)
+	reply_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	reply_button.hide()
 	call_button.hide()
 	call_status.hide()
@@ -45,11 +61,22 @@ func add_message(sender: String, text: String, from_me: bool = false) -> void:
 	var label := Label.new()
 	label.text = text if sender == "" else "%s: %s" % [sender, text]
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size.x = 300
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if from_me else HORIZONTAL_ALIGNMENT_LEFT
-	messages.add_child(label)
+	label.custom_minimum_size.x = 240
+	var bubble := PanelContainer.new()
+	bubble.add_theme_stylebox_override("panel", _box(Color(0.55, 0.33, 0.12) if from_me else Color(0.23, 0.17, 0.14), 16, 12))
+	bubble.size_flags_horizontal = Control.SIZE_SHRINK_END if from_me else Control.SIZE_SHRINK_BEGIN
+	bubble.add_child(label)
+	messages.add_child(bubble)
 	if not from_me:
 		Audio.play_sfx("phone_message")
+
+
+func _box(color: Color, radius: int, margin: int) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(radius)
+	box.set_content_margin_all(margin)
+	return box
 
 
 ## Lines look like "Nanay: Uuwi ka ba?"

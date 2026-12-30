@@ -71,6 +71,8 @@ func complete_task() -> void:
 	if is_task_done:
 		return
 	is_task_done = true
+	if activity_trigger and activity_trigger.has_node("Glow"):
+		activity_trigger.get_node("Glow").hide()
 	_set_exit_enabled(true)
 	task_done.emit()
 	if outro:

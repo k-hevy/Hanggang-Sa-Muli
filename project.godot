@@ -57,6 +57,7 @@ player=""
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom="res://ui/theme.tres"
 
 [input]
 

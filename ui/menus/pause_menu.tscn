@@ -60,3 +60,22 @@ vertical_alignment = 1
 [node name="VolumeSlider" type="HSlider" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=723516380]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="SensitivityLabel" type="Label" parent="ColorRect/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Mouse sensitivity"
+horizontal_alignment = 1
+
+[node name="Sensitivity" type="HSlider" parent="ColorRect/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 20)
+min_value = 0.0005
+max_value = 0.006
+step = 0.0001
+value = 0.002
+
+[node name="MenuButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main menu"

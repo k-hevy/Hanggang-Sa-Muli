@@ -17,6 +17,7 @@ balloon_scene = ExtResource("bal")
 
 [node name="Task" parent="." index="5" unique_id=1977868893 node_paths=PackedStringArray("echo")]
 echo = NodePath("../DialogueTrigger")
+prompt = "Mag-impake"
 task_id = &"level_3"
 stage_id = 3
 requires_flag = &"level_2_done"

@@ -8,7 +8,7 @@ signal lit
 ## Imported models are made of many meshes. Point this at the node that holds them
 ## and every mesh glows. (A PropModel next to this node is found automatically.)
 @export var glow_root: Node3D
-@export var warm_energy: float = 2.5
+@export var warm_energy: float = 1.2
 @export var warm_color: Color = Color(1.0, 0.75, 0.4)
 @export var cold_color: Color = Color(0.5, 0.55, 0.65)
 @export var duration: float = 1.5
@@ -22,7 +22,7 @@ signal lit
 @export_group("Hint pulse")
 ## Pulse gently from the start. Use it on an object the player should walk up to.
 @export var auto_hint: bool = false
-@export_range(0.0, 1.0) var hint_strength: float = 0.25
+@export_range(0.0, 1.0) var hint_strength: float = 0.6
 @export var hint_time: float = 1.2   ## seconds for each half of the pulse
 
 var is_lit: bool = false

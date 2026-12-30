@@ -41,6 +41,7 @@ light_energy = 0.35
 light_color = Color(0.32623187, 0.3084658, 0.28006762, 1)
 
 [node name="ActivityTrigger" parent="." index="4"]
+prompt_text = "Isabit"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.35)
 
 [node name="ActivityModel" parent="ActivityTrigger" instance=ExtResource("act_model")]
@@ -51,6 +52,7 @@ visible = false
 
 [node name="TimingGame" parent="."]
 steps_required = 4
+title = "Isabit ang parol ni Lolo"
 
 [node name="Intro" parent="." index="6" unique_id=125278525]
 dialogue = ExtResource("2_3x6gf")

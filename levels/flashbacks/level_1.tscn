@@ -45,6 +45,7 @@ light_energy = 1.4
 light_color = Color(0.97004265, 0.68417907, 0.1433348, 1)
 
 [node name="ActivityTrigger" parent="." index="5" unique_id=1355398491]
+prompt_text = "Lutuin"
 transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, -3.0013201, 0.7572155, 1.2891557)
 
 [node name="pot2" parent="ActivityTrigger" index="0" unique_id=265674132 instance=ExtResource("2_olyuj")]
@@ -185,6 +186,8 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
+title = "Lutuin ang Noche Buena"
+hit_sound = "spoon_stir"
 speaker = "Nanay"
 sequence = PackedStringArray("Sibuyas", "Bawang", "Manok", "Tubig", "Haluin")
 

@@ -18,6 +18,7 @@ metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
 [node name="Task" parent="." index="5" unique_id=1977868893 node_paths=PackedStringArray("echo")]
 echo = NodePath("../DialogueTrigger")
+prompt = "Lutuin"
 task_id = &"level_1"
 stage_id = 1
 requires_flag = &"mistletoe"

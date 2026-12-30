@@ -54,6 +54,11 @@ func _run() -> void:
 	await get_tree().create_timer(1.0).timeout
 
 	GameState.set_flag(Flags.DOOR_OPEN)
+	if ending_camera:   # the whole house turns warm as the family comes in
+		var house := ending_camera.get_parent().get_node("House")
+		var warm := create_tween().set_parallel()
+		warm.tween_property(house, "light_energy", 1.2, 2.0)
+		warm.tween_property(house, "light_color", Color(1.0, 0.72, 0.38), 2.0)
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
 	await get_tree().create_timer(2.0).timeout

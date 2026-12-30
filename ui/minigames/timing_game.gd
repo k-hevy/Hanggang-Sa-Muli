@@ -12,6 +12,8 @@ signal step_succeeded(step: int, total: int)
 signal failed
 signal solved
 
+@export var title: String = ""
+
 @export_group("Difficulty")
 @export var steps_required: int = 3
 @export var spin_speed: float = 180.0          ## degrees per second
@@ -51,6 +53,9 @@ func _ready() -> void:
 
 
 func start() -> void:
+	%Title.text = title
+	Audio.play_sfx("minigame_start")
+	get_tree().call_group(&"hud", "hide")
 	_progress = 0
 	_reset_difficulty()
 	_angle = 0.0
@@ -95,6 +100,7 @@ func _on_hit() -> void:
 			Player.unfreeze(self)
 		await get_tree().create_timer(0.4).timeout
 		hide()
+		get_tree().call_group(&"hud", "show")
 		solved.emit()
 		return
 	_speed += speed_up_per_step
@@ -123,6 +129,7 @@ func _pick_target() -> void:
 
 
 func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.03, 0.02, 0.65))
 	var c := size / 2.0
 	draw_arc(c, radius, 0.0, TAU, 96, ring_color.lerp(_flash_color, _flash), 6.0, true)
 

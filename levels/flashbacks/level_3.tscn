@@ -44,6 +44,7 @@ light_energy = 0.6
 light_color = Color(0.50163317, 0.4220537, 0.23051584, 1)
 
 [node name="ActivityTrigger" parent="." index="4"]
+prompt_text = "Mag-impake"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.8, -2.6)
 
 [node name="ActivityModel" parent="ActivityTrigger" instance=ExtResource("act_model")]
@@ -191,11 +192,13 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
+title = "Iimpake ang maleta ni Nanay"
+hit_sound = "zipper"
 speaker = "Nanay"
 sequence = PackedStringArray("Damit", "Litrato", "Pasaporte", "Isara")
 
 [node name="Nanay" parent="." instance=ExtResource("nanay")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.3, 0, -2.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.1, 0, -2.3)
 
 [node name="CharacterPose" type="Node" parent="Nanay"]
 script = ExtResource("nanay_pose")

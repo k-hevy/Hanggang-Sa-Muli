@@ -6,6 +6,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	add_to_group(&"hud")
 	label.hide()
 	Events.prompt_changed.connect(_on_prompt_changed)
 	Events.flashback_started.connect(func(_s): objective.text = "Look around. Use the object under the warm light.")

@@ -9,6 +9,11 @@ class_name SequenceGame
 signal step_succeeded(step: int, total: int)
 
 @export var speaker: String = "Nanay"
+@export var title: String = ""
+@export var hit_sound: String = ""
+## How many items are called at once, and how long you have to read them.
+@export_range(1, 3) var call_size := 2
+@export var show_time := 1.8
 ## The order the ingredients are called. Must match the button texts exactly.
 @export var sequence: PackedStringArray = ["Sibuyas", "Bawang", "Manok", "Tubig", "Haluin"]
 ## New random order each play. The last item always stays last (the stir).
@@ -22,6 +27,7 @@ signal step_succeeded(step: int, total: int)
 
 var _order: Array[String] = []
 var _step := 0
+var _call_id := 0
 
 
 func _ready() -> void:
@@ -42,11 +48,13 @@ func _make_buttons() -> void:
 	for item: String in items:
 		var button := Button.new()
 		button.text = item
-		button.custom_minimum_size = Vector2(130, 56)
+		button.custom_minimum_size = Vector2(170, 110)
+		button.add_theme_font_size_override("font_size", 30)
 		buttons_box.add_child(button)
 
 
 func _on_start() -> void:
+	%Title.text = title
 	_build_order()
 	_reset_progress()
 
@@ -70,9 +78,21 @@ func _reset_progress() -> void:
 	_show_step()
 
 
+## Calls the next few items, then hides them so you have to remember.
 func _show_step() -> void:
-	instruction.text = "%s: %s!" % [speaker, _order[_step]]
-	progress_label.text = "%d / %d" % [_step, _order.size()]
+	_call_id += 1
+	var id := _call_id
+	var start := _step - _step % call_size
+	var called := _order.slice(start, start + call_size)
+	instruction.text = "%s: %s!" % [speaker, ", ".join(called)]
+	_update_progress()
+	await get_tree().create_timer(show_time).timeout
+	if id == _call_id and active:
+		instruction.text = "Ano nga ulit...?"
+
+
+func _update_progress() -> void:
+	progress_label.text = "%s%s" % ["● ".repeat(_step), "○ ".repeat(_order.size() - _step)]
 
 
 func _on_button_pressed(button: Button) -> void:
@@ -87,22 +107,33 @@ func _on_button_pressed(button: Button) -> void:
 func _correct(button: Button) -> void:
 	button.disabled = true   # used up
 	Audio.play_sfx("minigame_hit")
+	if hit_sound != "":
+		Audio.play_sfx(hit_sound)
 	_step += 1
 	step_succeeded.emit(_step, _order.size())
 	if _step >= _order.size():
-		progress_label.text = "%d / %d" % [_step, _order.size()]
+		_call_id += 1
+		_update_progress()
+		instruction.text = "Ayos!"
 		finish()
-	else:
+	elif _step % call_size == 0:
 		_show_step()
+	else:
+		_update_progress()
 
 
+## A wrong pick undoes the current group and calls it again.
 func _mistake(button: Button) -> void:
-	button.modulate = Color(1.0, 0.4, 0.4)
 	Audio.play_sfx("minigame_miss")
+	button.modulate = Color(1.0, 0.4, 0.4)
 	create_tween().tween_property(button, "modulate", Color.WHITE, 0.4)
-	if reset_on_mistake:
-		failed.emit()
-		_reset_progress()
+	while _step % call_size != 0:
+		_step -= 1
+		for child: Button in buttons_box.get_children():
+			if child.text == _order[_step]:
+				child.disabled = false
+	failed.emit()
+	_show_step()
 
 
 ## Catch typos at startup instead of locking the player in a game that can't be won.
