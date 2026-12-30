@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cnn3k2piefsp0" path="res://entities/props/tasks/task_prop.tscn" id="1_i4iwl"]
 [ext_resource type="PackedScene" uid="uid://2gttbcgjgim5" path="res://levels/flashbacks/level_2.tscn" id="2_o0py0"]
+[ext_resource type="PackedScene" uid="uid://c0pxnwl8j0x36" path="res://assets/kit/props/Gift_Box_Large_Plaid.glb" id="m_prop"]
 
 [node name="TaskProp2" unique_id=579780432 instance=ExtResource("1_i4iwl")]
 
@@ -10,3 +11,6 @@ task_id = &"level_2"
 stage_id = 2
 requires_flag = &"level_1_done"
 flashback_scene = ExtResource("2_o0py0")
+
+[node name="Model" parent="." index="5" unique_id=819991755]
+model = ExtResource("m_prop")

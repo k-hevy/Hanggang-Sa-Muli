@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hanggang Sa Muli"
-run/main_scene="uid://oxd10it6fm0x"
+run/main_scene="uid://dbc5pxk1ok7mb"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

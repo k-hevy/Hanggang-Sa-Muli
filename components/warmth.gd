@@ -5,10 +5,15 @@ signal lit
 
 @export var light: OmniLight3D
 @export var glow_mesh: MeshInstance3D
+## Imported models are made of many meshes. Point this at the node that holds them
+## and every mesh glows. (A PropModel next to this node is found automatically.)
+@export var glow_root: Node3D
 @export var warm_energy: float = 2.5
 @export var warm_color: Color = Color(1.0, 0.75, 0.4)
 @export var cold_color: Color = Color(0.5, 0.55, 0.65)
 @export var duration: float = 1.5
+## Models keep their own colours when lit. Untick to tint them warm instead.
+@export var keep_model_colors: bool = true
 
 @export_group("Memory glow")
 ## Already glowing when the scene loads. Tick this on the objects that glow in a memory.
@@ -21,19 +26,14 @@ signal lit
 @export var hint_time: float = 1.2   ## seconds for each half of the pulse
 
 var is_lit: bool = false
-var _mat: StandardMaterial3D
+var _glow: Array[Dictionary] = []   # one entry per material: {mat, albedo, had_emission, emission, energy, model}
 var _current := 0.0
 var _hint_tween: Tween
 
 
 func _ready() -> void:
 	add_to_group(&"warmth")
-	if glow_mesh:
-		var base := glow_mesh.get_active_material(0) as StandardMaterial3D
-		if base:
-			_mat = base.duplicate()
-			glow_mesh.set_surface_override_material(0, _mat)
-			_mat.emission_enabled = true
+	_collect_glow()
 	if start_lit:
 		is_lit = true
 		_set_state(1.0)
@@ -69,12 +69,60 @@ func stop_hint(reset: bool = true) -> void:
 		_set_state(0.0)
 
 
+## Finds every mesh that should glow and gives each material its own copy.
+func _collect_glow() -> void:
+	var meshes: Array[MeshInstance3D] = []
+	var is_model := false
+	var prop_model := _find_prop_model()
+	if prop_model and prop_model.has_model():
+		_add_meshes(prop_model, meshes)
+		is_model = true
+	elif glow_root:
+		_add_meshes(glow_root, meshes)
+		is_model = true
+	elif glow_mesh:
+		meshes.append(glow_mesh)
+	for mesh in meshes:
+		var surface_count := mesh.mesh.get_surface_count() if mesh.mesh else 0
+		for surface in surface_count:
+			var base := mesh.get_active_material(surface) as StandardMaterial3D
+			if base == null:
+				continue
+			var mat := base.duplicate() as StandardMaterial3D
+			mesh.set_surface_override_material(surface, mat)
+			_glow.append({"mat": mat, "albedo": base.albedo_color, "had_emission": base.emission_enabled,
+					"emission": base.emission, "energy": base.emission_energy_multiplier, "model": is_model})
+			mat.emission_enabled = true
+
+
+func _find_prop_model() -> PropModel:
+	if get_parent() == null:
+		return null
+	for sibling in get_parent().get_children():
+		if sibling is PropModel:
+			return sibling
+	return null
+
+
+func _add_meshes(root: Node, into: Array[MeshInstance3D]) -> void:
+	if root is MeshInstance3D:
+		into.append(root)
+	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		into.append(mesh)
+
+
 func _set_state(v: float) -> void:
 	_current = v
 	if light:
 		light.light_energy = lerpf(0.0, warm_energy, v)
 		light.light_color = cold_color.lerp(warm_color, v)
-	if _mat:
-		_mat.albedo_color = cold_color.lerp(warm_color, v)
-		_mat.emission = warm_color
-		_mat.emission_energy_multiplier = lerpf(0.0, 2.0, v)
+	for g in _glow:
+		var mat: StandardMaterial3D = g.mat
+		var lit_tint: Color = Color.WHITE if (g.model and keep_model_colors) else warm_color
+		mat.albedo_color = (g.albedo as Color) * cold_color.lerp(lit_tint, v)
+		if g.had_emission:
+			mat.emission = g.emission
+			mat.emission_energy_multiplier = lerpf(0.0, maxf(g.energy, 1.0) * 1.5, v)   # models that already glow: switch their glow on
+		else:
+			mat.emission = warm_color
+			mat.emission_energy_multiplier = lerpf(0.0, 0.35 if g.model else 2.0, v)   # a soft warm glow

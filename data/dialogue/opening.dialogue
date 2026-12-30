@@ -1,49 +1,100 @@
 ~ start
-Ikaw: Ang tahimik...
-Ikaw: Ang dilim na rin dito.
+Ikaw: ...
+Ikaw: Bukas pa pala ang bentilador. Iniwan ko na namang bukas buong araw.
+Ikaw: Sayang sa kuryente. Sige lang. Wala namang magagalit.
+Ikaw: Anong petsa na ba? Beinte-kuwatro.
+Ikaw: Beinte-kuwatro na pala.
+Ikaw: Parang kahapon lang, Oktubre pa.
 Phone: "Uuwi ka ba?"
-Ikaw: Mamaya na lang.
+Ikaw: Ayan na naman.
+Ikaw: Ano'ng isasagot ko? Na pagod ako? Na marami pang trabaho?
+Ikaw: Wala naman akong trabaho bukas.
+Ikaw: Mamaya na lang. Mamaya ko na sasagutin.
+Ikaw: Sinabi ko rin 'yan noong isang taon.
+Ikaw: Buksan ko muna ang ilaw... o huwag na. Kabisado ko naman ang bahay na 'to.
 => END
 
 ~ mistletoe
-Ikaw: Sulat ni Lolo.
+Ikaw: Ano 'to? Tuyong dahon?
+Ikaw: Teka. Mistletoe. Ito 'yung isinasabit ni Lolo sa may pinto.
+Ikaw: May nakatali pang papel. Sulat-kamay niya.
 Lolo (note): "Hawakan mo lang kapag nalulungkot ka."
+Ikaw: Lo naman.
+Ikaw: Hindi naman ako malungkot. Pagod lang.
+Ikaw: ...Sino bang niloloko ko? Ako lang naman ang tao rito.
+Ikaw: Sige, Lo. Hahawakan ko. Ngayong gabi lang.
 => END
 
 ~ clock
-Ikaw: Tik, tak, tik, tak. Ang lakas pala ng orasan kapag walang ibang ingay.
+Ikaw: Tik, tak. Tik, tak.
+Ikaw: Ang lakas pala ng orasan kapag walang ibang ingay.
+Ikaw: Dati hindi ko ito naririnig. Ang daming mas maingay.
 => END
 
 ~ fan
-Ikaw: Umiikot pa rin ang bentilador. Kahit Disyembre, hindi ko na pinapatay.
-Ikaw: Para may tunog man lang.
+Ikaw: Umiikot pa rin ang bentilador. Kahit Disyembre.
+Ikaw: Hindi naman mainit. Ayoko lang ng sobrang tahimik.
 => END
 
 ~ fridge
-Ikaw: Tubig. Isang lalagyan ng tira-tira. Hindi ito Noche Buena.
+Ikaw: Tubig. Kalahating itlog. Tira noong Lunes.
+Ikaw: Noche Buena ng isang matanda na, ha.
+Ikaw: Magpapa-deliver na lang ako. Kung may bukas pa.
 => END
 
 ~ table
 Ikaw: Anim na upuan. Isa lang ang ginagamit ko.
+Ikaw: Ito ang kay Nanay, malapit sa kusina. Lagi kasi siyang tumatayo.
+Ikaw: Ito naman kay Lolo, sa dulo. Para kita niya raw kaming lahat.
 => END
 
 ~ box
-Ikaw: Nasa kahon pa rin ang mga dekorasyon. Hindi ko na binuksan ngayong taon.
+Ikaw: Mga dekorasyon. Nakakahon pa.
+Ikaw: Sabi ko ilalabas ko nitong Nobyembre.
+Ikaw: Para kanino ko naman isasabit?
 => END
 
 ~ photos
 Ikaw: Mga litrato. Hindi ko na sila tinitingnan.
 Ikaw: Mas madaling hindi tumingin.
+Ikaw: Kapag tiningnan ko, bibilangin ko kung sino ang wala.
 => END
 
 ~ window
-Ikaw: Madilim sa labas. Sa kabilang bahay, may parol na nakasabit.
+Ikaw: May parol sa kabilang bahay. Ang liwanag.
+Ikaw: May kumakanta pa. Videoke siguro.
+Ikaw: Isasara ko na lang ang kurtina. Mamaya.
 => END
 
 ~ door
-Ikaw: Mamayang hatinggabi, Pasko na. Wala namang kakatok.
+Ikaw: Mamayang hatinggabi, Pasko na.
+Ikaw: Wala namang kakatok.
+Ikaw: Bakit ko ba tinitingnan?
 => END
 
 ~ lolo_room
-Ikaw: Ang kuwarto ni Lolo. Hindi pa rin nagagalaw mula noon.
+Ikaw: Ang kuwarto ni Lolo.
+Ikaw: Nililinis ko pa rin minsan. Hindi ko lang ginagalaw ang gamit.
+Ikaw: Parang babalik pa siya at hahanapin ang salamin niya.
+=> END
+
+~ tree
+Ikaw: Ang puno. Hindi ko maalala kung kailan huling umilaw.
+Ikaw: Ako dati ang naglalagay ng bituin. Binubuhat pa ako ni Tatay.
+=> END
+
+~ tv
+Ikaw: Patay ang TV. Dati, hindi ito tumatahimik tuwing Pasko.
+Ikaw: Pareho lang naman ang palabas taon-taon. Pinapanood pa rin namin.
+=> END
+
+~ cookies
+Ikaw: Gatas at biskwit. Nakasanayan ko na lang ihanda.
+Ikaw: Ako rin naman ang kakain.
+=> END
+
+~ teddy
+Ikaw: Kay Bunso ito. Hindi siya makatulog dati nang wala ito.
+Ikaw: Ngayon, may sarili na siyang anak.
+Ikaw: Hindi ko pa nakikita nang personal.
 => END

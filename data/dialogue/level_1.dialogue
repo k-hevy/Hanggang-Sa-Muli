@@ -1,42 +1,84 @@
 ~ start
+Ikaw: Teka... nasaan ako?
+Ikaw: Ang liwanag. Ang init. May amoy bawang.
+Ikaw: Bakit ang taas ng mesa?
+Ikaw: Ang liit ng kamay ko. Bata ako ulit.
 Nanay: Anak, halika dito! Malapit nang maghatinggabi.
-Nanay: Ikaw ang taga-halo ngayong taon, ha? Nandiyan lang ang kaldero.
+Ikaw: Nay?
+Ikaw: Ang bata pa niya. Wala pa siyang puting buhok.
+Nanay: O, bakit ganyan ka makatingin? May dumi ba ako sa mukha?
+Ikaw: Wala po.
+Ikaw: Na-miss ko lang po kayo. Hindi ko lang masabi.
+Nanay: Ikaw ang taga-halo ngayong taon, ha? Malaki ka na.
+Lolo: Malaki na raw! Hindi pa nga abot ang kaldero!
+Nanay: Tay, huwag n'yong asarin. Iiyak na naman 'yan.
+Ikaw: Ganito pala kaingay dito. Nakalimutan ko na.
+Nanay: Mag-ikot ka muna kung gusto mo. Tapos balik ka sa kusina.
+Ikaw: Sige. Titingin muna ako. Baka hindi ko na ito makita ulit.
 => END
 
 ~ finish
+Ikaw: Dahan-dahan. Huwag didikit sa ilalim. Sabi niya 'yan dati.
 Nanay: Ayan! Ang bango na. Ganyan nga.
+Ikaw: Natatandaan ko pa pala.
+Nanay: Tikman mo. Kulang ba sa asin?
+Ikaw: Tamang-tama po.
+Ikaw: Ilang taon kong hinanap ang lasang 'to sa mga karinderya.
+Nanay: Balang araw, ikaw na ang magluluto para sa amin.
+Ikaw: Nay, hindi po ako marunong.
+Nanay: Matututo ka. Ang importante, may uuwian ang lahat.
 Nanay: Tandaan mo, anak. Hindi mahalaga kung gaano karami ang handa. Ang mahalaga, kumpleto tayo sa mesa.
 Ikaw: Opo, Nay.
+Ikaw: Kumpleto pa kami rito. Hindi ko man lang alam na suwerte na pala 'yon.
+Lolo: Alas-dose na! Maligayang Pasko!
+Ikaw: Maligayang Pasko po.
+Ikaw: Ayoko pang umalis. Kahit limang minuto pa.
 => END
 
 ~ table
-Ikaw: Ang dami nating lahat noon.
-Ikaw: Walang bakanteng upuan.
+Ikaw: Ang dami naming lahat noon.
+Ikaw: Walang bakanteng upuan. Kulang pa nga.
+Ikaw: Nakaupo ako dati sa baligtad na timba. Tuwang-tuwa pa ako.
 => END
 
 ~ sala
-Ikaw: Ang ingay sa sala. Tawanan, kantahan, videoke.
-Ikaw: Hindi ko pa alam noon na hindi ito laging ganito.
+Ikaw: Ang ingay sa sala. Tawanan, kantahan, sigawan.
+Ikaw: Naiinis ako dati kasi hindi ko marinig ang TV.
+Ikaw: Kung puwede lang, iuuwi ko ang ingay na 'to.
 => END
 
 ~ lolo_song
 Lolo: Isa pa! Para kay Nanay n'yo ito!
-Ikaw: Ang lakas ng boses ni Lolo sa videoke. Pumapalakpak pa rin ang lahat.
+Ikaw: Ang lakas ng boses ni Lolo. Wala sa tono.
+Ikaw: Pero pumapalakpak pa rin ang lahat.
+Lolo: O, apo! Kanta ka rin!
+Ikaw: Mamaya na po, Lo.
+Ikaw: Mamaya. Lagi na lang mamaya.
 => END
 
 ~ kids
-Ikaw: Si Ate at si Bunso, naghahabulan sa sala. Ang bilis nilang tumakbo.
+Ikaw: Si Ate at si Bunso, naghahabulan.
+Ikaw: Si Bunso, hindi pa marunong tumakbo nang diretso.
+Ikaw: Kailan kami huling naghabulan? Hindi ko alam na huli na pala 'yon.
 => END
 
 ~ parol
-Ikaw: Ang parol sa bintana. Si Lolo ang nagsasabit niyan taon-taon.
+Ikaw: Ang parol sa bintana. Si Lolo ang may gawa niyan.
+Ikaw: Kawayan, papel de hapon, at isang bumbilya.
+Ikaw: Sabi niya, para raw makita namin ang bahay kahit gabi na.
 => END
 
 ~ spaghetti
-Ikaw: Spaghetti, hamon, queso de bola. Amoy Pasko ang buong bahay.
+Ikaw: Spaghetti na matamis. Hamon. Queso de bola.
+Ikaw: Amoy Pasko ang buong bahay.
+Ikaw: Isang subo lang. Hindi naman siguro mapapansin ni Nanay.
+Nanay: Nakita kita!
 => END
 
 ~ echo
-Ikaw: Parang naamoy ko pa ang luto ni Nanay.
+Ikaw: Nakabalik na ako.
+Ikaw: Parang naaamoy ko pa ang luto ni Nanay.
+Ikaw: Ang tagal ko na palang hindi nagluto ng kahit ano.
 Nanay: Ang mahalaga, kumpleto tayo sa mesa.
+Ikaw: Kumpleto... Puwede pa kaya?
 => END

@@ -67,7 +67,7 @@ func _run() -> void:
 	await title_card.play()
 	await get_tree().create_timer(6.0).timeout
 	GameState.reset()
-	get_tree().change_scene_to_file("res://ui/start_screen.tscn")
+	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
 
 
 func _say(trigger: DialogueTrigger) -> void:

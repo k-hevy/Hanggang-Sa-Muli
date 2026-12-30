@@ -3,24 +3,176 @@
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_hqvgv"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="2_1l3v7"]
 [ext_resource type="Resource" uid="uid://ckwmtu5sgq6m3" path="res://data/dialogue/level_1.dialogue" id="2_o4q0j"]
+[ext_resource type="PackedScene" uid="uid://b1ng3arv3srbk" path="res://assets/kit/props/pot.glb" id="2_olyuj"]
 [ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="4_i8fl0"]
+[ext_resource type="PackedScene" uid="uid://d3n4vh81284bv" path="res://entities/characters/lolo/character_32.tscn" id="6_vq3ik"]
+[ext_resource type="Script" uid="uid://cmyhub1mpk1xf" path="res://components/character_pose.gd" id="7_biyl1"]
+[ext_resource type="PackedScene" uid="uid://dhaqwu3x3yi10" path="res://entities/characters/bunso/character_40_female.tscn" id="8_bqxx4"]
+[ext_resource type="PackedScene" uid="uid://ltklkm6iolq8" path="res://entities/characters/tita1/character_36_female.tscn" id="9_q7f43"]
+[ext_resource type="PackedScene" uid="uid://b5y86yhv1pnti" path="res://assets/kit/props/parol.glb" id="10_k5j2g"]
+[ext_resource type="PackedScene" uid="uid://cnjehoahg6k8y" path="res://assets/kit/props/plate.glb" id="11_584e7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryguw"]
+size = Vector3(0.30493164, 0.23120117, 0.4058838)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40xmb"]
+size = Vector3(1.58, 0.72, 1.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_apw7v"]
+size = Vector3(0.98, 0.92, 1.94)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpa5n"]
+size = Vector3(0.6, 1.75, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wytft"]
+size = Vector3(0.48000002, 1.4, 1.1625)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0agu"]
+size = Vector3(0.88839805, 1.4188455, 0.28399998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uqxm0"]
+size = Vector3(0.3024521, 0.25, 0.3024521)
 
 [node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv")]
+
+[node name="House" parent="." index="3" unique_id=1677042501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016423225, 0.081284404, 0.13043547)
+light_energy = 1.4
+light_color = Color(0.97004265, 0.68417907, 0.1433348, 1)
 
 [node name="ExitCube" parent="." index="4" unique_id=15971199]
 prompt_text = "Go back"
 
-[node name="Examinables" type="Node3D" parent="." index="6" unique_id=1904140565]
+[node name="ActivityTrigger" parent="." index="5" unique_id=1355398491]
+transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, -3.0013201, 0.7572155, 1.2891557)
 
-[node name="Examinable" parent="Examinables" index="0" unique_id=1131070216 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.610783, 0.42950416, -2.4358778)
+[node name="pot2" parent="ActivityTrigger" index="0" unique_id=265674132 instance=ExtResource("2_olyuj")]
+transform = Transform3D(1, 0, 0, -2.2551405e-16, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="ActivityTrigger" index="1" unique_id=686197486]
+transform = Transform3D(1, 0, 0, -1.10137593e-13, 1, 0, 0, 0, 1, -0.004272461, 0.11022949, -0.011413574)
+shape = SubResource("BoxShape3D_ryguw")
+
+[node name="MeshInstance3D" parent="ActivityTrigger" index="2" unique_id=2079528267]
+visible = false
+
+[node name="Intro" parent="." index="6" unique_id=125278525]
+dialogue = ExtResource("2_o4q0j")
+
+[node name="Outro" parent="." index="7" unique_id=380679627]
+dialogue = ExtResource("2_o4q0j")
+
+[node name="Examinables" type="Node3D" parent="." index="10" unique_id=515554443]
+
+[node name="table" parent="Examinables" index="0" unique_id=1131070216 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.36, 1)
 dialogue = ExtResource("2_o4q0j")
 title = "table"
 balloon_scene = ExtResource("4_i8fl0")
-prompt_text = "interact"
+prompt_text = "Look"
 
-[node name="Intro" parent="." index="7" unique_id=125278525]
-dialogue = ExtResource("2_o4q0j")
+[node name="Collision" parent="Examinables/table" index="0" unique_id=1391387367]
+shape = SubResource("BoxShape3D_40xmb")
 
-[node name="Outro" parent="." index="8" unique_id=380679627]
+[node name="Visual" parent="Examinables/table" index="1" unique_id=573185333]
+visible = false
+
+[node name="sala" parent="Examinables" index="1" unique_id=517077087 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.46, -2.4)
 dialogue = ExtResource("2_o4q0j")
+title = "sala"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Collision" parent="Examinables/sala" index="0" unique_id=1391387367]
+shape = SubResource("BoxShape3D_apw7v")
+
+[node name="Visual" parent="Examinables/sala" index="1" unique_id=573185333]
+visible = false
+
+[node name="lolo_song" parent="Examinables" index="2" unique_id=977055993 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.45)
+dialogue = ExtResource("2_o4q0j")
+title = "lolo_song"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Collision" parent="Examinables/lolo_song" index="0" unique_id=1391387367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_xpa5n")
+
+[node name="Visual" parent="Examinables/lolo_song" index="1" unique_id=573185333]
+visible = false
+
+[node name="Lolo" parent="Examinables/lolo_song" index="2" unique_id=1949936503 instance=ExtResource("6_vq3ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CharacterPose" type="Node" parent="Examinables/lolo_song/Lolo" index="2" unique_id=744294543]
+script = ExtResource("7_biyl1")
+
+[node name="kids" parent="Examinables" index="3" unique_id=1196800427 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0, -2.45)
+dialogue = ExtResource("2_o4q0j")
+title = "kids"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Collision" parent="Examinables/kids" index="0" unique_id=1391387367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.018750012)
+shape = SubResource("BoxShape3D_wytft")
+
+[node name="Visual" parent="Examinables/kids" index="1" unique_id=573185333]
+visible = false
+
+[node name="Bunso" parent="Examinables/kids" index="2" unique_id=58041194 instance=ExtResource("8_bqxx4")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, -0.4)
+
+[node name="CharacterPose" type="Node" parent="Examinables/kids/Bunso" index="2" unique_id=1396004739]
+script = ExtResource("7_biyl1")
+
+[node name="Ate" parent="Examinables/kids" index="3" unique_id=1213169819 instance=ExtResource("9_q7f43")]
+transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0.8, 0, 0, 0.4)
+
+[node name="CharacterPose" type="Node" parent="Examinables/kids/Ate" index="2" unique_id=238058583]
+script = ExtResource("7_biyl1")
+
+[node name="parol" parent="Examinables" index="4" unique_id=244247191 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -4.35)
+dialogue = ExtResource("2_o4q0j")
+title = "parol"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Collision" parent="Examinables/parol" index="0" unique_id=1391387367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20192266, 0)
+shape = SubResource("BoxShape3D_d0agu")
+
+[node name="Visual" parent="Examinables/parol" index="1" unique_id=573185333]
+visible = false
+
+[node name="Model" parent="Examinables/parol" index="2" unique_id=1974978519 instance=ExtResource("10_k5j2g")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+
+[node name="spaghetti" parent="Examinables" index="5" unique_id=359817095 instance=ExtResource("2_1l3v7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.66, 1)
+dialogue = ExtResource("2_o4q0j")
+title = "spaghetti"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Collision" parent="Examinables/spaghetti" index="0" unique_id=1391387367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12499984, -5.9604645e-08)
+shape = SubResource("BoxShape3D_uqxm0")
+
+[node name="Visual" parent="Examinables/spaghetti" index="1" unique_id=573185333]
+visible = false
+
+[node name="Model" parent="Examinables/spaghetti" index="2" unique_id=311790148 instance=ExtResource("11_584e7")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
+
+[editable path="Examinables/table"]
+[editable path="Examinables/sala"]
+[editable path="Examinables/lolo_song"]
+[editable path="Examinables/kids"]
+[editable path="Examinables/parol"]
+[editable path="Examinables/spaghetti"]

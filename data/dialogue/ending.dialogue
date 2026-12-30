@@ -1,24 +1,45 @@
 ~ phone
-Ikaw: Ang tahimik pa rin dito.
+Ikaw: Tahimik pa rin dito.
 Ikaw: Pero ngayon, alam ko na kung bakit may ilaw.
+Ikaw: Hindi para sa akin lang. Para may makita ang uuwi.
+Ikaw: Ilang mensahe na ba ang hindi ko sinagot?
+Ikaw: Sige. Basahin na natin. Huwag nang mamaya.
 => END
 
 ~ no_answer
 Ikaw: Walang sumasagot.
-Ikaw: Okay lang. Hindi ito ang unang beses na naghintay sila.
+Ikaw: Siyempre. Hatinggabi na. Baka kumakain na sila.
+Ikaw: O baka napagod nang maghintay.
+Ikaw: Okay lang. Ang tagal nilang naghintay sa akin.
+Ikaw: Ako naman ang maghihintay.
 => END
 
 ~ doorbell
+Ikaw: Teka.
 Ikaw: May nag-doorbell?
+Ikaw: Ganitong oras? Sino naman...
+Ikaw: Huwag kang umasa. Baka nangangaroling lang.
 => END
 
 ~ guests
 Ate: Ang liwanag naman dito!
+Ikaw: Ate?
 Nanay: Anak, nandito na kami.
+Ikaw: Nay. Paano po...
+Nanay: Nag-reply ka, e. Nasa kanto na kami noon.
+Tita: May dala kaming spaghetti. Alam naming wala kang handa.
+Ikaw: Tama po kayo. Tubig lang ang laman ng ref.
+Tatay: Anak, video call ako. Sa susunod na Pasko, nandiyan na ako.
+Ikaw: Hihintayin ko po kayo, Tay.
+Nanay: Pumayat ka.
+Ikaw: Na-miss ko po kayo.
+Ikaw: Ayan. Nasabi ko rin.
 Ikaw: Pasok po kayo.
 => END
 
 ~ mistletoe_door
-Ikaw: Dito ka na muna, Lo.
+Ikaw: Dito ka na muna, Lo. Sa may pinto.
+Ikaw: Para may dahilan kaming huminto at lumingon.
+Ikaw: Gets ko na po.
 Ikaw: Salamat sa ilaw.
 => END

@@ -1,50 +1,86 @@
 ~ start
+Ikaw: Ibang Pasko na 'to.
+Ikaw: Mas matangkad na ako. Kita ko na ang ibabaw ng mesa.
+Ikaw: Mas kaunti ang ilaw. Mas maliit ang puno.
+Ikaw: Ito 'yung taon na nagsimula kaming magtipid.
 Tatay: Anak, tulungan mo ako dito sa puno. Konti lang ang regalo ngayong taon, ha.
+Ikaw: Opo, Tay.
+Ikaw: Noon, nagtampo ako. Hindi ko man lang tinago.
 Lolo: Ubo-ubo man ako, ako pa rin ang pinakamaingay dito sa bahay!
+Ikaw: 'Yung ubo. Dito 'yon nagsimula.
+Ikaw: Akala ko simpleng ubo lang.
 Tatay: Tay, magpahinga na po kayo.
 Lolo: Magpapahinga ako pagkatapos ng Pasko.
+Tatay: Sabi n'yo rin 'yan noong isang linggo.
+Lolo: E 'di pagkatapos ng Bagong Taon!
+Ikaw: Ang tigas talaga ng ulo. Kanino kaya ako nagmana?
+Tatay: Tingin-tingin ka muna, tapos ayusin natin ang mga regalo.
 => END
 
 ~ finish
+Ikaw: Kay Nanay, kay Ate, kay Bunso, kay Lolo...
+Ikaw: Walang pangalan ni Tatay. Wala siyang binili para sa sarili niya.
+Ikaw: Hindi ko 'yon napansin noon.
 Tatay: Ayan, kumpleto na. Maliit lang, pero atin ito.
+Ikaw: Tay, pasensya na po kung nagreklamo ako.
+Tatay: Ha? Hindi ka pa naman nagrereklamo.
+Ikaw: Magrereklamo pa lang po sana.
 Lolo: Ang ganda! Mas maganda pa kaysa noong nakaraang taon.
-Ikaw: Opo, Lo.
-Lolo: Pasko pa rin naman, 'di ba?
+Ikaw: Hindi totoo 'yon. Pero naniwala ako sa kanya.
+Lolo: Apo, halika. Alam mo ba kung bakit tayo nagsasabit ng mistletoe?
+Ikaw: Para po maghalikan sina Nanay at Tatay?
+Lolo: Para may dahilan kang huminto sa may pinto at lumingon sa naiwan mo.
+Ikaw: Hindi ko po gets.
+Lolo: Magegets mo rin. Pasko pa rin naman, 'di ba?
+Ikaw: Opo, Lo. Pasko pa rin.
 => END
 
 ~ piggybank
-Ikaw: Ang alkansya ng pamilya. Kaunti lang ang laman.
-Ikaw: Pero araw-araw, may nadadagdag.
+Ikaw: Ang alkansya ng pamilya. Ang gaan.
+Ikaw: Naghulog ako rito ng piso. Ang laki na ng tingin ko sa sarili ko noon.
+Ikaw: Ngayon alam ko na kung gaano kalayo pa ang kulang.
 => END
 
 ~ medicine
-Ikaw: Gamot ni Lolo sa tabi ng bintana. Tatlo na ang iniinom niya ngayon.
+Ikaw: Gamot ni Lolo. Tatlong klase na.
+Ikaw: May listahan si Nanay ng oras. May ekis ang iba.
+Ikaw: Baka hindi nakabili.
 Ikaw: Pero tumatawa pa rin siya.
 => END
 
 ~ calendar
 Ikaw: May bilog sa petsa ng sahod. Tatlong araw pa.
+Ikaw: Lagpas na ang Pasko noon.
+Ikaw: Kaya pala pansit lang ang handa.
 => END
 
 ~ bills
-Ikaw: Bayarin sa kuryente. Nakatupi sa ilalim ng alkansya.
+Ikaw: Bayarin sa kuryente. May pulang tatak.
+Ikaw: Kaya pala pinapatay ni Nanay ang ilaw ng puno bago matulog.
+Ikaw: Akala ko ayaw lang niyang masira.
 => END
 
 ~ handmade
-Ikaw: Mga regalong gawa sa papel at lumang tela. Si Nanay ang nagtahi.
-Ikaw: Mas gusto ko pa ito kaysa sa binili.
+Ikaw: Mga regalong binalot sa lumang kalendaryo.
+Ikaw: Si Nanay ang nagtahi. Gabi-gabi pala siyang gising.
+Ikaw: Nasaan na kaya ang akin? Sana tinago ko.
 => END
 
 ~ lolo_blanket
-Lolo: Huwag n'yo akong tingnan nang ganyan. Malakas pa ako!
-Ikaw: Opo, Lo.
+Lolo: Huwag mo akong tingnan nang ganyan. Malakas pa ako!
+Ikaw: Opo, Lo. Nilalamig lang po kayo.
+Lolo: Oo, nilalamig lang. Sikreto natin 'yan, ha?
+Ikaw: Tinago ko ang sikreto. Sana hindi ko ginawa.
 => END
 
 ~ radio
 Ikaw: Pasko sa radyo. Kahit sira ang antena, kumakanta pa rin.
+Ikaw: Sinasabayan ni Tatay, mahina lang. Parang ayaw iparinig.
 => END
 
 ~ echo
 Ikaw: Maliit lang ang puno namin noon.
+Ikaw: Pero bakit parang mas maliwanag pa kaysa dito?
 Lolo: Pasko pa rin naman, 'di ba?
+Ikaw: Sana nga, Lo.
 => END

@@ -1,46 +1,82 @@
 ~ start
-Ikaw: Tahimik ang bahay. Walang ubo. Walang kuwento sa kabilang kuwarto.
+Ikaw: Tahimik.
+Ikaw: Walang ubo. Walang kuwento sa kabilang kuwarto.
+Ikaw: Alam ko na kung anong Pasko 'to.
+Ikaw: Ang una naming Pasko na wala siya.
 Ate: Hindi na tayo maglalagay ng parol ngayong taon, 'di ba?
 Ikaw: ...
+Ate: Wala namang marunong. Siya lang.
+Ikaw: Tumango ako noon. 'Yon lang ang ginawa ko.
+Ikaw: Nanatiling madilim ang bintana. Taon-taon mula noon.
+Ate: Si Nanay, tatawag daw mamaya.
+Ikaw: Ayoko nang makipag-usap sa screen.
+Ikaw: Pero nangako ako sa kanya. Ikaw na, sabi niya.
+Ikaw: Hanapin ko muna ang lakas ng loob. Tapos ang parol.
 => END
 
 ~ finish
+Ikaw: Buhol-buhol ang kable. Gaya ng dati.
+Ikaw: Nagmumura siya nang pabulong kapag inaayos 'to.
+Ikaw: Isaksak na natin. Sana gumana. Pakiusap.
+Ikaw: ...
+Ikaw: Umilaw.
 Ikaw: Ako na po, Lo.
 Ate: Ang ganda. Parang nandito pa rin siya.
 Ikaw: Opo. Nandito pa rin siya.
+Ate: Akala ko hindi mo alam kung paano.
+Ikaw: Akala ko rin.
+Ate: Gagawin mo ba ulit sa susunod na taon?
+Ikaw: Oo sana ang sagot.
+Ikaw: Hindi ko natupad. Lumipat ako, nagtrabaho, naging abala.
+Ikaw: Abala. 'Yan ang tawag ko.
+Ikaw: Pero hindi pa naman huli, 'di ba, Lo?
 => END
 
 ~ chair
-Ikaw: Ang upuan ni Lolo sa tabi ng bintana. Walang gumagalaw dito.
+Ikaw: Ang upuan ni Lolo sa tabi ng bintana.
+Ikaw: Walang gumagalaw dito. Walang umuupo.
+Ikaw: May lubog pa ang kutson. Hugis niya.
 => END
 
 ~ photo
-Ikaw: Ang ngiti niya sa litrato. Ganyan din siya ngumiti noong huling Pasko.
+Ikaw: Ang ngiti niya sa litrato.
+Ikaw: Ganyan din siya ngumiti noong huling Pasko, kahit masakit na.
+Ikaw: Ang daya n'yo, Lo. Hindi n'yo sinabing huli na 'yon.
 => END
 
 ~ siblings
-Ikaw: Tahimik ang mga kapatid ko. Walang gustong magsalita.
+Ikaw: Tahimik ang mga kapatid ko.
+Ikaw: Si Bunso, tanong nang tanong kung kailan gigising si Lolo.
+Ikaw: Walang gustong sumagot. Ako rin.
 => END
-
 
 ~ phone_nanay
 Ikaw: Si Nanay, nasa video call lang. Hindi siya nakauwi.
-Ikaw: Hindi namin siya mayakap.
+Ikaw: Namamaga ang mata niya. Sabi niya, sa signal lang daw.
+Ikaw: Hindi namin siya mayakap. Hindi rin niya kami.
 => END
 
 ~ food
-Ikaw: Nakahain ang pagkain. Walang gumagalaw ng kutsara.
+Ikaw: Nakahain ang pagkain. Malamig na.
+Ikaw: Walang gumagalaw ng kutsara.
+Ikaw: Kumpleto sa mesa, sabi ni Nanay. Kailan pa 'yon?
 => END
 
 ~ candle
-Ikaw: Kandila sa tabi ng litrato niya. Dahan-dahang natutunaw.
+Ikaw: Kandila sa tabi ng litrato niya.
+Ikaw: Binantayan ko ito hanggang maubos.
+Ikaw: Ayokong mamatay nang walang nakatingin.
 => END
 
 ~ drawer
 Ikaw: Ang drawer ni Lolo. Hindi ko pa kayang buksan.
+Ikaw: Nandito siguro ang salamin niya. Ang pustiso. Ang mga resibo.
+Ikaw: At baka 'yung mistletoe.
 => END
 
 ~ echo
-Ikaw: Ako na po, Lo.
+Ikaw: Ang parol. Ako pala ang huling nagsabit.
+Ikaw: Ako na po, sabi ko. Tapos pinabayaan ko.
 Lolo: Ikaw na...
+Ikaw: Opo, Lo. Ngayon, totoo na.
 => END
