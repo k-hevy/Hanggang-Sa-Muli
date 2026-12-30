@@ -1,38 +1,24 @@
 ~ start
-Ikaw: Teka... nasaan ako?
-Ikaw: Ang liwanag. Ang init. May amoy bawang.
-Ikaw: Bakit ang taas ng mesa?
-Ikaw: Ang liit ng kamay ko. Bata ako ulit.
-Nanay: Anak, halika dito! Malapit nang maghatinggabi.
+Ikaw: ...Ano 'yon? Nasaan ako?
+Ikaw: Ang liit ng kamay ko.
+Nanay: Anak! Kanina pa kita tinatawag.
+Ikaw: ...
 Ikaw: Nay?
-Ikaw: Ang bata pa niya. Wala pa siyang puting buhok.
-Nanay: O, bakit ganyan ka makatingin? May dumi ba ako sa mukha?
-Ikaw: Wala po.
-Ikaw: Na-miss ko lang po kayo. Hindi ko lang masabi.
-Nanay: Ikaw ang taga-halo ngayong taon, ha? Malaki ka na.
-Lolo: Malaki na raw! Hindi pa nga abot ang kaldero!
-Nanay: Tay, huwag n'yong asarin. Iiyak na naman 'yan.
-Ikaw: Ganito pala kaingay dito. Nakalimutan ko na.
-Nanay: Mag-ikot ka muna kung gusto mo. Tapos balik ka sa kusina.
-Ikaw: Sige. Titingin muna ako. Baka hindi ko na ito makita ulit.
+Nanay: O, para kang nakakita ng multo. Halika, maghalo ka.
 => END
 
 ~ finish
-Ikaw: Dahan-dahan. Huwag didikit sa ilalim. Sabi niya 'yan dati.
-Nanay: Ayan! Ang bango na. Ganyan nga.
-Ikaw: Natatandaan ko pa pala.
-Nanay: Tikman mo. Kulang ba sa asin?
-Ikaw: Tamang-tama po.
-Ikaw: Ilang taon kong hinanap ang lasang 'to sa mga karinderya.
-Nanay: Balang araw, ikaw na ang magluluto para sa amin.
-Ikaw: Nay, hindi po ako marunong.
-Nanay: Matututo ka. Ang importante, may uuwian ang lahat.
-Nanay: Tandaan mo, anak. Hindi mahalaga kung gaano karami ang handa. Ang mahalaga, kumpleto tayo sa mesa.
-Ikaw: Opo, Nay.
-Ikaw: Kumpleto pa kami rito. Hindi ko man lang alam na suwerte na pala 'yon.
+Nanay: Ayan, ang bango! Ikaw na talaga ang taga-halo.
+Nanay: Bakit ka umiiyak?
+- Na-miss ko po kayo.
+	do GameState.set_flag("said_miss_nanay")
+	Nanay: Ha? Magkatabi lang tayo. Halika nga.
+	Ikaw: Ngayon ko lang ulit naamoy ang buhok niya.
+- Usok lang po.
+	Nanay: Sus. Buksan mo ang bintana.
+	Ikaw: Hanggang dito, hindi ko pa rin masabi.
 Lolo: Alas-dose na! Maligayang Pasko!
-Ikaw: Maligayang Pasko po.
-Ikaw: Ayoko pang umalis. Kahit limang minuto pa.
+Ikaw: Kahit limang minuto pa...
 => END
 
 ~ table
@@ -76,9 +62,22 @@ Nanay: Nakita kita!
 => END
 
 ~ echo
-Ikaw: Nakabalik na ako.
-Ikaw: Parang naaamoy ko pa ang luto ni Nanay.
-Ikaw: Ang tagal ko na palang hindi nagluto ng kahit ano.
-Nanay: Ang mahalaga, kumpleto tayo sa mesa.
-Ikaw: Kumpleto... Puwede pa kaya?
+Ikaw: Hindi... panaginip 'yon.
+Ikaw: Amoy bawang pa ang kamay ko.
+Ikaw: Lo, ano'ng ibinigay mo sa akin?
+=> END
+
+~ keso
+Ikaw: Keso de bola. Binabalatan pa ni Lolo na parang ginto.
+Lolo: Manipis lang ang hiwa! Hanggang Bagong Taon 'yan.
+=> END
+
+~ bibingka
+Ikaw: Bibingka, mainit pa. Amoy dahon ng saging.
+Ikaw: Sinunog ko ang dila ko taon-taon.
+=> END
+
+~ videoke
+Ikaw: Ang videoke. Iisa lang ang kanta ni Tatay.
+Tatay: Isa pa! Hindi pa ako naka-isandaan.
 => END

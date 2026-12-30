@@ -1,17 +1,12 @@
 ~ phone
-Ikaw: Tahimik pa rin dito.
-Ikaw: Pero ngayon, alam ko na kung bakit may ilaw.
-Ikaw: Hindi para sa akin lang. Para may makita ang uuwi.
-Ikaw: Ilang mensahe na ba ang hindi ko sinagot?
-Ikaw: Sige. Basahin na natin. Huwag nang mamaya.
+Ikaw: Dalawampu't tatlong mensahe.
+Ikaw: Huwag nang mamaya.
 => END
 
 ~ no_answer
 Ikaw: Walang sumasagot.
-Ikaw: Siyempre. Hatinggabi na. Baka kumakain na sila.
-Ikaw: O baka napagod nang maghintay.
-Ikaw: Okay lang. Ang tagal nilang naghintay sa akin.
-Ikaw: Ako naman ang maghihintay.
+Ikaw: Okay lang. Ang tagal nilang naghintay.
+Ikaw: Ako naman.
 => END
 
 ~ doorbell
@@ -23,16 +18,26 @@ Ikaw: Huwag kang umasa. Baka nangangaroling lang.
 
 ~ guests
 Ate: Ang liwanag naman dito!
+if GameState.has_flag("spoke_up")
+	Ate: Ikaw ang nagsabit ng parol?
 Ikaw: Ate?
 Nanay: Anak, nandito na kami.
+if GameState.has_flag("told_nanay_truth")
+	Nanay: Galit ka pa?
+	Ikaw: Miss na lang po.
+elif GameState.has_flag("said_miss_nanay")
+	Ikaw: Na-miss ko po kayo.
+	Nanay: Sinabi mo na 'yan. Noong maliit ka.
+else
+	Nanay: Pumayat ka.
 Ikaw: Nay. Paano po...
 Nanay: Nag-reply ka, e. Nasa kanto na kami noon.
 Tita: May dala kaming spaghetti. Alam naming wala kang handa.
 Ikaw: Tama po kayo. Tubig lang ang laman ng ref.
 Tatay: Anak, video call ako. Sa susunod na Pasko, nandiyan na ako.
+if GameState.has_flag("thanked_tatay")
+	Tatay: Sapat na sa akin 'tong makita kayo.
 Ikaw: Hihintayin ko po kayo, Tay.
-Nanay: Pumayat ka.
-Ikaw: Na-miss ko po kayo.
 Ikaw: Ayan. Nasabi ko rin.
 Ikaw: Pasok po kayo.
 => END
@@ -40,6 +45,6 @@ Ikaw: Pasok po kayo.
 ~ mistletoe_door
 Ikaw: Dito ka na muna, Lo. Sa may pinto.
 Ikaw: Para may dahilan kaming huminto at lumingon.
-Ikaw: Gets ko na po.
+Ikaw: Lumingon na po ako.
 Ikaw: Salamat sa ilaw.
 => END

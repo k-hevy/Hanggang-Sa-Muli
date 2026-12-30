@@ -12,6 +12,11 @@ signal failed
 
 var active := false
 
+## Said one per successful step, without stopping the game.
+@export var step_lines: PackedStringArray
+var _said := 0
+var _subtitle: Label
+
 
 func _ready() -> void:
 	hide()
@@ -42,3 +47,20 @@ func finish() -> void:
 	hide()
 	get_tree().call_group(&"hud", "show")
 	solved.emit()
+
+func say_step() -> void:
+	if _said >= step_lines.size():
+		return
+	if _subtitle == null:
+		_subtitle = Label.new()
+		_subtitle.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_subtitle.offset_top = -110.0
+		_subtitle.offset_bottom = -75.0
+		_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_subtitle.add_theme_font_size_override("font_size", 28)
+		_subtitle.add_theme_constant_override("outline_size", 8)
+		add_child(_subtitle)
+	_subtitle.text = step_lines[_said]
+	_said += 1
+	_subtitle.modulate.a = 0.0
+	create_tween().tween_property(_subtitle, "modulate:a", 1.0, 0.25)

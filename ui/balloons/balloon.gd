@@ -159,6 +159,7 @@ func apply_dialogue_line() -> void:
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		responses_menu.focus_first_item()
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
@@ -178,14 +179,14 @@ func next(next_id: String) -> void:
 #region Signals
 
 
-## A soft blip while text types, pitched by who is speaking.
+## A short voice blip while text types: each character has their own.
 func _on_spoke(letter: String, letter_index: int, _speed: float) -> void:
-	if letter_index % 3 != 0 or letter == " ":
+	if letter_index % 3 != 0 or letter in " .,!?":
 		return
-	match dialogue_line.character:
-		"Lolo", "Tatay": Audio.blip("dialogue_blip_low")
-		"Ate", "Bunso": Audio.blip("dialogue_blip_high")
-		_: Audio.blip("dialogue_blip")
+	var who := dialogue_line.character.get_slice(" ", 0).to_lower()
+	if who == "bunso":
+		who = "ate"
+	Audio.blip("voice_" + who if Audio.sfx.has("voice_" + who) else "dialogue_blip")
 
 
 func _on_mutation_cooldown_timeout() -> void:
@@ -224,6 +225,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	next(response.next_id)
 
 

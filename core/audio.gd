@@ -58,6 +58,7 @@ func stop_music() -> void:
 
 func blip(sfx_name: String) -> void:
 	_blip.stream = sfx.get(sfx_name)
+	_blip.pitch_scale = randf_range(0.94, 1.06)
 	_blip.play()
 
 

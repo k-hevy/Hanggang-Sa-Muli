@@ -15,14 +15,10 @@ Ikaw: Buksan ko muna ang ilaw... o huwag na. Kabisado ko naman ang bahay na 'to.
 => END
 
 ~ mistletoe
-Ikaw: Ano 'to? Tuyong dahon?
-Ikaw: Teka. Mistletoe. Ito 'yung isinasabit ni Lolo sa may pinto.
-Ikaw: May nakatali pang papel. Sulat-kamay niya.
-Lolo (note): "Hawakan mo lang kapag nalulungkot ka."
-Ikaw: Lo naman.
-Ikaw: Hindi naman ako malungkot. Pagod lang.
-Ikaw: ...Sino bang niloloko ko? Ako lang naman ang tao rito.
-Ikaw: Sige, Lo. Hahawakan ko. Ngayong gabi lang.
+Ikaw: Mistletoe. Tuyo na.
+Ikaw: Dito mo 'to isinasabit, sa may pinto.
+Ikaw: Hindi ako malungkot. Pagod lang.
+Ikaw: ...Sige. Ngayong gabi lang.
 => END
 
 ~ clock
@@ -97,4 +93,31 @@ Ikaw: Ako rin naman ang kakain.
 Ikaw: Kay Bunso ito. Hindi siya makatulog dati nang wala ito.
 Ikaw: Ngayon, may sarili na siyang anak.
 Ikaw: Hindi ko pa nakikita nang personal.
+=> END
+
+~ box_now
+Ikaw: Balikbayan box ni Nanay. Hindi ko pa nabubuksan.
+=> END
+
+~ videoke_now
+Ikaw: Ang videoke ni Tatay. Kailan kaya ulit bubuksan?
+=> END
+
+~ wake
+Ikaw: ...Nakatulog pala ako.
+Ikaw: Alas-onse? Beinte-kuwatro pa rin?
+Ikaw: Ang lamig. Ang tahimik.
+Ikaw: May nag-text.
+=> END
+
+~ note
+Ikaw: Sulat-kamay ni Lolo.
+Lolo (sulat): "Hawakan mo kapag nalulungkot ka."
+Ikaw: Hahawakan ang alin, Lo?
+=> END
+
+~ first_touch
+Ikaw: Teka. Mainit.
+Ikaw: Bakit mainit ang tuyong dahon?
+Ikaw: Teka, teka, teka...
 => END

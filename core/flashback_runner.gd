@@ -29,6 +29,16 @@ func _travel(task: Task) -> void:
 
 	# --- go there ---
 	player.lock(self)
+	if not GameState.has_flag(&"first_touch"):
+		GameState.set_flag(&"first_touch")
+		Audio.present.stop()
+		Audio.music.stop()
+		Player.freeze(self)
+		await get_tree().create_timer(1.0).timeout
+		Audio.play_sfx("first_touch")
+		DialogueManager.show_dialogue_balloon_scene(load("res://ui/balloons/balloon_cold.tscn"), load("res://data/dialogue/opening.dialogue"), "first_touch")
+		await DialogueManager.dialogue_ended
+		Player.unfreeze(self)
 	Audio.play_sfx("memory_in")
 	await Transition.fade_out()
 	_hide_world()

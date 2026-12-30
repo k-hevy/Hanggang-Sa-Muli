@@ -1,38 +1,23 @@
 ~ start
-Ikaw: Ibang Pasko na 'to.
-Ikaw: Mas matangkad na ako. Kita ko na ang ibabaw ng mesa.
-Ikaw: Mas kaunti ang ilaw. Mas maliit ang puno.
-Ikaw: Ito 'yung taon na nagsimula kaming magtipid.
-Tatay: Anak, tulungan mo ako dito sa puno. Konti lang ang regalo ngayong taon, ha.
-Ikaw: Opo, Tay.
-Ikaw: Noon, nagtampo ako. Hindi ko man lang tinago.
-Lolo: Ubo-ubo man ako, ako pa rin ang pinakamaingay dito sa bahay!
-Ikaw: 'Yung ubo. Dito 'yon nagsimula.
-Ikaw: Akala ko simpleng ubo lang.
-Tatay: Tay, magpahinga na po kayo.
-Lolo: Magpapahinga ako pagkatapos ng Pasko.
-Tatay: Sabi n'yo rin 'yan noong isang linggo.
-Lolo: E 'di pagkatapos ng Bagong Taon!
-Ikaw: Ang tigas talaga ng ulo. Kanino kaya ako nagmana?
-Tatay: Tingin-tingin ka muna, tapos ayusin natin ang mga regalo.
+Ikaw: Gumana ulit.
+Ikaw: Mas maliit ang puno. Ito 'yung taon na nagtipid kami.
+Lolo: *ubo* Ako pa rin ang pinakamaingay dito!
+Ikaw: 'Yung ubo. Dito nagsimula.
+Tatay: Anak, tulong sa regalo. Konti lang ngayon, ha.
 => END
 
 ~ finish
-Ikaw: Kay Nanay, kay Ate, kay Bunso, kay Lolo...
-Ikaw: Walang pangalan ni Tatay. Wala siyang binili para sa sarili niya.
-Ikaw: Hindi ko 'yon napansin noon.
-Tatay: Ayan, kumpleto na. Maliit lang, pero atin ito.
-Ikaw: Tay, pasensya na po kung nagreklamo ako.
-Tatay: Ha? Hindi ka pa naman nagrereklamo.
-Ikaw: Magrereklamo pa lang po sana.
-Lolo: Ang ganda! Mas maganda pa kaysa noong nakaraang taon.
-Ikaw: Hindi totoo 'yon. Pero naniwala ako sa kanya.
-Lolo: Apo, halika. Alam mo ba kung bakit tayo nagsasabit ng mistletoe?
-Ikaw: Para po maghalikan sina Nanay at Tatay?
-Lolo: Para may dahilan kang huminto sa may pinto at lumingon sa naiwan mo.
-Ikaw: Hindi ko po gets.
-Lolo: Magegets mo rin. Pasko pa rin naman, 'di ba?
-Ikaw: Opo, Lo. Pasko pa rin.
+Ikaw: Walang regalo si Tatay para sa sarili niya.
+Tatay: Pasensya ka na. Sa susunod, mas malaki.
+- Sapat na po ito, Tay.
+	do GameState.set_flag("thanked_tatay")
+	Tatay: ...Salamat, anak.
+	Ikaw: Ngayon ko lang siya nakitang ganyan ngumiti.
+- Sana nga po.
+	Tatay: Oo. Pangako.
+	Ikaw: 'Yan din ang sinabi ko noon.
+Lolo: Apo. Alam mo bakit may mistletoe sa pinto?
+Lolo: Para huminto ka at lumingon bago umalis.
 => END
 
 ~ piggybank
@@ -79,8 +64,16 @@ Ikaw: Sinasabayan ni Tatay, mahina lang. Parang ayaw iparinig.
 => END
 
 ~ echo
-Ikaw: Maliit lang ang puno namin noon.
-Ikaw: Pero bakit parang mas maliwanag pa kaysa dito?
-Lolo: Pasko pa rin naman, 'di ba?
-Ikaw: Sana nga, Lo.
+Ikaw: Lumingon.
+Ikaw: Gusto ko pang makita. Isa pa, Lo.
+=> END
+
+~ ricecooker
+Ikaw: Kanin lang, puwede nang handa, sabi ni Nanay.
+Ikaw: Akala ko biro.
+=> END
+
+~ banig
+Ikaw: Sa banig ako natulog noong may sakit si Lolo.
+Ikaw: Para marinig ko siya kung tatawag.
 => END

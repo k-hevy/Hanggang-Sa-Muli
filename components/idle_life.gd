@@ -17,6 +17,7 @@ var _head_rest: Quaternion
 var _chest_rest: Quaternion
 var _yaw := 0.0
 var _time := 0.0
+var _talk := 0.0   # seconds of talking left
 
 
 func _ready() -> void:
@@ -40,6 +41,8 @@ func _setup() -> void:
 	_chest_rest = _skeleton.get_bone_pose_rotation(_chest)
 	_time = randf() * breath_seconds   # so people don't breathe in unison
 	set_process(true)
+	DialogueManager.got_dialogue.connect(func(line: DialogueLine) -> void:
+		_talk = 0.05 * line.text.length() if line.character == _person.name else 0.0)
 
 
 func _process(delta: float) -> void:
@@ -48,6 +51,10 @@ func _process(delta: float) -> void:
 	_turn_bone(_chest, _chest_rest, _person.global_basis.x, breath)
 	_yaw = lerp_angle(_yaw, _wanted_yaw(), 1.0 - exp(-turn_speed * delta))
 	_turn_bone(_head, _head_rest, Vector3.UP, _yaw)
+	if _talk > 0.0:
+		_talk -= delta
+		var side := _person.global_basis.x.normalized()
+		_turn_bone(_head, _skeleton.get_bone_pose_rotation(_head), side, sin(_time * 11.0) * 0.07)
 
 
 ## How far the head should turn to face the camera (0 = look straight ahead).

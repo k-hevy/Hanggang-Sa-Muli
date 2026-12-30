@@ -110,6 +110,11 @@ func _correct(button: Button) -> void:
 	if hit_sound != "":
 		Audio.play_sfx(hit_sound)
 	_step += 1
+	say_step()
+	button.pivot_offset = button.size / 2.0
+	var bounce := create_tween()
+	bounce.tween_property(button, "scale", Vector2.ONE * 1.15, 0.08)
+	bounce.tween_property(button, "scale", Vector2.ONE, 0.12)
 	step_succeeded.emit(_step, _order.size())
 	if _step >= _order.size():
 		_call_id += 1

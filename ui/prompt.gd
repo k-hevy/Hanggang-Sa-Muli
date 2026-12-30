@@ -18,11 +18,11 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	if GameState.has_flag(Flags.ALL_TASKS_DONE):
-		objective.text = "Check your phone."
+		objective.text = "Tingnan ang telepono."
 	elif GameState.has_flag(Flags.MISTLETOE):
-		objective.text = "Find what's glowing."
+		objective.text = "Sundan ang ilaw."
 	else:
-		objective.text = "Find Lolo's mistletoe."
+		objective.text = "May iniwan si Lolo."
 
 
 func _on_prompt_changed(text: String) -> void:

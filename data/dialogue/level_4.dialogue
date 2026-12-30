@@ -1,35 +1,22 @@
 ~ start
-Ikaw: Tahimik.
-Ikaw: Walang ubo. Walang kuwento sa kabilang kuwarto.
-Ikaw: Alam ko na kung anong Pasko 'to.
-Ikaw: Ang una naming Pasko na wala siya.
-Ate: Hindi na tayo maglalagay ng parol ngayong taon, 'di ba?
-Ikaw: ...
-Ate: Wala namang marunong. Siya lang.
-Ikaw: Tumango ako noon. 'Yon lang ang ginawa ko.
-Ikaw: Nanatiling madilim ang bintana. Taon-taon mula noon.
-Ate: Si Nanay, tatawag daw mamaya.
-Ikaw: Ayoko nang makipag-usap sa screen.
-Ikaw: Pero nangako ako sa kanya. Ikaw na, sabi niya.
-Ikaw: Hanapin ko muna ang lakas ng loob. Tapos ang parol.
+Ikaw: Walang ubo. Walang kanta.
+Ate: Wala nang parol ngayong taon, 'di ba?
+Ate: Si Tatay, susunod na raw kay Nanay sa abroad.
+Ikaw: Tumango lang ako noon.
+- Ako ang magsasabit.
+	do GameState.set_flag("spoke_up")
+	Ate: ...Marunong ka?
+	Ikaw: Pinanood ko siya taon-taon.
+- (Tumayo at kunin ang parol.)
+	Ate: Uy. Saan ka pupunta?
 => END
 
 ~ finish
-Ikaw: Buhol-buhol ang kable. Gaya ng dati.
-Ikaw: Nagmumura siya nang pabulong kapag inaayos 'to.
-Ikaw: Isaksak na natin. Sana gumana. Pakiusap.
+Ikaw: Buhol ang kable. Gaya ng dati.
+Ikaw: Sige na. Umilaw ka...
 Ikaw: ...
-Ikaw: Umilaw.
+Ate: Ang ganda. Parang nandito pa siya.
 Ikaw: Ako na po, Lo.
-Ate: Ang ganda. Parang nandito pa rin siya.
-Ikaw: Opo. Nandito pa rin siya.
-Ate: Akala ko hindi mo alam kung paano.
-Ikaw: Akala ko rin.
-Ate: Gagawin mo ba ulit sa susunod na taon?
-Ikaw: Oo sana ang sagot.
-Ikaw: Hindi ko natupad. Lumipat ako, nagtrabaho, naging abala.
-Ikaw: Abala. 'Yan ang tawag ko.
-Ikaw: Pero hindi pa naman huli, 'di ba, Lo?
 => END
 
 ~ chair
@@ -75,8 +62,15 @@ Ikaw: At baka 'yung mistletoe.
 => END
 
 ~ echo
-Ikaw: Ang parol. Ako pala ang huling nagsabit.
-Ikaw: Ako na po, sabi ko. Tapos pinabayaan ko.
-Lolo: Ikaw na...
-Ikaw: Opo, Lo. Ngayon, totoo na.
+Ikaw: Ako pala ang huling nagsabit.
+Ikaw: Hindi pa huli. 'Di ba, Lo?
+=> END
+
+~ banig_lolo
+Ikaw: Nakalatag pa. Walang gustong magtiklop.
+=> END
+
+~ keso_lolo
+Ikaw: Bumili pa rin si Tatay ng keso de bola.
+Ikaw: Walang marunong maghiwa nang manipis.
 => END

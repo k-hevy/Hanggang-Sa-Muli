@@ -1,5 +1,18 @@
 [gd_scene format=3 uid="uid://c27g7ohhtw881"]
 
+[ext_resource type="PackedScene" path="res://ui/balloons/balloon_warm.tscn" id="exb"]
+[ext_resource type="Resource" path="res://data/dialogue/level_1.dialogue" id="exd"]
+[ext_resource type="Script" path="res://components/pinoy_prop.gd" id="pinoy"]
+[ext_resource type="Script" path="res://components/examinable.gd" id="ex"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/pan.glb" id="m_pan"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/box.glb" id="m_box"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/cup.glb" id="m_cup"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/plate3.glb" id="m_plate3"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/plate2.glb" id="m_plate2"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/plate.glb" id="m_plate"]
+[ext_resource type="Script" path="res://components/prop_model.gd" id="pm"]
+[ext_resource type="Script" path="res://components/reveal.gd" id="reveal"]
 [ext_resource type="Script" path="res://components/character_pose.gd" id="nanay_pose"]
 [ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
 [ext_resource type="PackedScene" path="res://ui/minigames/sequence_game.tscn" id="seq_game"]
@@ -186,6 +199,7 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
+step_lines = PackedStringArray("Lolo: Abot mo ba ang kaldero?", "Nanay: Dahan-dahan.", "Ikaw: Natatandaan ko pa.", "Lolo: Ang bango!", "Nanay: Galing ng anak ko.")
 title = "Lutuin ang Noche Buena"
 hit_sound = "spoon_stir"
 speaker = "Nanay"
@@ -196,3 +210,79 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0, 1.85)
 
 [node name="CharacterPose" type="Node" parent="Nanay"]
 script = ExtResource("nanay_pose")
+
+[node name="Feast" type="Node3D" parent="." node_paths=PackedStringArray("house")]
+script = ExtResource("reveal")
+when = 2
+house = NodePath("../House")
+
+[node name="plate0" type="Node3D" parent="Feast"]
+position = Vector3(-3.4, 0.74, 1)
+
+[node name="Model" type="Node3D" parent="Feast/plate0"]
+script = ExtResource("pm")
+model = ExtResource("m_plate")
+
+[node name="plate21" type="Node3D" parent="Feast"]
+position = Vector3(-2.7, 0.74, 1.2)
+
+[node name="Model" type="Node3D" parent="Feast/plate21"]
+script = ExtResource("pm")
+model = ExtResource("m_plate2")
+
+[node name="plate32" type="Node3D" parent="Feast"]
+position = Vector3(-2.7, 0.74, 0.8)
+
+[node name="Model" type="Node3D" parent="Feast/plate32"]
+script = ExtResource("pm")
+model = ExtResource("m_plate3")
+
+[node name="cup3" type="Node3D" parent="Feast"]
+position = Vector3(-3.6, 0.74, 0.8)
+
+[node name="Model" type="Node3D" parent="Feast/cup3"]
+script = ExtResource("pm")
+model = ExtResource("m_cup")
+
+[node name="cup24" type="Node3D" parent="Feast"]
+position = Vector3(-2.4, 0.74, 1)
+
+[node name="Model" type="Node3D" parent="Feast/cup24"]
+script = ExtResource("pm")
+model = ExtResource("m_cup2")
+
+[node name="Pinoy_keso" type="StaticBody3D" parent="Examinables"]
+position = Vector3(-3.1, 1.0, 1.15)
+script = ExtResource("ex")
+dialogue = ExtResource("exd")
+title = "keso"
+balloon_scene = ExtResource("exb")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_keso"]
+script = ExtResource("pinoy")
+kind = 0
+
+[node name="Pinoy_bibingka" type="StaticBody3D" parent="Examinables"]
+position = Vector3(-2.9, 1.0, 0.8)
+script = ExtResource("ex")
+dialogue = ExtResource("exd")
+title = "bibingka"
+balloon_scene = ExtResource("exb")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_bibingka"]
+script = ExtResource("pinoy")
+kind = 1
+
+[node name="Pinoy_videoke" type="StaticBody3D" parent="Examinables"]
+position = Vector3(-5.3, 0.5, 0.2)
+script = ExtResource("ex")
+dialogue = ExtResource("exd")
+title = "videoke"
+balloon_scene = ExtResource("exb")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_videoke"]
+script = ExtResource("pinoy")
+kind = 4

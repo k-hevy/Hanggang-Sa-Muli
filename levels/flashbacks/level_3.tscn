@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://b8nau74h86sr6"]
 
+[ext_resource type="PackedScene" path="res://ui/balloons/balloon_warm.tscn" id="exb"]
+[ext_resource type="Resource" path="res://data/dialogue/level_3.dialogue" id="exd"]
+[ext_resource type="Script" path="res://components/pinoy_prop.gd" id="pinoy"]
+[ext_resource type="Script" path="res://components/examinable.gd" id="ex"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/suitcase__itachi_justlogo921.glb" id="m_suitcase__itachi_justlogo921"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/paperBag.glb" id="m_paperBag"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/book.glb" id="m_book"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/box2.glb" id="m_box2"]
+[ext_resource type="PackedScene" path="res://assets/kit/props/box.glb" id="m_box"]
+[ext_resource type="Script" path="res://components/prop_model.gd" id="pm"]
+[ext_resource type="Script" path="res://components/reveal.gd" id="reveal"]
+[ext_resource type="Script" path="res://ui/minigames/pack_game.gd" id="game"]
 [ext_resource type="Script" path="res://components/character_pose.gd" id="nanay_pose"]
 [ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
-[ext_resource type="PackedScene" path="res://ui/minigames/sequence_game.tscn" id="seq_game"]
 [ext_resource type="PackedScene" path="res://assets/kit/props/suitcase__itachi_justlogo921.glb" id="act_model"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_ll1m1"]
 [ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/level_3.dialogue" id="2_7ei7j"]
@@ -37,7 +48,7 @@ size = Vector3(0.6, 1.75, 0.5)
 size = Vector3(1.2, 1, 0.14)
 
 [node name="Level3" unique_id=2119407484 instance=ExtResource("1_ll1m1") node_paths=PackedStringArray("activity")]
-activity = NodePath("SequenceGame")
+activity = NodePath("Game")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 light_energy = 0.6
@@ -191,14 +202,96 @@ light_color = Color(1, 0.78, 0.4, 1)
 light_energy = 1.2
 omni_range = 1.8
 
-[node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
-title = "Iimpake ang maleta ni Nanay"
-hit_sound = "zipper"
-speaker = "Nanay"
-sequence = PackedStringArray("Damit", "Litrato", "Pasaporte", "Isara")
-
 [node name="Nanay" parent="." instance=ExtResource("nanay")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.1, 0, -2.3)
 
 [node name="CharacterPose" type="Node" parent="Nanay"]
 script = ExtResource("nanay_pose")
+
+[node name="Game" type="Control" parent="."]
+step_lines = PackedStringArray("Nanay: 'Yung makapal. Malamig doon.", "Nanay: Para may kasama ako.", "Ikaw: Dalawang taon...", "Ikaw: Ayoko pong isara.")
+script = ExtResource("game")
+title = "Iimpake ang maleta ni Nanay"
+help = "Pick an item, then click a spot. Click a packed item to take it out."
+
+[node name="Fading" type="Node3D" parent="." node_paths=PackedStringArray("house")]
+script = ExtResource("reveal")
+when = 0
+house = NodePath("../House")
+furniture = PackedStringArray("garlandLights2", "garlandLights6", "garlandLights7", "garlandLights8", "wreath3", "Rug_Holiday_Tattered2", "Cookies_And_Milk_Plate2", "Gift_Box_Large_Plaid2")
+
+[node name="Unpacked" type="Node3D" parent="." node_paths=PackedStringArray("house")]
+script = ExtResource("reveal")
+when = 3
+house = NodePath("../House")
+
+[node name="box0" type="Node3D" parent="Unpacked"]
+position = Vector3(1.2, 0, -3.3)
+
+[node name="Model" type="Node3D" parent="Unpacked/box0"]
+script = ExtResource("pm")
+model = ExtResource("m_box")
+
+[node name="box21" type="Node3D" parent="Unpacked"]
+position = Vector3(-1.6, 0, -3.3)
+
+[node name="Model" type="Node3D" parent="Unpacked/box21"]
+script = ExtResource("pm")
+model = ExtResource("m_box2")
+
+[node name="book2" type="Node3D" parent="Unpacked"]
+position = Vector3(-0.9, 0.5, -2.4)
+
+[node name="Model" type="Node3D" parent="Unpacked/book2"]
+script = ExtResource("pm")
+model = ExtResource("m_book")
+
+[node name="paperBag3" type="Node3D" parent="Unpacked"]
+position = Vector3(-0.6, 0, -1.7)
+
+[node name="Model" type="Node3D" parent="Unpacked/paperBag3"]
+script = ExtResource("pm")
+model = ExtResource("m_paperBag")
+
+[node name="ByTheDoor" type="Node3D" parent="." node_paths=PackedStringArray("house")]
+script = ExtResource("reveal")
+when = 2
+house = NodePath("../House")
+
+[node name="suitcase__itachi_justlogo9210" type="Node3D" parent="ByTheDoor"]
+position = Vector3(-1.2, 0, -4)
+
+[node name="Model" type="Node3D" parent="ByTheDoor/suitcase__itachi_justlogo9210"]
+script = ExtResource("pm")
+model = ExtResource("m_suitcase__itachi_justlogo921")
+
+[node name="paperBag1" type="Node3D" parent="ByTheDoor"]
+position = Vector3(-0.6, 0, -4)
+
+[node name="Model" type="Node3D" parent="ByTheDoor/paperBag1"]
+script = ExtResource("pm")
+model = ExtResource("m_paperBag")
+
+[node name="Pinoy_balikbayan" type="StaticBody3D" parent="Examinables"]
+position = Vector3(-4.4, 0.5, -1.0)
+script = ExtResource("ex")
+dialogue = ExtResource("exd")
+title = "balikbayan"
+balloon_scene = ExtResource("exb")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_balikbayan"]
+script = ExtResource("pinoy")
+kind = 5
+
+[node name="Pinoy_videoke_quiet" type="StaticBody3D" parent="Examinables"]
+position = Vector3(-5.3, 0.5, 0.2)
+script = ExtResource("ex")
+dialogue = ExtResource("exd")
+title = "videoke_quiet"
+balloon_scene = ExtResource("exb")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_videoke_quiet"]
+script = ExtResource("pinoy")
+kind = 4
