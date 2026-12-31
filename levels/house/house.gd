@@ -11,6 +11,13 @@ extends Node3D
 		if is_inside_tree():
 			_update_ceiling()
 
+## Off = solid walls: no window holes, curtains or curtain switches.
+@export var show_windows := false:
+	set(value):
+		show_windows = value
+		if is_inside_tree():
+			_update_windows()
+
 @export_group("Mood")
 @export_range(0.0, 3.0) var light_energy := 0.9:
 	set(value):
@@ -30,6 +37,21 @@ func _ready() -> void:
 		_add_missing_collisions()
 	_update_ceiling()
 	_update_lights()
+	_update_windows()
+
+
+func _update_windows() -> void:
+	# A hidden CSG box no longer cuts its hole, so the wall closes up.
+	for hole: Node3D in find_children("Window_*", "CSGBox3D", true, false):
+		hole.visible = show_windows
+	for curtain: Node3D in find_children("Curtains*", "Node3D", true, false):
+		curtain.visible = show_windows
+	if Engine.is_editor_hint():
+		return
+	for switch_name in ["SalaCurtain", "DiningCurtain"]:
+		var switch := get_node_or_null("Switches/" + switch_name) as CollisionObject3D
+		if switch and not show_windows:
+			switch.collision_layer = 0
 
 
 func _update_ceiling() -> void:

@@ -16,6 +16,7 @@ func _ready() -> void:
 	layer.add_child(black)
 	add_child(layer)
 	await get_tree().process_frame
+	get_tree().call_group(&"hud", "hide")   # no objective or crosshair over the black screen
 	var stand := player.global_position
 	player.set_physics_process(false)
 	player.global_position = Vector3(2.3, 0.9, -2.6)   # on the bed
@@ -36,5 +37,6 @@ func _ready() -> void:
 	await up.finished
 	player.set_physics_process(true)
 	layer.queue_free()
+	get_tree().call_group(&"hud", "show")
 	await wake_line.play()
 	Player.unfreeze(self)

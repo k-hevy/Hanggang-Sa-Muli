@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://assets/kit/PS1RoomAssets.glb" id="kit_PS1R"]
 [ext_resource type="Script" path="res://components/kit_piece.gd" id="kitp"]
-[ext_resource type="Script" path="res://components/windows.gd" id="windows"]
 [ext_resource type="Script" path="res://components/switch.gd" id="switch"]
 [ext_resource type="Script" path="res://components/backdrop.gd" id="backdrop"]
 [ext_resource type="PackedScene" uid="uid://dvfsbe5s55wj2" path="res://assets/kit/props/Tree_Xmas_Tall_Lit.glb" id="50_ygcv1"]
@@ -779,10 +778,6 @@ script = ExtResource("switch")
 kind = 2
 target = NodePath("../../Furniture/Curtains4")
 box = Vector3(0.2, 1.6, 1.0)
-
-[node name="Windows" type="Node3D" parent="." node_paths=PackedStringArray("furniture")]
-script = ExtResource("windows")
-furniture = NodePath("../Furniture")
 
 [node name="Aparador" type="Node3D" parent="Furniture"]
 position = Vector3(5.65, 0, 2.0)

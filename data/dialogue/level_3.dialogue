@@ -28,7 +28,7 @@ Ikaw: Isa lang pala ang ganitong kuha.
 => END
 
 ~ lolo_room
-Ikaw: Mas madalas na siyang nakahiga.
+Ikaw: Nakaupo lang siya sa gilid ng kama. Hinihingal pa.
 Ikaw: Hindi na siya kumakanta. Humuhuni na lang.
 Ikaw: Dapat mas madalas akong pumasok dito.
 => END
@@ -59,7 +59,7 @@ Ikaw: Ngayon ko lang nakita. O ngayon ko lang tiningnan.
 => END
 
 ~ taxi
-Ikaw: Nasa labas na ang sasakyan.
+Ikaw: Bumubusina. Nasa labas na ang sasakyan.
 Ikaw: Maaga pa. Bakit nandiyan na?
 Ikaw: Kuya, mamaya na. Kahit kaunting oras pa.
 => END

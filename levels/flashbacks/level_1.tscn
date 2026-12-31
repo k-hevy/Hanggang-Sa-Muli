@@ -236,7 +236,7 @@ script = ExtResource("pm")
 model = ExtResource("m_cup2")
 
 [node name="Pinoy_keso" type="StaticBody3D" parent="Examinables"]
-position = Vector3(-3.4, 1.0, 1.05)
+position = Vector3(-2.9, 1.0, 1.3)
 script = ExtResource("ex")
 dialogue = ExtResource("exd")
 title = "keso"
