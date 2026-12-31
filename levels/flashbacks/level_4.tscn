@@ -46,7 +46,9 @@ size = Vector3(1, 0.5, 0.18)
 [node name="FlasbackBase" unique_id=2119407484 instance=ExtResource("1_r2umn") node_paths=PackedStringArray("activity")]
 fog_color = Color(0.1, 0.12, 0.2, 1)
 fog_density = 0.035
-time_caption = "Limang taon na ang nakaraan"
+time_caption = "Five years ago"
+mistletoe_position = Vector3(-5.75, 1.45, 1.3)
+mistletoe_hint = "on the far wall of the dining room"
 activity = NodePath("Game")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
@@ -54,7 +56,7 @@ light_energy = 0.35
 light_color = Color(0.32623187, 0.3084658, 0.28006762, 1)
 
 [node name="ActivityTrigger" parent="." index="4"]
-prompt_text = "Isabit"
+prompt_text = "Hang it up"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.35)
 
 [node name="ActivityModel" parent="ActivityTrigger" instance=ExtResource("act_model")]
@@ -106,7 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0, -2.45)
 dialogue = ExtResource("2_3x6gf")
 title = "siblings"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/siblings" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, -0.006250024)
@@ -205,11 +207,10 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="Game" type="Control" parent="."]
-fail_line = "Ate: Buhol na naman! Ulitin mo."
-step_lines = PackedStringArray("Ikaw: Ito ang pula.", "Ikaw: Huwag pilitin, sabi niya.", "Ate: Kaya mo 'yan.", "Ikaw: Isa na lang, Lo.")
+fail_line = "Ate: Tangled again! Start over."
+step_lines = PackedStringArray("Me: Here's the red one.", "Me: Don't force it, he said.", "Ate: You can do this.", "Me: Almost there, Lo.")
 script = ExtResource("game")
-title = "Ayusin ang parol ni Lolo"
-help = "A bulb also flips its neighbours. Light all five."
+title = "Fixing Lolo's parol"
 
 [node name="Mourning" type="Node3D" parent="." node_paths=PackedStringArray("house")]
 script = ExtResource("reveal")

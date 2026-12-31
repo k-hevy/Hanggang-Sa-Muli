@@ -49,7 +49,9 @@ size = Vector3(0.3024521, 0.25, 0.3024521)
 activity = NodePath("SequenceGame")
 fog_color = Color(0.55, 0.36, 0.2, 1)
 fog_density = 0.008
-time_caption = "Dalawampung taon na ang nakaraan"
+time_caption = "Twenty years ago"
+mistletoe_position = Vector3(-2.0, 1.9, -4.35)
+mistletoe_hint = "by the front door"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015633583, 0.08601391, 0.12567496)
@@ -58,7 +60,7 @@ light_color = Color(0.97004265, 0.68417907, 0.1433348, 1)
 
 [node name="ActivityTrigger" parent="." index="4" unique_id=1355398491]
 transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, -3.0013201, 0.7572155, 1.2891557)
-prompt_text = "Lutuin"
+prompt_text = "Cook"
 
 [node name="pot2" parent="ActivityTrigger" index="0" unique_id=265674132 instance=ExtResource("2_olyuj")]
 transform = Transform3D(1, 0, 0, -2.2551405e-16, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -119,7 +121,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15580988, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "lolo_song"
 balloon_scene = ExtResource("4_i8fl0")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/lolo_song" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -139,7 +141,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8630319, 0.1174714, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "kids"
 balloon_scene = ExtResource("4_i8fl0")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/kids" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87047714, 0.018749952)
@@ -233,9 +235,9 @@ script = ExtResource("pinoy")
 kind = 4
 
 [node name="SequenceGame" parent="." index="10" unique_id=309126901 instance=ExtResource("seq_game")]
-title = "Lutuin ang Noche Buena"
+title = "Cooking Noche Buena"
 hit_sound = "spoon_stir"
-step_lines = PackedStringArray("Lolo: Abot mo ba ang kaldero?", "Nanay: Dahan-dahan.", "Ikaw: Natatandaan ko pa.", "Lolo: Ang bango!", "Nanay: Galing ng anak ko.")
+step_lines = PackedStringArray("Nanay: That's it, nice and easy.", "Me: I still remember.", "Lolo: Smells amazing!")
 
 [node name="Nanay" parent="." index="11" unique_id=1262254194 instance=ExtResource("nanay")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12550366, 1.85)

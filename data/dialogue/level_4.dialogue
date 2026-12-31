@@ -1,76 +1,133 @@
 ~ start
-Ikaw: Walang ubo. Walang kanta.
-Ate: Wala nang parol ngayong taon, 'di ba?
-Ate: Si Tatay, susunod na raw kay Nanay sa abroad.
-Ikaw: Tumango lang ako noon.
-- Ako ang magsasabit.
+Me: No coughing. No singing.
+Ate: No parol this year, right?
+Ate: Tatay's joining Nanay abroad soon.
+Me: Back then, I just nodded.
+- I'll hang it.
 	do GameState.set_flag("spoke_up")
-	Ate: ...Marunong ka?
-	Ikaw: Pinanood ko siya taon-taon.
-- (Tumayo at kunin ang parol.)
-	Ate: Uy. Saan ka pupunta?
+	Ate: ...You know how?
+	Me: I watched him every year.
+- (Stand up and get the parol.)
+	Ate: Hey. Where are you going?
+Me: No. Not this one. I'm not ready for this one.
+Ate: You've been standing by the door for ten minutes.
+- I keep waiting for him to walk in.
+	Ate: Me too. I made his coffee by mistake.
+- I'm fine.
+	Ate: Liar. Your ears turn red when you lie.
+- Why is everyone so quiet?
+	Ate: Because he was the loud one. Who's going to be loud now?
+Me: Someone has to be. Maybe not today.
 => END
 
 ~ finish
-Ikaw: Buhol ang kable. Gaya ng dati.
-Ikaw: Sige na. Umilaw ka...
-Ikaw: ...
-Ate: Ang ganda. Parang nandito pa siya.
-Ikaw: Ako na po, Lo.
+Me: The wires are tangled. Like always.
+Me: Come on. Light up...
+Me: ...
+Ate: It's beautiful. It's like he's still here.
+Me: I've got it now, Lo.
+Ate: Hey... did he ever tell you why he made it so big?
+- So we could find home.
+	Ate: ...Yeah. So nobody gets lost.
+	Me: I got lost anyway, Lo. But I saw the light.
+- Because he loved showing off.
+	Ate: *laughs* He really did.
+	Me: First laugh in the house all week.
+Bunso: Is Lolo watching it?
+- He is.
+	do GameState.set_flag("told_bunso")
+	Bunso: Then I'll wave.
+- I don't know. I hope so.
+	Bunso: I'll wave just in case.
 => END
 
 ~ chair
-Ikaw: Ang upuan ni Lolo sa tabi ng pinto.
-Ikaw: Walang gumagalaw dito. Walang umuupo.
-Ikaw: May lubog pa ang kutson. Hugis niya.
+Me: Lolo's chair by the door.
+Me: No one moves it. No one sits in it.
+Me: The cushion's still sunken. In his shape.
 => END
 
 ~ photo
-Ikaw: Ang ngiti niya sa litrato.
-Ikaw: Ganyan din siya ngumiti noong huling Pasko, kahit masakit na.
-Ikaw: Ang daya n'yo, Lo. Hindi n'yo sinabing huli na 'yon.
+Me: That smile in his picture.
+Me: He smiled like that last Christmas, even when it hurt.
+Me: No fair, Lo. You never told us that was the last one.
 => END
 
 ~ siblings
-Ikaw: Tahimik ang mga kapatid ko.
-Ikaw: Si Bunso, tanong nang tanong kung kailan gigising si Lolo.
-Ikaw: Walang gustong sumagot. Ako rin.
+Me: My siblings are so quiet.
+Me: Bunso keeps asking when Lolo's going to wake up.
+Me: No one wants to answer. Neither do I.
+Bunso: When you're old, will you sleep a long time too?
+- Not for a very, very long time.
+	Bunso: Good. You can teach me his song.
+	Me: I never did. It's not too late.
+- Hold them close.
+	Ate: ...Don't. I'll start again.
+	Ate: Okay. Just a bit.
+- Tell them a story about Lolo.
+	Me: Did you know he once sang through a brownout?
+	Ate: And a typhoon.
+	Bunso: And a funeral that wasn't even ours!
+Ate: Promise me something?
+- Anything.
+	do GameState.set_flag("promised_ate")
+	Ate: Come home every Christmas. Even when you're busy.
+	Me: ...I broke that one.
+- Depends.
+	Ate: Just answer your messages. That's all.
 => END
 
 ~ phone_nanay
-Ikaw: Si Nanay, nasa video call lang. Hindi siya nakauwi.
-Ikaw: Namamaga ang mata niya. Sabi niya, sa signal lang daw.
-Ikaw: Hindi namin siya mayakap. Hindi rin niya kami.
+Me: Nanay's only here on video call. She couldn't come home.
+Me: Her eyes are puffy. She says it's just the signal.
+Me: We can't hug her. She can't hug us either.
 => END
 
 ~ food
-Ikaw: Nakahain ang pagkain. Malamig na.
-Ikaw: Walang gumagalaw ng kutsara.
-Ikaw: Kumpleto sa mesa, sabi ni Nanay. Kailan pa 'yon?
+Me: The food's all laid out. It's gone cold.
+Me: No one's touched a spoon.
+Me: "Everyone at the table," Nanay always said. When was that last true?
 => END
 
 ~ candle
-Ikaw: Kandila sa tabi ng litrato niya.
-Ikaw: Binantayan ko ito hanggang maubos.
-Ikaw: Ayokong mamatay nang walang nakatingin.
+Me: A candle beside his photo.
+Me: I watched it until it burned all the way down.
+Me: I didn't want it going out with no one looking.
 => END
 
 ~ drawer
-Ikaw: Ang drawer ni Lolo. Hindi ko pa kayang buksan.
-Ikaw: Nandito siguro ang salamin niya. Ang pustiso. Ang mga resibo.
-Ikaw: At baka 'yung mistletoe.
+Me: Lolo's drawer. I can't open it yet.
+Me: His glasses are probably in there. His dentures. His receipts.
+Me: And maybe that mistletoe.
 => END
 
 ~ echo
-Ikaw: Ako pala ang huling nagsabit.
-Ikaw: Hindi pa huli. 'Di ba, Lo?
+Me: So I was the last one to hang it.
+Me: It's not too late. Right, Lo?
 => END
 
 ~ banig_lolo
-Ikaw: Nakalatag pa. Walang gustong magtiklop.
+Me: His mat's still rolled out. No one wants to fold it.
 => END
 
 ~ keso_lolo
-Ikaw: Bumili pa rin si Tatay ng keso de bola.
-Ikaw: Walang marunong maghiwa nang manipis.
+Me: Tatay still bought keso de bola.
+Me: No one knows how to slice it thin.
+=> END
+
+
+~ leave
+Me: Lolo's mistletoe. Right where he'd see the whole table.
+Me: This is the last one, isn't it?
+- Go back. I know what to do now.
+	do GameState.set_flag("go_back")
+	Me: Goodbye, Lo. Properly, this time.
+- One more look first.
+	Me: His chair. His cup. Let me keep all of it.
+=> END
+
+
+~ lolo_note
+Lolo: (a note in shaky handwriting)
+Lolo: By the time you read this, my chair is empty. Sit with each other anyway.
 => END

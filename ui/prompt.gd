@@ -4,27 +4,40 @@ extends CanvasLayer
 @onready var label: Label = $Label
 @onready var objective: Label = $Objective
 
+var _in_memory := false
+
+
+## Used by memories to say what to do next.
+func set_objective(words: String) -> void:
+	objective.text = words
+
 
 func _ready() -> void:
 	add_to_group(&"hud")
 	label.hide()
 	Events.prompt_changed.connect(_on_prompt_changed)
-	Events.flashback_started.connect(func(_s): objective.text = "Look around. Use the object under the warm light.")
-	Events.flashback_finished.connect(func(_s): _refresh())
+	Events.flashback_started.connect(func(_s):
+		_in_memory = true
+		objective.text = "Look around, talk to everyone, then use the object under the warm light.")
+	Events.flashback_finished.connect(func(_s):
+		_in_memory = false
+		_refresh())
 	Events.ending_triggered.connect(hide)
 	GameState.flag_changed.connect(func(_f): _refresh.call_deferred())
 	_refresh()
 
 
 func _refresh() -> void:
+	if _in_memory:
+		return   # a dialogue choice must not bring back the present-day goal
 	if GameState.has_flag(Flags.ALL_TASKS_DONE):
-		objective.text = "Tingnan ang telepono."
+		objective.text = "Check your phone."
 	elif GameState.has_flag(Flags.MISTLETOE):
-		objective.text = "Sundan ang ilaw."
+		objective.text = "Follow the light."
 	elif GameState.has_flag(&"chores_done"):
-		objective.text = "May iniwan si Lolo."
+		objective.text = "Lolo left you something."
 	else:
-		objective.text = "Tingnan ang sulat, ref, at orasan."
+		objective.text = "Look at the note, the fridge and the clock."
 
 
 func _on_prompt_changed(text: String) -> void:

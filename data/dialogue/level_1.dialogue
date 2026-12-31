@@ -1,83 +1,158 @@
 ~ start
-Ikaw: ...Ano 'yon? Nasaan ako?
-Ikaw: Ang liit ng kamay ko.
-Nanay: Anak! Kanina pa kita tinatawag.
-Ikaw: ...
-Ikaw: Nay?
-Nanay: O, para kang nakakita ng multo. Halika, maghalo ka.
+Me: ...What was that? Where am I?
+Me: My hands are so small.
+Nanay: Anak! I've been calling you for ages.
+Me: ...
+Me: Nanay?
+Nanay: Look at you, like you've seen a ghost. Come here, help me stir.
+Me: That voice. I haven't heard it this close in years.
+Nanay: What's wrong? You're staring.
+- You look so young.
+	Nanay: Young? I've got grey hair coming and it's your fault.
+	Me: She has no idea how young she is.
+- Nothing. I'm just happy.
+	Nanay: Happy? Over an onion? Strange child.
+- Is this real?
+	Nanay: The pot is real, and it's about to burn.
+	Me: Okay. Okay. Just... play along.
+Lolo: Is that my apo? Come here, let me look at you!
+Me: He's standing. He's standing all by himself.
+Nanay: Look around first if you like. The stove will wait. A little.
 => END
 
 ~ finish
-Nanay: Ayan, ang bango! Ikaw na talaga ang taga-halo.
-Nanay: Bakit ka umiiyak?
-- Na-miss ko po kayo.
+Nanay: Mmm, smell that! You're the official stirrer now.
+Nanay: Why are you crying?
+- I missed you.
 	do GameState.set_flag("said_miss_nanay")
-	Nanay: Ha? Magkatabi lang tayo. Halika nga.
-	Ikaw: Ngayon ko lang ulit naamoy ang buhok niya.
-- Usok lang po.
-	Nanay: Sus. Buksan mo ang pinto.
-	Ikaw: Hanggang dito, hindi ko pa rin masabi.
-Lolo: Alas-dose na! Maligayang Pasko!
-Ikaw: Kahit limang minuto pa...
+	Nanay: Huh? I've been right beside you. Come here, you.
+	Me: It's been so long since I smelled her hair.
+- It's just the smoke.
+	Nanay: Oh, please. Go open a door, then.
+	Me: Even here, I still can't say it.
+Lolo: It's midnight! Merry Christmas!
+Me: Just five more minutes...
+Nanay: Next year, you cook it and I'll just sit.
+- I'll cook it every year.
+	do GameState.set_flag("promised_cooking")
+	Nanay: Every year? I'm holding you to that.
+	Me: I haven't cooked it once.
+- Next year you're still doing it.
+	Nanay: Lazy! You got that from your Tatay.
+	Tatay: I heard that!
+Me: If I blink, will all of this be gone?
 => END
 
 ~ table
-Ikaw: Ang dami naming lahat noon.
-Ikaw: Walang bakanteng upuan. Kulang pa nga.
-Ikaw: Nakaupo ako dati sa baligtad na timba. Tuwang-tuwa pa ako.
+Me: There were so many of us back then.
+Me: Not one empty chair. Not even enough of them.
+Me: I used to sit on an upside-down pail. And I loved it.
 => END
 
 ~ sala
-Ikaw: Ang ingay sa sala. Tawanan, kantahan, sigawan.
-Ikaw: Naiinis ako dati kasi hindi ko marinig ang TV.
-Ikaw: Kung puwede lang, iuuwi ko ang ingay na 'to.
+Me: The living room was so loud. Laughing, singing, shouting.
+Me: I used to get annoyed because I couldn't hear the TV.
+Me: I'd take all this noise home with me if I could.
 => END
 
 ~ lolo_song
-Lolo: Isa pa! Para kay Nanay n'yo ito!
-Ikaw: Ang lakas ng boses ni Lolo. Wala sa tono.
-Ikaw: Pero pumapalakpak pa rin ang lahat.
-Lolo: O, apo! Kanta ka rin!
-Ikaw: Mamaya na po, Lo.
-Ikaw: Mamaya. Lagi na lang mamaya.
+Lolo: One more! This one's for your Nanay!
+Me: Lolo sang so loud. Completely off-key.
+Me: Everyone still clapped.
+Lolo: Hey, apo! Your turn to sing!
+Me: Later, Lo.
+Me: Later. It was always later.
+Lolo: Well? You're looking at me like I'm a ghost.
+- Sing with me, Lo.
+	do GameState.set_flag("sang_with_lolo")
+	Lolo: HA! Finally! Take the low part.
+	Me: I don't even know the low part.
+	Lolo: Nobody does. That's why it's free.
+- I miss your singing.
+	Lolo: Miss it? I've been singing since breakfast.
+	Me: You'll stop. One day you'll just hum.
+	Lolo: Then you'll have to sing louder, won't you?
+- Maybe later.
+	Lolo: Later, later. Later is a very busy day, apo.
 => END
 
 ~ kids
-Ikaw: Si Ate at si Bunso, naghahabulan.
-Ikaw: Si Bunso, hindi pa marunong tumakbo nang diretso.
-Ikaw: Kailan kami huling naghabulan? Hindi ko alam na huli na pala 'yon.
+Me: Ate and Bunso, chasing each other around.
+Me: Bunso couldn't even run in a straight line yet.
+Me: When was the last time we played tag? I didn't know it was the last.
+Ate: Don't just stand there. You're the taya!
+- Chase them.
+	Ate: Aaah! No fair, you've got long steps today!
+	Bunso: Again! Again!
+- Hug them both.
+	Ate: Eww! What's wrong with you?
+	Bunso: Me too! Tighter!
+	Me: I'm not letting go first.
+- I'm too tired to play.
+	Ate: You sound like a grown-up. Gross.
+	Me: ...Yeah. I really do.
 => END
 
 ~ parol
-Ikaw: Ang parol sa sala. Si Lolo ang may gawa niyan.
-Ikaw: Kawayan, papel de hapon, at isang bumbilya.
-Ikaw: Sabi niya, para raw makita namin ang bahay kahit gabi na.
+Me: The parol in the living room. Lolo made that one.
+Me: Bamboo, Japanese paper, and a single bulb.
+Me: He said it was so we could find the house, even late at night.
 => END
 
 ~ spaghetti
-Ikaw: Spaghetti na matamis. Hamon. Queso de bola.
-Ikaw: Amoy Pasko ang buong bahay.
-Ikaw: Isang subo lang. Hindi naman siguro mapapansin ni Nanay.
-Nanay: Nakita kita!
+Me: Sweet spaghetti. Ham. Keso de bola.
+Me: The whole house smells like Christmas.
+Me: Just one bite. Nanay won't notice.
+Nanay: I saw that!
 => END
 
 ~ echo
-Ikaw: Hindi... panaginip 'yon.
-Ikaw: Amoy bawang pa ang kamay ko.
-Ikaw: Lo, ano'ng ibinigay mo sa akin?
+Me: No... that was a dream.
+Me: My hands still smell like garlic.
+Me: Lo, what did you give me?
 => END
 
 ~ keso
-Ikaw: Keso de bola. Binabalatan pa ni Lolo na parang ginto.
-Lolo: Manipis lang ang hiwa! Hanggang Bagong Taon 'yan.
+Me: Keso de bola. Lolo peels off the wax like it's gold.
+Lolo: Slice it thin! That has to last until New Year.
 => END
 
 ~ bibingka
-Ikaw: Bibingka, mainit pa. Amoy dahon ng saging.
-Ikaw: Sinunog ko ang dila ko taon-taon.
+Me: Bibingka, still warm. It smells like banana leaves.
+Me: I burned my tongue on it every single year.
 => END
 
 ~ videoke
-Ikaw: Ang videoke. Iisa lang ang kanta ni Tatay.
-Tatay: Isa pa! Hindi pa ako naka-isandaan.
+Me: The videoke. Tatay only ever sang one song.
+Tatay: One more! I haven't hit a hundred yet.
+=> END
+
+~ talk_nanay
+Nanay: Yes? Is my helper hungry already?
+- Are you happy, Nay?
+	Nanay: With this noise? This mess? *laughs* Very.
+	Me: I never asked her that. Not once.
+- How do you make it taste like that?
+	Nanay: Garlic first, then patience. You always skip the patience.
+	Me: I'm writing that down.
+- Don't ever leave, okay?
+	Nanay: Where would I go? The pot's right here.
+	Me: An airport. You'll go to an airport.
+=> END
+
+~ leave
+Me: There it is. Dry again, but warm.
+Me: If I hold it, this ends.
+- Go back now.
+	do GameState.set_flag("go_back")
+	Nanay: Anak? Where are you going?
+	Me: Not far, Nay. I hope.
+- Not yet. A little longer.
+	Me: One more minute. No one's counting here.
+=> END
+
+
+~ lolo_note
+Lolo: (a note in shaky handwriting)
+Lolo: Apo, the pot is never really about the food. It's so everyone stays in one room.
 => END

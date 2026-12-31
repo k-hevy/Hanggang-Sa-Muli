@@ -1,51 +1,97 @@
 ~ phone
-Ikaw: Dalawampu't tatlong mensahe.
-Ikaw: Huwag nang mamaya.
+Me: Twenty-three messages.
+Me: No more "later."
 => END
 
 ~ no_answer
-Ikaw: Walang sumasagot.
-Ikaw: Okay lang. Ang tagal nilang naghintay.
-Ikaw: Ako naman.
+Me: No one's picking up.
+Me: That's okay. They waited long enough.
+Me: My turn.
 => END
 
 ~ doorbell
-Ikaw: Teka.
-Ikaw: May nag-doorbell?
-Ikaw: Ganitong oras? Sino naman...
-Ikaw: Huwag kang umasa. Baka nangangaroling lang.
+Me: Wait.
+Me: Was that the doorbell?
+Me: At this hour? Who could...
+Me: Don't get your hopes up. It's probably just carolers.
+=> END
+
+~ reply_choice
+Me: (What do I say to her?)
+- "I'm home."
+	do GameState.set_flag("reply_home")
+- "I'm sorry it took so long."
+	do GameState.set_flag("reply_sorry")
+- "Come home. Please."
+	do GameState.set_flag("reply_come")
 => END
 
 ~ guests
-Ate: Ang liwanag naman dito!
+Ate: Wow, it's so bright in here!
 if GameState.has_flag("spoke_up")
-	Ate: Ikaw ang nagsabit ng parol?
-Ikaw: Ate?
-Nanay: Anak, nandito na kami.
+	Ate: Did you hang that parol?
+Me: Ate?
+Nanay: Anak, we're here.
+if GameState.has_flag("reply_sorry")
+	Nanay: No sorry. You answered. That's enough.
+elif GameState.has_flag("reply_come")
+	Nanay: You asked us to come home. So we ran.
 if GameState.has_flag("told_nanay_truth")
-	Nanay: Galit ka pa?
-	Ikaw: Miss na lang po.
+	Nanay: Still mad?
+	Me: I just missed you.
 elif GameState.has_flag("said_miss_nanay")
-	Ikaw: Na-miss ko po kayo.
-	Nanay: Sinabi mo na 'yan. Noong maliit ka.
+	Me: I missed you all.
+	Nanay: You've told me that before. When you were little.
 else
-	Nanay: Pumayat ka.
-Ikaw: Nay. Paano po...
-Nanay: Nag-reply ka, e. Nasa kanto na kami noon.
-Tita: May dala kaming spaghetti. Alam naming wala kang handa.
-Ikaw: Tama po kayo. Tubig lang ang laman ng ref.
-Tatay: Anak, video call ako. Sa susunod na Pasko, nandiyan na ako.
+	Nanay: You've lost weight.
+Me: Nay. How did you...
+Nanay: You replied. We were already at the corner.
+Tita: We brought spaghetti. We figured you hadn't cooked a thing.
+Me: You figured right. There's only water in the fridge.
+Tatay: Anak, I'm on video. Next Christmas, I'll be there.
 if GameState.has_flag("thanked_tatay")
-	Tatay: Sapat na sa akin 'tong makita kayo.
-Ikaw: Hihintayin ko po kayo, Tay.
-Ikaw: Ayan. Nasabi ko rin.
-Ikaw: Pasok po kayo.
+	Tatay: Just seeing you all is enough for me.
+Me: I'll be waiting for you, Tay.
+Me: There. I finally said it.
+Me: Come in, everyone.
+if GameState.has_flag("promised_cooking")
+	Nanay: And the ham? Don't tell me you forgot your promise.
+	Me: Tomorrow. I'll cook. You sit.
+if GameState.has_flag("kept_scarf")
+	Nanay: Is that my old scarf in your drawer?
+	Me: You said until you're back.
+if GameState.has_flag("promised_ate")
+	Ate: Every Christmas. You owe me a few.
+	Me: Then I'll start paying.
+if GameState.has_flag("sang_with_lolo")
+	Ate: Who's singing first? Don't look at me.
+	Me: I know the low part now.
 => END
 
 ~ mistletoe_door
-Ikaw: Dito ka na muna, Lo. Sa may pinto.
-Ikaw: Para may dahilan kaming huminto at lumingon.
-Ikaw: Lumingon na po ako.
-Ikaw: Hindi ko na maibabalik 'yung mga taon, Lo. Pero may ngayong gabi pa.
-Ikaw: Salamat sa ilaw.
+Me: You stay right here, Lo. By the door.
+Me: So we've got a reason to stop and look back.
+Me: I looked back.
+Me: I can't get those years back, Lo. But I still have tonight.
+Me: Thank you for the light.
+if GameState.has_flag("all_notes")
+	Me: (All four of your notes, Lo.)
+	Me: Keep their place at the table. Give them your time.
+	Me: I will. Every Christmas, for as long as I have one.
+=> END
+
+~ keep_1
+Me: Nanay's plate. She always saved me the first serving.
+=> END
+
+~ keep_2
+Me: Tatay's tape. He wrapped everything twice.
+=> END
+
+~ keep_3
+Me: Nanay's old phone. The calls always started with "Have you eaten?"
+=> END
+
+~ keep_4
+Me: Bunso's bear. Lolo stitched this ear back on.
 => END

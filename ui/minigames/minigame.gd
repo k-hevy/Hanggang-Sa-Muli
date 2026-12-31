@@ -16,7 +16,7 @@ var active := false
 @export var step_lines: PackedStringArray
 var _said := 0
 @export var max_misses := 3
-@export var fail_line := "Nanay: Ay, mali. Ulit tayo, anak."
+@export var fail_line := "Nanay: Oops, not quite. Let's try again, anak."
 var _misses := 0
 var _subtitle: Label
 

@@ -6,11 +6,13 @@ extends Node
 @export var reward: Node3D
 
 var _left := {}
+var _glows := {}   # a soft light on each thing still to be looked at
 
 
 func _ready() -> void:
 	for thing in things:
 		_left[thing] = true
+		_glows[thing] = _glow(thing)
 		thing.interacted.connect(func(_by: Node) -> void: _seen(thing))
 	_show_reward(false)
 
@@ -22,10 +24,26 @@ func next_thing() -> Interactable:
 
 func _seen(thing: Interactable) -> void:
 	_left.erase(thing)
+	if _glows.has(thing):
+		_glows[thing].queue_free()
+		_glows.erase(thing)
 	if _left.is_empty() and not GameState.has_flag(&"chores_done"):
 		_show_reward(true)
 		Puff.over(reward)
 		GameState.set_flag(&"chores_done")
+
+
+func _glow(thing: Node3D) -> OmniLight3D:
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.75, 0.4)
+	light.omni_range = 1.1
+	light.light_energy = 0.4
+	light.position = Vector3(0, 0.3, 0)
+	thing.add_child.call_deferred(light)
+	var pulse := create_tween().bind_node(light).set_loops()
+	pulse.tween_property(light, "light_energy", 1.1, 1.2)
+	pulse.tween_property(light, "light_energy", 0.4, 1.2)
+	return light
 
 
 func _show_reward(on: bool) -> void:

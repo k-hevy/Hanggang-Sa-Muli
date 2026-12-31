@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="g_toggle"]
 [ext_resource type="Script" uid="uid://dxh3ppppu76eh" path="res://components/house_warmth.gd" id="hwarm"]
 [ext_resource type="Script" uid="uid://cld3rp68btt4e" path="res://core/intro_director.gd" id="intro"]
+[ext_resource type="Script" uid="uid://cbyx80rv2uwbx" path="res://components/keepsakes.gd" id="keeps"]
 [ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
 [ext_resource type="PackedScene" uid="uid://grrq0htqic4s" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
 [ext_resource type="PackedScene" uid="uid://csoenqmr66we6" path="res://assets/kit/props/box2.glb" id="m_box2"]
@@ -365,7 +366,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "note"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Basahin"
+prompt_text = "Read"
 
 [node name="Prop" type="Node3D" parent="World/Examinables/LoloNote" unique_id=1717263095]
 script = ExtResource("pinoy")
@@ -514,10 +515,11 @@ house = NodePath("../../House")
 
 [node name="Systems" type="Node3D" parent="." unique_id=430552784]
 
-[node name="EndingDirector" type="Node" parent="Systems" unique_id=203371879 node_paths=PackedStringArray("phone_line", "no_answer_line", "doorbell_line", "guests_line", "mistletoe_line", "phone_prop", "phone_ui", "title_card", "ending_camera")]
+[node name="EndingDirector" type="Node" parent="Systems" unique_id=203371879 node_paths=PackedStringArray("phone_line", "no_answer_line", "reply_line", "doorbell_line", "guests_line", "mistletoe_line", "phone_prop", "phone_ui", "title_card", "ending_camera")]
 script = ExtResource("7_ryguw")
 phone_line = NodePath("DialogueTrigger")
 no_answer_line = NodePath("DialogueTrigger2")
+reply_line = NodePath("ReplyLine")
 doorbell_line = NodePath("DialogueTrigger3")
 guests_line = NodePath("DialogueTrigger4")
 mistletoe_line = NodePath("DialogueTrigger5")
@@ -548,6 +550,13 @@ title = "doorbell"
 balloon_scene = ExtResource("16_seu75")
 metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
+[node name="ReplyLine" type="Node" parent="Systems/EndingDirector" unique_id=1699196258]
+script = ExtResource("14_qsp4k")
+dialogue = ExtResource("10_cegan")
+title = "reply_choice"
+balloon_scene = ExtResource("16_seu75")
+metadata/_custom_type_script = "uid://cqa3qh84ef7de"
+
 [node name="DialogueTrigger4" type="Node" parent="Systems/EndingDirector" unique_id=419415302]
 script = ExtResource("14_qsp4k")
 dialogue = ExtResource("10_cegan")
@@ -574,6 +583,12 @@ chores = NodePath("../Chores")
 [node name="HouseWarmth" type="Node" parent="Systems" unique_id=469488857 node_paths=PackedStringArray("house")]
 script = ExtResource("hwarm")
 house = NodePath("../../World/House")
+
+[node name="Keepsakes" type="Node" parent="Systems" unique_id=830068516 node_paths=PackedStringArray("world")]
+script = ExtResource("keeps")
+world = NodePath("../../World")
+dialogue = ExtResource("10_cegan")
+balloon_scene = ExtResource("16_seu75")
 
 [node name="FlashbackRunner" type="Node" parent="Systems" unique_id=1101956103 node_paths=PackedStringArray("world", "host", "player")]
 script = ExtResource("9_1u8w0")

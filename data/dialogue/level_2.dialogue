@@ -1,79 +1,150 @@
 ~ start
-Ikaw: Gumana ulit.
-Ikaw: Mas maliit ang puno. Ito 'yung taon na nagtipid kami.
-Lolo: *ubo* Ako pa rin ang pinakamaingay dito!
-Ikaw: 'Yung ubo. Dito nagsimula.
-Tatay: Anak, tulong sa regalo. Konti lang ngayon, ha.
+Me: It worked again.
+Me: The tree's smaller. This was the year money was tight.
+Lolo: *cough* I'm still the loudest one in here!
+Me: That cough. This is where it started.
+Tatay: Anak, help me with the gifts. Just a few this year, okay?
+Me: Lolo's thinner. Did I really not notice?
+Tatay: Hey. You with me?
+- What do you need, Tay?
+	Tatay: Just your hands. And your patience. I wrap like a crocodile.
+- Why so few gifts, Tay?
+	Tatay: ...Work cut my hours, anak. Don't tell your sister.
+	Me: He told me this before. I rolled my eyes.
+- You look tired, Tay.
+	Tatay: Me? Never. *yawns* Maybe a little.
+Nanay: Walk around if you want. The wrapping paper isn't going anywhere.
 => END
 
 ~ finish
-Ikaw: Walang regalo si Tatay para sa sarili niya.
-Tatay: Pasensya ka na. Sa susunod, mas malaki.
-- Sapat na po ito, Tay.
+Me: There's no gift from Tatay to himself.
+Tatay: Sorry, anak. Next time it'll be bigger.
+- This is more than enough, Tay.
 	do GameState.set_flag("thanked_tatay")
-	Tatay: ...Salamat, anak.
-	Ikaw: Ngayon ko lang siya nakitang ganyan ngumiti.
-- Sana nga po.
-	Tatay: Oo. Pangako.
-	Ikaw: 'Yan din ang sinabi ko noon.
-Lolo: Apo. Alam mo bakit may mistletoe sa pinto?
-Lolo: Para huminto ka at lumingon bago umalis.
+	Tatay: ...Thank you, anak.
+	Me: I'd never seen him smile like that before.
+- I hope so, Tay.
+	Tatay: It will. I promise.
+	Me: I said the same thing once.
+Lolo: Apo. Do you know why there's mistletoe by the door?
+Lolo: So you'll stop and look back before you leave.
+Tatay: Not bad. You're better at this than me.
+- You taught me.
+	Tatay: Did I? Then I'm a genius.
+	Me: He laughs exactly like Bunso does now.
+- Next year I'll buy yours.
+	do GameState.set_flag("promised_gift")
+	Tatay: With what money?
+	Me: Money I'll earn. And then forget to send.
+	Tatay: A pair of socks. That's all I'm asking.
 => END
 
 ~ piggybank
-Ikaw: Ang alkansya ng pamilya. Ang gaan.
-Ikaw: Naghulog ako rito ng piso. Ang laki na ng tingin ko sa sarili ko noon.
-Ikaw: Ngayon alam ko na kung gaano kalayo pa ang kulang.
+Me: The family piggy bank. It's so light.
+Me: I dropped one peso in and felt so proud of myself.
+Me: Now I know how far from enough it was.
 => END
 
 ~ medicine
-Ikaw: Gamot ni Lolo. Tatlong klase na.
-Ikaw: May listahan si Nanay ng oras. May ekis ang iba.
-Ikaw: Baka hindi nakabili.
-Ikaw: Pero tumatawa pa rin siya.
+Me: Lolo's medicine. Three kinds now.
+Me: Nanay wrote down the times. Some are crossed out.
+Me: Maybe we couldn't afford them.
+Me: He still kept laughing, though.
 => END
 
 ~ calendar
-Ikaw: May bilog sa petsa ng sahod. Tatlong araw pa.
-Ikaw: Lagpas na ang Pasko noon.
-Ikaw: Kaya pala pansit lang ang handa.
+Me: Payday is circled. Still three days away.
+Me: Christmas would be over by then.
+Me: So that's why all we had was pancit.
 => END
 
 ~ bills
-Ikaw: Bayarin sa kuryente. May pulang tatak.
-Ikaw: Kaya pala pinapatay ni Nanay ang ilaw ng puno bago matulog.
-Ikaw: Akala ko ayaw lang niyang masira.
+Me: The electric bill. Stamped in red.
+Me: So that's why Nanay switched the tree lights off before bed.
+Me: I thought she just didn't want them to break.
 => END
 
 ~ handmade
-Ikaw: Mga regalong binalot sa lumang kalendaryo.
-Ikaw: Si Nanay ang nagtahi. Gabi-gabi pala siyang gising.
-Ikaw: Nasaan na kaya ang akin? Sana tinago ko.
+Me: Gifts wrapped in old calendar pages.
+Me: Nanay sewed them herself. She'd been up every night.
+Me: I wonder where mine went. I wish I'd kept it.
 => END
 
 ~ lolo_blanket
-Lolo: Huwag mo akong tingnan nang ganyan. Malakas pa ako!
-Ikaw: Opo, Lo. Nilalamig lang po kayo.
-Lolo: Oo, nilalamig lang. Sikreto natin 'yan, ha?
-Ikaw: Tinago ko ang sikreto. Sana hindi ko ginawa.
+Lolo: Don't look at me like that. I'm still strong!
+Me: I know, Lo. You're just cold.
+Lolo: That's right, just cold. That's our secret, okay?
+Me: I kept the secret. I wish I hadn't.
+Lolo: While you're here. Tell me something. What do you want to be?
+- Someone who makes you proud.
+	Lolo: Too late. You did that by being born. Pick another.
+- I don't know yet.
+	Lolo: Good. Then you've still got time.
+	Me: I still don't know, Lo.
+- I want you to see a doctor.
+	do GameState.set_flag("told_lolo_doctor")
+	Lolo: ...Aren't you sharp today.
+	Lolo: After Christmas. I promise.
+	Me: He never went. But he looked glad I asked.
 => END
 
 ~ radio
-Ikaw: Pasko sa radyo. Kahit sira ang antena, kumakanta pa rin.
-Ikaw: Sinasabayan ni Tatay, mahina lang. Parang ayaw iparinig.
+Me: Christmas on the radio. Broken antenna and all, it still sings.
+Me: Tatay sings along, very quietly. Like he doesn't want anyone to hear.
 => END
 
 ~ echo
-Ikaw: Lumingon.
-Ikaw: Gusto ko pang makita. Isa pa, Lo.
+Me: Look back.
+Me: I want to see more. One more time, Lo.
 => END
 
 ~ ricecooker
-Ikaw: Kanin lang, puwede nang handa, sabi ni Nanay.
-Ikaw: Akala ko biro.
+Me: Nanay said plain rice can still be a feast.
+Me: I thought she was joking.
 => END
 
 ~ banig
-Ikaw: Sa banig ako natulog noong may sakit si Lolo.
-Ikaw: Para marinig ko siya kung tatawag.
+Me: I slept on a mat in here when Lolo was sick.
+Me: So I'd hear him if he called.
+=> END
+
+~ talk_nanay
+Nanay: Are you hungry? There's rice.
+- I'm sorry I complained about the food.
+	Nanay: You haven't complained yet.
+	Me: I will. In about an hour.
+- Let me help with something.
+	Nanay: Who are you, and what did you do with my child?
+- Are we going to be okay?
+	Nanay: We're eating, we're together. That's okay, anak.
+=> END
+
+~ leave
+Me: The mistletoe. In the kitchen, of all places.
+Lolo: *from the sala* Don't forget to look back!
+- Go back now.
+	do GameState.set_flag("go_back")
+	Me: I'm looking, Lo. I'm looking.
+- Stay a while.
+	Me: The tree's small. I want to remember it anyway.
+=> END
+
+~ talk_tatay
+Tatay: What's up, anak? Want to swap jobs? You wrap, I'll watch.
+- What do you want for Christmas, Tay?
+	Tatay: Me? Nobody's asked me that in a while.
+	Tatay: ...Honestly? All of you in one room next year.
+	Me: And then he spent ten of them on a video call.
+- Are you working abroad too someday?
+	Tatay: Who told you that? ...Maybe. If your Nanay needs me to.
+	Me: He already knew. He was already scared.
+- Thanks for the gifts, Tay.
+	Tatay: You haven't even opened yours.
+	Me: I don't need to. I know what it cost.
+=> END
+
+
+~ lolo_note
+Lolo: (a note in shaky handwriting)
+Lolo: If there's no money for gifts, give them your time. They'll remember that longer.
 => END

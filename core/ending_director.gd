@@ -6,6 +6,7 @@ class_name EndingDirector
 @export_group("Lines (all optional)")
 @export var phone_line: DialogueTrigger
 @export var no_answer_line: DialogueTrigger
+@export var reply_line: DialogueTrigger   ## the player chooses what to send
 @export var doorbell_line: DialogueTrigger
 @export var guests_line: DialogueTrigger
 @export var mistletoe_line: DialogueTrigger
@@ -16,8 +17,8 @@ class_name EndingDirector
 @export var title_card: TitleCard
 @export var ending_camera: Camera3D   ## aim this at the empty chair in the editor
 
-@export var chat_lines: PackedStringArray = ["Nanay: Uuwi ka ba?"]
-@export var reply_text: String = "Opo, nandito ako. Punta kayo."
+@export var chat_lines: PackedStringArray = ["Nanay: Are you coming home?"]
+@export var reply_text: String = "Yes. I'm home."
 @export var call_contact: String = "Nanay"
 @export var doorbell_delay: float = 1.5
 @export var hold_time: float = 4.0
@@ -41,6 +42,13 @@ func _run() -> void:
 	await _say(phone_line)
 	phone_ui.open()
 	await phone_ui.play_chat(chat_lines)
+	if reply_line:
+		phone_ui.close()
+		await reply_line.play()
+		phone_ui.open()
+		for choice: Array in [["reply_sorry", "I'm sorry it took so long."], ["reply_come", "Come home. Please."]]:
+			if GameState.has_flag(choice[0]):
+				reply_text = choice[1]
 	await phone_ui.ask_reply(reply_text)
 	await get_tree().create_timer(1.0).timeout
 	await phone_ui.offer_call(call_contact)
@@ -51,9 +59,12 @@ func _run() -> void:
 	await get_tree().create_timer(doorbell_delay).timeout
 	Audio.play_sfx("doorbell")
 	await _say(doorbell_line)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.6).timeout
+	Audio.play_sfx("knock")
+	await get_tree().create_timer(1.4).timeout
 
 	GameState.set_flag(Flags.DOOR_OPEN)
+	_firecrackers()
 	if ending_camera:   # the whole house turns warm as the family comes in
 		var house := ending_camera.get_parent().get_node("House")
 		for lamp: Light3D in house.get_node("Lights").get_children():
@@ -76,7 +87,7 @@ func _run() -> void:
 	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
 
 
-## Everyone turns to you and waves, then we drift over to Lolo's chair, still empty.
+## Everyone turns to you and waves, then back to Lolo's chair, and we drift over to it.
 func _final_shot() -> void:
 	ending_camera.make_current()
 	for person in ending_camera.get_parent().get_node("Guests").get_children():
@@ -87,6 +98,11 @@ func _final_shot() -> void:
 		for life: IdleLife in person.find_children("*", "IdleLife", true, false):
 			life.wave()
 	await get_tree().create_timer(3.0).timeout
+	for person in ending_camera.get_parent().get_node("Guests").get_children():
+		if person is Node3D:   # they remember who is missing
+			var to_chair: Vector3 = Vector3(-0.8, 0.0, -3.85) - person.global_position
+			var yaw: float = person.rotation.y + angle_difference(person.rotation.y, atan2(to_chair.x, to_chair.z))
+			create_tween().tween_property(person, "rotation:y", yaw, 1.2)
 
 	var start := ending_camera.global_transform
 	var close := Transform3D(Basis(), Vector3(-0.35, 1.45, -2.25)).looking_at(Vector3(-0.8, 0.55, -3.85))
@@ -95,6 +111,25 @@ func _final_shot() -> void:
 		ending_camera.global_transform = start.interpolate_with(close, t), 0.0, 1.0, 4.0)
 	await drift.finished
 	await get_tree().create_timer(hold_time).timeout
+
+
+## It's midnight: firecrackers outside, and their light flickering in the room.
+func _firecrackers() -> void:
+	Audio.play_sfx("firecrackers", -6.0)
+	if ending_camera == null:
+		return
+	var flash := OmniLight3D.new()
+	flash.omni_range = 6.0
+	flash.light_energy = 0.0
+	flash.position = Vector3(-1.0, 2.2, -3.6)
+	ending_camera.get_parent().add_child(flash)
+	var colours := [Color(1.0, 0.45, 0.3), Color(0.45, 0.9, 0.5), Color(0.5, 0.65, 1.0), Color(1.0, 0.85, 0.4)]
+	var tween := flash.create_tween()
+	for i in 12:
+		tween.tween_callback(flash.set_color.bind(colours[i % colours.size()]))
+		tween.tween_property(flash, "light_energy", randf_range(0.8, 1.6), 0.05)
+		tween.tween_property(flash, "light_energy", 0.0, randf_range(0.2, 0.45))
+	tween.tween_callback(flash.queue_free)
 
 
 func _say(trigger: DialogueTrigger) -> void:

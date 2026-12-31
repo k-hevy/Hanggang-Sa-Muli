@@ -15,6 +15,10 @@ func _ready() -> void:
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
 	volume_slider.value_changed.connect(_on_volume_changed)
 	resume_button.pressed.connect(close)
+	var album := Button.new()
+	album.text = "Memory album"
+	album.pressed.connect(func() -> void: add_child(MemoryAlbum.new()))
+	resume_button.add_sibling(album)
 	for child in resume_button.get_parent().get_children():
 		if child is Label:
 			child.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -47,6 +51,9 @@ func open() -> void:
 
 
 func close() -> void:
+	for child in get_children():
+		if child is MemoryAlbum:
+			child.queue_free()
 	hide()
 	get_tree().paused = false
 	Player.unfreeze(self)

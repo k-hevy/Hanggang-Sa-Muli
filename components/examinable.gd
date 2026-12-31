@@ -24,7 +24,7 @@ func _ready() -> void:
 
 
 func _on_interacted(_by: Node) -> void:
-	Audio.play_sfx("interact_look")
+	Audio.play_sfx("paper_rustle" if title == "note" else "interact_look")
 	var switch := get_node_or_null(also_toggles) as Switch
 	if switch:
 		switch._toggle()

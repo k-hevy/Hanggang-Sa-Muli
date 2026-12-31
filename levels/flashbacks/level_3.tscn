@@ -44,7 +44,9 @@ size = Vector3(1.2, 1, 0.14)
 activity = NodePath("Game")
 fog_color = Color(0.24, 0.3, 0.42, 1)
 fog_density = 0.025
-time_caption = "Sampung taon na ang nakaraan"
+time_caption = "Ten years ago"
+mistletoe_position = Vector3(2.4, 1.45, 0.75)
+mistletoe_hint = "in the hallway"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022644997, 0.0014089346, -0.0028254986)
@@ -53,7 +55,7 @@ light_color = Color(0.50163317, 0.4220537, 0.23051584, 1)
 
 [node name="ActivityTrigger" parent="." index="4" unique_id=1355398491]
 transform = Transform3D(0.27060062, 0, -0.9626917, 0, 1, 0, 0.9626917, 0, 0.27060062, 4.768905, 0.08780205, -2.6)
-prompt_text = "Mag-impake"
+prompt_text = "Pack"
 
 [node name="MeshInstance3D" parent="ActivityTrigger" index="1" unique_id=2079528267]
 visible = false
@@ -92,7 +94,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 4.42)
 dialogue = ExtResource("2_7ei7j")
 title = "lolo_room"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/lolo_room" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -132,7 +134,7 @@ transform = Transform3D(-0.90107703, 0, -0.43365908, 0, 1, 0, 0.43365908, 0, -0.
 dialogue = ExtResource("2_7ei7j")
 title = "bunso"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/bunso" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56874996, 0)
@@ -152,7 +154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.095943, 0.06458211, -3.307
 dialogue = ExtResource("2_7ei7j")
 title = "tatay_door"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Talk"
 
 [node name="Collision" parent="Examinables/tatay_door" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -214,8 +216,7 @@ script = ExtResource("6_o7n3w")
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("game")
-title = "Iimpake ang maleta ni Nanay"
-help = "Pick an item, then click a spot. Click a packed item to take it out."
+title = "Packing Nanay's suitcase"
 
 [node name="Fading" type="Node3D" parent="." index="12" unique_id=1073522677 node_paths=PackedStringArray("house")]
 script = ExtResource("reveal")

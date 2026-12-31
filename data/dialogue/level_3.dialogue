@@ -1,80 +1,155 @@
 ~ start
-Ikaw: Hindi. Huwag ang gabing 'to.
-Ikaw: Ibalik mo 'ko.
-Nanay: Anak? Tulungan mo ako sa maleta. Maaga ang lipad ko.
-Ikaw: ...
-Ikaw: Noon, nagkulong ako sa kuwarto.
+Me: No. Not this night.
+Me: Take me back.
+Nanay: Anak? Help me with my suitcase. My flight's early.
+Me: ...
+Me: Last time, I locked myself in my room.
+Me: My chest hurts. I know exactly what happens tonight.
+Nanay: Anak? You look pale.
+- Please don't go.
+	Nanay: ...Who will pay for school, hm? Don't make this harder.
+	Me: I never knew her voice shook like that.
+- I'm here. I'll help.
+	do GameState.set_flag("helped_nanay")
+	Nanay: You will? I thought you'd hide in your room.
+	Me: I did. Last time.
+- Say nothing.
+	Nanay: Still angry. That's all right.
+	Me: I'm not. I just can't talk yet.
 => END
 
 ~ finish
-Nanay: Ayan, sarado na.
-Nanay: Galit ka ba sa akin?
-- Opo. Ang tagal.
+Nanay: There, all zipped up.
+Nanay: Are you mad at me?
+- Yes. You'll be gone so long.
 	do GameState.set_flag("told_nanay_truth")
-	Nanay: Alam ko. Puwede kang magalit. Basta hintayin mo ako.
-- Hindi po.
-	Nanay: Hindi ka marunong magsinungaling, anak.
-- (Yakapin siya.)
-	Nanay: Sige lang. Ganito muna tayo.
-Nanay: Aalis ako, pero babalik ako. Pangako.
-Lolo: Apo... ang parol. Baka hindi ko na maisabit.
-Lolo: Ikaw na...
+	Nanay: I know. You're allowed to be mad. Just wait for me.
+- No.
+	Nanay: You're a terrible liar, anak.
+- (Hug her.)
+	Nanay: Go ahead. Let's just stay like this a while.
+Nanay: I'm leaving, but I'm coming back. I promise.
+Lolo: Apo... the parol. I don't think I can hang it anymore.
+Lolo: It's up to you...
+Nanay: Here. Keep this receipt... no, this. My old scarf.
+- I'll keep it forever.
+	do GameState.set_flag("kept_scarf")
+	Nanay: Just until I'm back.
+	Me: It's still in my drawer.
+- Take it with you, it's cold there.
+	Nanay: Look at you, worrying about me.
+	Nanay: Who taught you to be a parent?
 => END
 
 ~ photo
-Ikaw: Litrato naming lahat. Kumpleto pa kami rito.
-Ikaw: Nakasimangot ako. Ayaw ko kasing magpa-picture.
-Ikaw: Isa lang pala ang ganitong kuha.
+Me: A photo of all of us. Back when no one was missing.
+Me: I'm frowning. I didn't want my picture taken.
+Me: Turns out this was the only one like it.
 => END
 
 ~ lolo_room
-Ikaw: Nakaupo lang siya sa gilid ng kama. Hinihingal pa.
-Ikaw: Hindi na siya kumakanta. Humuhuni na lang.
-Ikaw: Dapat mas madalas akong pumasok dito.
+Me: He's just sitting on the edge of the bed, still out of breath.
+Me: He doesn't sing anymore. He only hums.
+Me: I should've come in here more.
+Lolo: Is that you, apo? Sit. My legs won't.
+- I'll take care of you while she's away.
+	do GameState.set_flag("cared_for_lolo")
+	Lolo: Then you'd better learn which pills are the white ones.
+	Me: I did learn. Too slowly.
+- Aren't you sad she's leaving?
+	Lolo: Sad? Of course. But doors open both ways.
+- Hum something for me.
+	Lolo: Hm, hm-hm... that's all the breath I've got.
+	Me: It's enough. It's more than enough.
 => END
 
 ~ luggage
-Ikaw: Ang laki ng maleta.
-Ikaw: Ang liit ng bahay kapag wala si Nanay.
-Ikaw: Gusto ko dating itago ang sapatos niya para hindi siya makaalis.
+Me: That suitcase is huge.
+Me: The house feels so small without Nanay.
+Me: I wanted to hide her shoes so she couldn't go.
 => END
 
 ~ passport
-Ikaw: Pasaporte at kontrata. Dalawang taon.
-Ikaw: Dalawa raw. Naging ilan na ba?
-Ikaw: Tumigil na akong magbilang.
+Me: A passport and a contract. Two years.
+Me: Two, they said. How many has it been now?
+Me: I stopped counting.
 => END
 
 ~ bunso
-Ikaw: Mahigpit ang yakap ni Bunso sa binti ni Nanay.
-Ikaw: Ayaw niyang bumitaw.
-Ikaw: Gusto ko ring gawin 'yon. Masyado na raw akong malaki.
+Me: Bunso's clinging tight to Nanay's leg.
+Me: Won't let go.
+Me: I wanted to do that too. But I was "too big" for it.
+Bunso: Tell her to put me in the bag. I'm small!
+- You're too cute to fit.
+	Bunso: Then make her stay.
+	Me: I tried. In my head, I tried so hard.
+- Come here. Hold my hand instead.
+	do GameState.set_flag("held_bunso")
+	Bunso: ...You won't go too?
+	Me: ...
+	Bunso: Promise?
+	Me: I'll come back. I promise.
 => END
 
 ~ tatay_door
-Tatay: Sa labas lang ako, anak.
-Tatay: Hindi ko kayang makita siyang magbitbit ng maleta.
-Ikaw: Umiiyak si Tatay.
-Ikaw: Ngayon ko lang nakita. O ngayon ko lang tiningnan.
+Tatay: I'll just be outside, anak.
+Tatay: I can't watch her carry that suitcase out.
+Me: Tatay's crying.
+Me: I'd never seen that before. Or maybe I just never looked.
+Tatay: Don't tell them you saw this.
+- It's okay to cry, Tay.
+	Tatay: Is it? Nobody told me.
+	Me: Nobody told me either.
+- Stand beside him quietly.
+	Tatay: ...Thanks. That's better than talking.
+- Go inside, she needs you.
+	Tatay: You're right. One minute. Then I'll be brave.
 => END
 
 ~ taxi
-Ikaw: Bumubusina. Nasa labas na ang sasakyan.
-Ikaw: Maaga pa. Bakit nandiyan na?
-Ikaw: Kuya, mamaya na. Kahit kaunting oras pa.
+Me: Honking. The ride's already outside.
+Me: It's still early. Why is it here already?
+Me: Not yet, kuya. Just a little longer.
 => END
 
 ~ echo
-Ikaw: Bumalik naman siya. Ako 'yung hindi umuuwi.
-Ikaw: ...Isa na lang. Alam ko na kung alin.
+Me: She did come back. I'm the one who stopped coming home.
+Me: ...One more. I already know which.
 => END
 
 ~ balikbayan
-Ikaw: Kahon na wala pang laman.
-Nanay: Pupunuin ko 'yan ng tsokolate, anak.
-Ikaw: Mas gusto ko sanang ikaw ang umuwi.
+Me: A box with nothing in it yet.
+Nanay: I'm going to fill that with chocolate for you, anak.
+Me: I'd rather have you come home.
 => END
 
 ~ videoke_quiet
-Ikaw: Walang kumakanta. Nakatakip na ng tela.
+Me: No one's singing. It's already under a cloth.
+=> END
+
+~ talk_nanay
+Nanay: Ask me anything. I've got until the taxi.
+- Will you miss me?
+	Nanay: Every meal. Every morning. Every stupid commercial with a child in it.
+	Me: She never said that the first time. Did I ever ask?
+- What if you forget us?
+	Nanay: Then why is half my suitcase your photos?
+- Eat before you go.
+	Nanay: *laughs* Now you're stealing my lines.
+=> END
+
+~ leave
+Me: Here. In the hallway. Where I used to hide and listen.
+- Go back now.
+	do GameState.set_flag("go_back")
+	Nanay: Anak! Text me, okay? Always reply.
+	Me: ...I will, Nay. This time I will.
+- Stay until the taxi leaves.
+	Me: I missed this goodbye once. Not yet.
+=> END
+
+
+~ lolo_note
+Lolo: (a note in shaky handwriting)
+Lolo: When someone has to leave, don't count the days. Keep their place at the table.
 => END

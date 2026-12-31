@@ -9,6 +9,7 @@ extends Node
 @export var player: Player
 
 var _busy := false
+var _returns := 0
 var _world_parent: Node
 
 
@@ -65,6 +66,14 @@ func _travel(task: Task) -> void:
 	player.unlock(self)
 
 	task.complete()   # the prop lights up only once the house is visible again
+
+	# --- what did that do to you? ---
+	_returns += 1
+	await get_tree().create_timer(1.6).timeout
+	Player.freeze(self)
+	DialogueManager.show_dialogue_balloon_scene(load("res://ui/balloons/balloon_cold.tscn"), load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4))
+	await DialogueManager.dialogue_ended
+	Player.unfreeze(self)
 
 
 func _place_player(t: Transform3D) -> void:

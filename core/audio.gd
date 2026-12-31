@@ -15,15 +15,12 @@ const SILENT := -80.0
 const SFX_DIR := "res://assets/audio/sfx/"
 const LOOPS := "res://assets/audio/loops/"
 
-var _blip := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
 	# every file in the sfx folder is playable by its file name
 	for file in ResourceLoader.list_directory(SFX_DIR):
 		sfx[file.get_basename()] = load(SFX_DIR + file)
-	_blip.volume_db = 0.0
-	add_child(_blip)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_wire_button)
 	present.stream = _loop("night_crickets")
@@ -55,12 +52,6 @@ func _on_flag(flag: StringName) -> void:
 
 func stop_music() -> void:
 	_fade(music, SILENT)
-
-
-func blip(sfx_name: String) -> void:
-	_blip.stream = sfx.get(sfx_name)
-	_blip.pitch_scale = randf_range(0.94, 1.06)
-	_blip.play()
 
 
 const ROOM_TONES := ["pot_bubbling", "radio_tune", "night_crickets", "candle_flame"]

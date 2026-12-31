@@ -1,123 +1,174 @@
 ~ start
-Ikaw: ...
-Ikaw: Bukas pa pala ang bentilador. Iniwan ko na namang bukas buong araw.
-Ikaw: Sayang sa kuryente. Sige lang. Wala namang magagalit.
-Ikaw: Anong petsa na ba? Beinte-kuwatro.
-Ikaw: Beinte-kuwatro na pala.
-Ikaw: Parang kahapon lang, Oktubre pa.
-Phone: "Uuwi ka ba?"
-Ikaw: Ayan na naman.
-Ikaw: Ano'ng isasagot ko? Na pagod ako? Na marami pang trabaho?
-Ikaw: Wala naman akong trabaho bukas.
-Ikaw: Mamaya na lang. Mamaya ko na sasagutin.
-Ikaw: Sinabi ko rin 'yan noong isang taon.
-Ikaw: Buksan ko muna ang ilaw... o huwag na. Kabisado ko naman ang bahay na 'to.
+Me: ...
+Me: The fan's still on. I left it running all day again.
+Me: What a waste of power. Oh well. No one's here to scold me.
+Me: What's the date, anyway? The twenty-fourth.
+Me: It's already the twenty-fourth.
+Me: Feels like it was October yesterday.
+Phone: "Are you coming home?"
+Me: There it is again.
+Me: What do I even say? That I'm tired? That I've got too much work?
+Me: I don't even have work tomorrow.
+Me: Later. I'll answer it later.
+Me: I said that last year too.
+Me: Maybe I should turn on a light... nah. I know this house by heart.
 => END
 
 ~ mistletoe
-Ikaw: Mistletoe. Tuyo na.
-Ikaw: Dito mo 'to isinasabit, sa may pinto.
-Ikaw: Hindi ako malungkot. Pagod lang.
-Ikaw: ...Sige. Ngayong gabi lang.
+Me: Mistletoe. All dried up.
+Me: You hang this here, by the door.
+Me: I'm not sad. Just tired.
+Me: ...Fine. Just for tonight.
 => END
 
 ~ clock
-Ikaw: Ang bagal ng oras kapag wala kang gagawin.
-Ikaw: Ang bilis naman ng taon.
-Ikaw: Nasaan ba ako buong taon?
+Me: Time crawls when you've got nothing to do.
+Me: But the year flew by.
+Me: Where was I all year?
 => END
 
 ~ fan
-Ikaw: Umiikot pa rin ang bentilador. Kahit Disyembre.
-Ikaw: Hindi naman mainit. Ayoko lang ng sobrang tahimik.
+Me: The fan's still spinning. In December.
+Me: It's not even hot. I just can't stand it too quiet.
 => END
 
 ~ fridge
-Ikaw: Tubig at kalahating itlog.
-Ikaw: Kailan ba ako huling kumain nang maayos?
-Ikaw: Wala pang sahod. Wala na ring trabaho.
+Me: Water and half an egg.
+Me: When did I last eat a proper meal?
+Me: No paycheck yet. No job anymore, either.
 => END
 
 ~ table
-Ikaw: Anim na upuan. Isa lang ang ginagamit ko.
-Ikaw: Ito ang kay Nanay, malapit sa kusina. Lagi kasi siyang tumatayo.
-Ikaw: Ito naman kay Lolo, sa dulo. Para kita niya raw kaming lahat.
+Me: Six chairs. I only use one.
+Me: This one's Nanay's, by the kitchen. She was always getting up.
+Me: And this one's Lolo's, at the end. So he could see all of us, he said.
 => END
 
 ~ box
-Ikaw: Mga dekorasyon. Nakakahon pa.
-Ikaw: Sabi ko ilalabas ko nitong Nobyembre.
-Ikaw: Para kanino ko naman isasabit?
+Me: Decorations. Still boxed up.
+Me: I said I'd take them out in November.
+Me: Who would I even hang them for?
 => END
 
 ~ photos
-Ikaw: Mga litrato. Hindi ko na sila tinitingnan.
-Ikaw: Mas madaling hindi tumingin.
-Ikaw: Kapag tiningnan ko, bibilangin ko kung sino ang wala.
+Me: Photos. I don't look at them anymore.
+Me: It's easier not to.
+Me: If I look, I'll start counting who's missing.
 => END
 
 ~ window
-Ikaw: Dito isinasabit ni Lolo ang parol. Nandito pa ang pako.
-Ikaw: May kumakanta sa kabilang bahay. Videoke siguro.
-Ikaw: Ilang Pasko na bang pako lang ang nandito?
+Me: Lolo used to hang the parol here. The nail's still there.
+Me: Someone's singing next door. Videoke, probably.
+Me: How many Christmases has it been just the nail?
 => END
 
 ~ door
-Ikaw: Mamayang hatinggabi, Pasko na.
-Ikaw: Wala namang kakatok.
-Ikaw: Bakit ko ba tinitingnan?
+Me: It'll be Christmas at midnight.
+Me: No one's going to knock.
+Me: So why do I keep looking?
 => END
 
 ~ lolo_room
-Ikaw: Ang kuwarto ni Lolo.
-Ikaw: Nililinis ko pa rin minsan. Hindi ko lang ginagalaw ang gamit.
-Ikaw: Parang babalik pa siya at hahanapin ang salamin niya.
+Me: Lolo's room.
+Me: I still clean it sometimes. I just don't move his things.
+Me: Like he might come back looking for his glasses.
 => END
 
 ~ tree
-Ikaw: Ang puno. Hindi ko maalala kung kailan huling umilaw.
-Ikaw: Ako dati ang naglalagay ng bituin. Binubuhat pa ako ni Tatay.
+Me: The tree. I can't remember the last time it lit up.
+Me: I used to put the star on. Tatay would lift me up.
 => END
 
 ~ tv
-Ikaw: Patay ang TV. Dati, hindi ito tumatahimik tuwing Pasko.
-Ikaw: Pareho lang naman ang palabas taon-taon. Pinapanood pa rin namin.
+Me: The TV's off. It never used to shut up at Christmas.
+Me: Same shows every year. We still watched them.
 => END
 
 ~ cookies
-Ikaw: Gatas at biskwit. Nakasanayan ko na lang ihanda.
-Ikaw: Ako rin naman ang kakain.
+Me: Milk and biscuits. I set them out from habit.
+Me: I'm the one who eats them anyway.
 => END
 
 ~ teddy
-Ikaw: Kay Bunso ito. Hindi siya makatulog dati nang wala ito.
-Ikaw: Ngayon, may sarili na siyang anak.
-Ikaw: Hindi ko pa nakikita nang personal.
+Me: This was Bunso's. Couldn't sleep without it.
+Me: Now Bunso has a kid.
+Me: I haven't even met the baby in person.
 => END
 
 ~ box_now
-Ikaw: Balikbayan box ni Nanay. Hindi ko pa nabubuksan.
+Me: Nanay's balikbayan box. I still haven't opened it.
 => END
 
 ~ videoke_now
-Ikaw: Ang videoke ni Tatay. Kailan kaya ulit bubuksan?
+Me: Tatay's videoke. I wonder when anyone will switch it on again.
 => END
 
 ~ wake
-Ikaw: ...Nakatulog ulit ako.
-Ikaw: Alas-onse. Beinte-kuwatro na pala.
-Ikaw: Tatlong araw na yata akong hindi lumalabas.
-Ikaw: May nag-text na naman. Mamaya na.
+Me: ...I dozed off again.
+Me: Eleven o'clock. Still the twenty-fourth.
+Me: I don't think I've been outside in three days.
+Me: Another text. Later.
 => END
 
 ~ note
-Ikaw: Sulat-kamay ni Lolo.
-Lolo (sulat): "Hawakan mo kapag nalulungkot ka."
-Ikaw: Hahawakan ang alin, Lo?
+Me: That's Lolo's handwriting.
+Lolo (note): "Hold on to it when you're sad."
+Me: Hold on to what, Lo?
 => END
 
 ~ first_touch
-Ikaw: Teka. Mainit.
-Ikaw: Bakit mainit ang tuyong dahon?
-Ikaw: Teka, teka, teka...
+Me: Wait. It's warm.
+Me: Why is a dried leaf warm?
+Me: Wait, wait, wait...
+=> END
+
+~ back_1
+Me: ...I'm back. Same dust. Same fan.
+Me: My hands still smell like garlic.
+- That was real. I know it.
+	Me: I'm not crazy. Or if I am, let me stay crazy tonight.
+- It was just a dream.
+	Me: Dreams don't leave onion under your nails.
+- I want to go again.
+	Me: She was right there. She was RIGHT there.
+Me: The light stayed on. Lolo's light.
+=> END
+
+~ back_2
+Me: Tatay sold his watch that year. I only found out later.
+Me: And I complained about the gift.
+- I should message him.
+	do GameState.set_flag("thought_of_tatay")
+	Me: What would I even say? "Thanks for the socks"?
+	Me: ...Actually, that might be enough.
+- It's too late at night over there.
+	Me: It isn't. I'm just scared.
+- I was only a kid.
+	Me: I was. I'm not anymore.
+=> END
+
+~ back_3
+Me: She waved from the car. I didn't wave back.
+Me: I've been not waving back for years.
+- Scroll up through her messages.
+	Me: "Have you eaten?" "Have you eaten?" "Are you there?"
+	Me: Oh, Nay.
+- Put the phone face down.
+	Me: Not yet. If I read them now, I'll fall apart.
+- Say sorry out loud.
+	Me: Sorry, Nay.
+	Me: The room doesn't answer. She would.
+=> END
+
+~ back_4
+Me: ...
+Me: I'm crying in the dark like an idiot.
+- Let it out.
+	Me: Ten years of it. It's a lot of water.
+- Wipe your face. There's work to do.
+	Me: Lolo would say a parol doesn't hang itself.
+- Talk to Lolo.
+	Me: Are you there, Lo? I looked back.
+	Me: The fan stops for a second. Just one.
+Me: The phone. I'm done saying later.
 => END

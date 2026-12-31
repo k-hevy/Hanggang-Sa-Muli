@@ -69,6 +69,7 @@
 [ext_resource type="Texture2D" uid="uid://clvdovb1u5h5c" path="res://assets/textures/house/wallPlaster.png" id="t_wall"]
 [ext_resource type="Texture2D" uid="uid://cqfap1l2x3un7" path="res://assets/textures/house/floorWood.png" id="t_wood"]
 [ext_resource type="Texture2D" uid="uid://d0avvhuh8m361" path="res://assets/textures/house/floorWood2.png" id="t_wood_dark"]
+[ext_resource type="Script" path="res://components/family_portraits.gd" id="portraits"]
 
 [sub_resource type="StandardMaterial3D" id="mat_wall"]
 albedo_color = Color(0.5342893, 0.6417513, 0.4351115, 1)
@@ -817,3 +818,6 @@ pack = ExtResource("kit_PS1R")
 piece = "Cube"
 width = 0.9
 solid = true
+
+[node name="FamilyPortraits" type="Node3D" parent="."]
+script = ExtResource("portraits")

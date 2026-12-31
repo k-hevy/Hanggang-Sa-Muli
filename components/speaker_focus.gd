@@ -58,7 +58,7 @@ func _zoom(fov: float) -> void:
 
 
 func _find(character: String) -> Node3D:
-	if character == "" or character == "Ikaw":
+	if character == "" or character == "Me":
 		return null
 	for node: Node3D in get_tree().root.find_children(character, "Node3D", true, false):
 		if node.is_visible_in_tree() and node.global_position.distance_to(_player.global_position) < max_distance and _can_see(node):

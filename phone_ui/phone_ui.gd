@@ -1,8 +1,8 @@
 extends CanvasLayer
 class_name PhoneUI
 ## The phone screen. It doesn't know the story: other nodes call it.
-##   await phone.play_chat(PackedStringArray(["Nanay: Uuwi ka ba?"]))
-##   await phone.ask_reply("Opo, nandito ako.")
+##   await phone.play_chat(PackedStringArray(["Nanay: Are you coming home?"]))
+##   await phone.ask_reply("Yes, I'm here.")
 ##   await phone.offer_call("Nanay")      # returns after "No answer."
 
 signal reply_sent(text: String)
@@ -31,7 +31,7 @@ func _ready() -> void:
 	column.offset_right = -22
 	column.offset_bottom = -22
 	var header: Label = $Phone/VBoxContainer/Label
-	header.text = "Pamilya ♥"
+	header.text = "Family ♥"
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header.add_theme_font_size_override("font_size", 30)
 	call_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -79,7 +79,7 @@ func _box(color: Color, radius: int, margin: int) -> StyleBoxFlat:
 	return box
 
 
-## Lines look like "Nanay: Uuwi ka ba?"
+## Lines look like "Nanay: Are you coming home?"
 func play_chat(lines: PackedStringArray) -> void:
 	for line in lines:
 		var parts := line.split(": ", true, 1)
@@ -106,7 +106,7 @@ func offer_call(contact: String) -> void:
 
 func _on_reply_pressed() -> void:
 	reply_button.hide()
-	add_message("Ikaw", reply_button.text, true)
+	add_message("Me", reply_button.text, true)
 	Audio.play_sfx("phone_send")
 	reply_sent.emit(reply_button.text)
 
@@ -115,7 +115,7 @@ func _on_call_pressed() -> void:
 	call_button.hide()
 	call_status.text = "Calling..."
 	call_status.show()
-	Audio.play_sfx("phone_ring")
+	Audio.play_sfx("videocall_ring")
 	call_started.emit()
 	await get_tree().create_timer(ring_time).timeout
 	call_status.text = "No answer."

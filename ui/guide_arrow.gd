@@ -12,6 +12,7 @@ var _talking := false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # so it can hide itself on pause
 	add_to_group(&"hud")   # hidden together with the rest of the HUD
 	_arrow.polygon = PackedVector2Array([Vector2(0, 22), Vector2(-18, -6), Vector2(-7, -6),
 			Vector2(-7, -24), Vector2(7, -24), Vector2(7, -6), Vector2(18, -6)])
@@ -25,7 +26,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var target := _find_target()
 	var camera := get_viewport().get_camera_3d()
-	_arrow.visible = target != null and camera != null and not _talking
+	_arrow.visible = target != null and camera != null and not _talking and not get_tree().paused
 	if not _arrow.visible:
 		return
 	var at := target.global_position + Vector3.UP * 0.35
@@ -58,6 +59,8 @@ func _find_target() -> Node3D:
 		if memory == null:
 			return null
 		if not memory.is_task_done:
+			if memory.next_person():
+				return memory.next_person()
 			var trigger := memory.activity_trigger
 			return trigger if trigger and trigger.enabled else null
 		return memory.exit_cube if memory.can_leave() and not memory.auto_leave else null
