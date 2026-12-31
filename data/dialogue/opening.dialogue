@@ -22,9 +22,9 @@ Ikaw: ...Sige. Ngayong gabi lang.
 => END
 
 ~ clock
-Ikaw: Tik, tak. Tik, tak.
-Ikaw: Ang lakas pala ng orasan kapag walang ibang ingay.
-Ikaw: Dati hindi ko ito naririnig. Ang daming mas maingay.
+Ikaw: Ang bagal ng oras kapag wala kang gagawin.
+Ikaw: Ang bilis naman ng taon.
+Ikaw: Nasaan ba ako buong taon?
 => END
 
 ~ fan
@@ -33,9 +33,9 @@ Ikaw: Hindi naman mainit. Ayoko lang ng sobrang tahimik.
 => END
 
 ~ fridge
-Ikaw: Tubig. Kalahating itlog. Tira noong Lunes.
-Ikaw: Noche Buena ng isang matanda na, ha.
-Ikaw: Magpapa-deliver na lang ako. Kung may bukas pa.
+Ikaw: Tubig at kalahating itlog.
+Ikaw: Kailan ba ako huling kumain nang maayos?
+Ikaw: Wala pang sahod. Wala na ring trabaho.
 => END
 
 ~ table
@@ -104,10 +104,10 @@ Ikaw: Ang videoke ni Tatay. Kailan kaya ulit bubuksan?
 => END
 
 ~ wake
-Ikaw: ...Nakatulog pala ako.
-Ikaw: Alas-onse? Beinte-kuwatro pa rin?
-Ikaw: Ang lamig. Ang tahimik.
-Ikaw: May nag-text.
+Ikaw: ...Nakatulog ulit ako.
+Ikaw: Alas-onse. Beinte-kuwatro na pala.
+Ikaw: Tatlong araw na yata akong hindi lumalabas.
+Ikaw: May nag-text na naman. Mamaya na.
 => END
 
 ~ note

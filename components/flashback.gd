@@ -22,6 +22,11 @@ signal finished    ## the player actually left the flashback
 ## Off = after the Outro the player may keep exploring and leaves through the exit.
 @export var auto_leave: bool = false
 
+@export_group("Mood")
+@export var fog_color := Color(0.5, 0.35, 0.25)
+@export_range(0.0, 0.1) var fog_density := 0.012
+@export var time_caption := ""   ## shown on arrival
+
 var is_task_done := false
 var _activity_started := false
 var _has_left := false
@@ -29,6 +34,7 @@ var _exit_layer := 0
 
 
 func _ready() -> void:
+	_set_mood()
 	if exit_cube:
 		_exit_layer = exit_cube.collision_layer
 		exit_cube.interacted.connect(leave)
@@ -93,3 +99,30 @@ func _set_exit_enabled(on: bool) -> void:
 		return
 	exit_cube.visible = on
 	exit_cube.collision_layer = _exit_layer if on else 0
+
+func _set_mood() -> void:
+	var world := get_node_or_null("WorldEnvironment") as WorldEnvironment
+	if world:
+		var environment: Environment = world.environment.duplicate()
+		environment.fog_enabled = true
+		environment.fog_light_color = fog_color
+		environment.fog_density = fog_density
+		world.environment = environment
+	if time_caption == "":
+		return
+	var layer := CanvasLayer.new()
+	var label := Label.new()
+	label.text = time_caption
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	label.offset_top = 60.0
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 38)
+	label.add_theme_constant_override("outline_size", 10)
+	label.modulate.a = 0.0
+	layer.add_child(label)
+	add_child(layer)
+	var tween := create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 1.0)
+	tween.tween_interval(3.0)
+	tween.tween_property(label, "modulate:a", 0.0, 1.0)
+	tween.tween_callback(layer.queue_free)

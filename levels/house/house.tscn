@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://u0gnaprhvaop"]
 
+[ext_resource type="PackedScene" path="res://assets/kit/PS1RoomAssets.glb" id="kit_PS1R"]
+[ext_resource type="Script" path="res://components/kit_piece.gd" id="kitp"]
+[ext_resource type="Script" path="res://components/windows.gd" id="windows"]
 [ext_resource type="Script" path="res://components/switch.gd" id="switch"]
 [ext_resource type="Script" path="res://components/backdrop.gd" id="backdrop"]
 [ext_resource type="PackedScene" uid="uid://dvfsbe5s55wj2" path="res://assets/kit/props/Tree_Xmas_Tall_Lit.glb" id="50_ygcv1"]
@@ -662,9 +665,6 @@ transform = Transform3D(-0.99999994, -2.4409879e-09, -8.738871e-08, 0, 0.9996103
 [node name="lightSwitch7" parent="Furniture" unique_id=33733405 instance=ExtResource("55_dfcmx")]
 transform = Transform3D(-4.3711385e-08, -0.027921647, -0.99961036, 0, 0.99961036, -0.027921647, 0.99999994, -1.2204939e-09, -4.3694357e-08, 2.683054, 1.3807298, 1.1149727)
 
-[node name="phone2" parent="Furniture" unique_id=2054725867 instance=ExtResource("56_cbjd3")]
-transform = Transform3D(-4.371134e-08, 0.027921647, 0.99961036, -8.5248805e-16, 0.99961036, -0.027921647, -0.99999917, -1.2204939e-09, -4.3694357e-08, -5.725966, 0.50346005, -1.3293169)
-
 [node name="lightSwitch8" parent="Furniture" unique_id=753990291 instance=ExtResource("55_dfcmx")]
 transform = Transform3D(-4.3711385e-08, 0.027921647, 0.99961036, 0, 0.99961036, -0.027921647, -0.99999994, -1.2204939e-09, -4.3694357e-08, 2.7067208, 1.3807298, -0.5897882)
 
@@ -750,7 +750,7 @@ target = NodePath("../../Lights/Light_Sala")
 box = Vector3(0.2, 0.25, 0.12)
 
 [node name="DiningLight" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-2.3, 1.4, 2.55)
+position = Vector3(-2.3, 1.4, 2.4)
 script = ExtResource("switch")
 kind = 0
 target = NodePath("../../Lights/Light_Dining")
@@ -779,3 +779,25 @@ script = ExtResource("switch")
 kind = 2
 target = NodePath("../../Furniture/Curtains4")
 box = Vector3(0.2, 1.6, 1.0)
+
+[node name="Windows" type="Node3D" parent="." node_paths=PackedStringArray("furniture")]
+script = ExtResource("windows")
+furniture = NodePath("../Furniture")
+
+[node name="Aparador" type="Node3D" parent="Furniture"]
+position = Vector3(5.65, 0, 2.0)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PS1R")
+piece = "Cube_001"
+width = 1.0
+solid = true
+
+[node name="Tokador" type="Node3D" parent="Furniture"]
+position = Vector3(5.65, 0, -1.0)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PS1R")
+piece = "Cube"
+width = 0.9
+solid = true

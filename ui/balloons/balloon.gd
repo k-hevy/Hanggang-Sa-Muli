@@ -159,6 +159,10 @@ func apply_dialogue_line() -> void:
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
+		responses_menu.theme = load("res://ui/theme.tres")
+		responses_menu.add_theme_constant_override("separation", 14)
+		for choice: Control in responses_menu.get_children():
+			choice.custom_minimum_size = Vector2(440, 56)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		responses_menu.focus_first_item()
 	elif dialogue_line.time != "":

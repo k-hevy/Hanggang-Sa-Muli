@@ -1,10 +1,12 @@
 extends DrawnGame
 ## The parol: each bulb you click also flips its two neighbours. Light all five.
 
+var _moves := 0
 var _on: Array[bool] = [true, true, true, true, true]
 
 
 func _on_start() -> void:
+	_moves = 0
 	_on.assign([true, true, true, true, true])
 	for i in [0, 2, 3]:   # a fixed scramble, three clicks from solved
 		_flip(i)
@@ -30,10 +32,15 @@ func _gui_input(event: InputEvent) -> void:
 			pop(_spot(i))
 			if not _on.has(false):
 				finish()
+				return
+			_moves += 1
+			if _moves >= 8:
+				fail()
 
 
 func _draw() -> void:
 	super()
+	text("Galaw na natitira: %d" % (8 - _moves), size.y - 90, 24)
 	for i in 5:
 		draw_line(_spot(i), _spot((i + 2) % 5), GOLD.darkened(0.3), 6.0, true)
 	for i in 5:

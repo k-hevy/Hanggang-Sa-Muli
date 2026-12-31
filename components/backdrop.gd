@@ -13,6 +13,12 @@ func _ready() -> void:
 	_box(Vector3(120, 0.1, 4), Vector3(0, -0.18, -11), Color(0.08, 0.08, 0.09))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 24   # the same neighbourhood every time
+	var pines: PackedScene = load("res://assets/kit/props/PinetreeGroup.glb")
+	for at: Vector3 in [Vector3(-12, -0.2, -6), Vector3(10, -0.2, -7), Vector3(-11, -0.2, 7), Vector3(11, -0.2, 6)]:
+		var tree: Node3D = pines.instantiate()
+		tree.position = at
+		tree.rotation.y = rng.randf() * TAU
+		add_child(tree)
 	for x in range(-24, 25, 8):
 		for z: float in [-18.0, 14.0]:
 			var at := Vector3(x + rng.randf_range(-1, 1), 0, z + rng.randf_range(-1, 1))

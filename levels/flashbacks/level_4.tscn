@@ -44,6 +44,9 @@ size = Vector3(0.25, 0.313, 0.25)
 size = Vector3(1, 0.5, 0.18)
 
 [node name="FlasbackBase" unique_id=2119407484 instance=ExtResource("1_r2umn") node_paths=PackedStringArray("activity")]
+fog_color = Color(0.1, 0.12, 0.2, 1)
+fog_density = 0.035
+time_caption = "Limang taon na ang nakaraan"
 activity = NodePath("Game")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
@@ -202,6 +205,7 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="Game" type="Control" parent="."]
+fail_line = "Ate: Buhol na naman! Ulitin mo."
 step_lines = PackedStringArray("Ikaw: Ito ang pula.", "Ikaw: Huwag pilitin, sabi niya.", "Ate: Kaya mo 'yan.", "Ikaw: Isa na lang, Lo.")
 script = ExtResource("game")
 title = "Ayusin ang parol ni Lolo"
@@ -218,20 +222,6 @@ script = ExtResource("reveal")
 when = 2
 house = NodePath("../House")
 
-[node name="parol0" type="Node3D" parent="Remembered"]
-position = Vector3(0, 1.3, -4.3)
-
-[node name="Model" type="Node3D" parent="Remembered/parol0"]
-script = ExtResource("pm")
-model = ExtResource("m_parol")
-
-[node name="candle1" type="Node3D" parent="Remembered"]
-position = Vector3(0.65, 0.75, -2.6)
-
-[node name="Model" type="Node3D" parent="Remembered/candle1"]
-script = ExtResource("pm")
-model = ExtResource("m_candle")
-
 [node name="Pinoy_banig_lolo" type="StaticBody3D" parent="Examinables"]
 position = Vector3(4.2, 0.4, -1.2)
 script = ExtResource("ex")
@@ -245,7 +235,7 @@ script = ExtResource("pinoy")
 kind = 3
 
 [node name="Pinoy_keso_lolo" type="StaticBody3D" parent="Examinables"]
-position = Vector3(-3.1, 1.0, 1.15)
+position = Vector3(-3.4, 1.0, 1.05)
 script = ExtResource("ex")
 dialogue = ExtResource("exd")
 title = "keso_lolo"

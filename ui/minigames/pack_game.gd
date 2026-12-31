@@ -45,6 +45,7 @@ func _gui_input(event: InputEvent) -> void:
 		fits = fits and not rect.intersects(other)
 	if not fits:
 		Audio.play_sfx("minigame_miss")
+		miss()
 		return
 	_placed[_picked] = rect
 	Audio.play_sfx("cloth_fold")
@@ -71,7 +72,8 @@ func _draw() -> void:
 			var r: Rect2i = _placed[i]
 			var shown := Rect2(o + Vector2(r.position) * CELL, Vector2(r.size) * CELL - Vector2(3, 3))
 			draw_rect(shown, COLORS[i])
-			text(ITEMS[i][0], shown.get_center().y + 6, 18, CREAM, shown.position.x, shown.size.x)
+			_icon(i, shown.grow(-12))
+			text(ITEMS[i][0], shown.end.y - 6, 16, CREAM, shown.position.x, shown.size.x)
 		else:
 			var t := _tray(i)
 			draw_rect(t, COLORS[i])
@@ -81,3 +83,31 @@ func _draw() -> void:
 			text("%s %dx%d" % [ITEMS[i][0], s.x, s.y], t.position.y + 32, 20, CREAM, t.position.x, t.size.x)
 
 	draw_pop()
+
+## A simple picture of each item, drawn inside its block.
+func _icon(i: int, r: Rect2) -> void:
+	var at := func(x: float, y: float) -> Vector2: return r.position + r.size * Vector2(x, y)
+	var part := func(x: float, y: float, w: float, h: float, color: Color) -> void:
+		draw_rect(Rect2(at.call(x, y), r.size * Vector2(w, h)), color)
+	match i:
+		0:   # shirt
+			part.call(0.3, 0.1, 0.4, 0.75, CREAM)
+			part.call(0.08, 0.1, 0.84, 0.25, CREAM)
+			draw_circle(at.call(0.5, 0.1), r.size.x * 0.09, COLORS[i])
+		1:   # slippers
+			for x: float in [0.3, 0.7]:
+				draw_circle(at.call(x, 0.25), r.size.y * 0.22, CREAM)
+				part.call(x - 0.11, 0.25, 0.22, 0.45, CREAM)
+				draw_line(at.call(x - 0.1, 0.45), at.call(x, 0.2), GOLD.darkened(0.4), 4.0)
+				draw_line(at.call(x + 0.1, 0.45), at.call(x, 0.2), GOLD.darkened(0.4), 4.0)
+		2:   # gift
+			part.call(0.1, 0.25, 0.8, 0.55, CREAM)
+			part.call(0.43, 0.15, 0.14, 0.65, GOLD)
+			part.call(0.1, 0.45, 0.8, 0.08, GOLD)
+		3:   # photo
+			part.call(0.05, 0.0, 0.9, 0.7, CREAM)
+			part.call(0.15, 0.08, 0.7, 0.54, Color(0.45, 0.65, 0.8))
+			draw_circle(at.call(0.5, 0.35), r.size.y * 0.14, COLORS[i])
+		4:   # passport
+			part.call(0.2, 0.0, 0.6, 0.72, Color(0.35, 0.1, 0.12))
+			draw_circle(at.call(0.5, 0.32), r.size.y * 0.16, GOLD)

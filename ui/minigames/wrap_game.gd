@@ -41,6 +41,7 @@ func _release() -> void:
 			finish()
 	else:
 		Audio.play_sfx("minigame_miss")
+		miss()
 	_pull = 0.0
 
 

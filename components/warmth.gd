@@ -10,7 +10,7 @@ signal lit
 @export var glow_root: Node3D
 @export var warm_energy: float = 1.2
 @export var warm_color: Color = Color(1.0, 0.75, 0.4)
-@export var cold_color: Color = Color(0.5, 0.55, 0.65)
+@export var cold_color: Color = Color(0.75, 0.78, 0.88)
 @export var duration: float = 1.5
 ## Models keep their own colours when lit. Untick to tint them warm instead.
 @export var keep_model_colors: bool = true
@@ -125,4 +125,4 @@ func _set_state(v: float) -> void:
 			mat.emission_energy_multiplier = lerpf(0.0, maxf(g.energy, 1.0) * 1.5, v)   # models that already glow: switch their glow on
 		else:
 			mat.emission = warm_color
-			mat.emission_energy_multiplier = lerpf(0.0, 0.35 if g.model else 2.0, v)   # a soft warm glow
+			mat.emission_energy_multiplier = lerpf(0.0, 0.12 if g.model else 2.0, v)   # a soft warm glow

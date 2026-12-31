@@ -56,6 +56,7 @@ func _run() -> void:
 	GameState.set_flag(Flags.DOOR_OPEN)
 	if ending_camera:   # the whole house turns warm as the family comes in
 		var house := ending_camera.get_parent().get_node("House")
+		house.get_node("Furniture/Armchair").hide()
 		var warm := create_tween().set_parallel()
 		warm.tween_property(house, "light_energy", 1.2, 2.0)
 		warm.tween_property(house, "light_color", Color(1.0, 0.72, 0.38), 2.0)

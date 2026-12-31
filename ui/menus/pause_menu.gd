@@ -15,6 +15,11 @@ func _ready() -> void:
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
 	volume_slider.value_changed.connect(_on_volume_changed)
 	resume_button.pressed.connect(close)
+	for child in resume_button.get_parent().get_children():
+		if child is Label:
+			child.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		child.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		child.custom_minimum_size.x = 260
 	quit_button.visible = not OS.has_feature("web")
 	%Sensitivity.value_changed.connect(func(v: float): Player.current.mouse_sensitivity = v)
 	%MenuButton.pressed.connect(_to_menu)

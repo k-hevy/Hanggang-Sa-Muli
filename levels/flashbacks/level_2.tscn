@@ -46,6 +46,9 @@ size = Vector3(0.6, 1.75, 0.5)
 size = Vector3(0.2564451, 0.2605253, 0.3798204)
 
 [node name="FlasbackBase" unique_id=2119407484 instance=ExtResource("1_ndir1") node_paths=PackedStringArray("activity")]
+fog_color = Color(0.45, 0.33, 0.25, 1)
+fog_density = 0.012
+time_caption = "Labinlimang taon na ang nakaraan"
 activity = NodePath("Game")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
@@ -204,6 +207,7 @@ light_energy = 1.2
 omni_range = 1.8
 
 [node name="Game" type="Control" parent="."]
+fail_line = "Tatay: Ay, punit. Kuha tayo ng bagong balot."
 step_lines = PackedStringArray("Tatay: Kay Nanay 'yan. Tsinelas lang.", "Tatay: Si Ate, matagal na niyang gusto 'yan.", "Tatay: Si Bunso, kahit kahon masaya na.", "Ikaw: Gamot pala ang kay Lolo.")
 script = ExtResource("game")
 title = "Balutin ang mga regalo"

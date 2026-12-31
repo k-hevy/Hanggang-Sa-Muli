@@ -139,6 +139,7 @@ func _mistake(button: Button) -> void:
 				child.disabled = false
 	failed.emit()
 	_show_step()
+	miss()
 
 
 ## Catch typos at startup instead of locking the player in a game that can't be won.

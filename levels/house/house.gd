@@ -26,6 +26,8 @@ extends Node3D
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		_add_missing_collisions()
 	_update_ceiling()
 	_update_lights()
 
@@ -40,3 +42,20 @@ func _update_lights() -> void:
 	for light: Light3D in find_children("*", "Light3D", true, false):
 		light.light_energy = light_energy
 		light.light_color = light_color
+
+## Gives a box collider to any chair that was placed without one.
+func _add_missing_collisions() -> void:
+	for item: Node3D in $Furniture.get_children():
+		if not item.name.containsn("chair") or not item.find_children("*", "CollisionShape3D", true, false).is_empty():
+			continue
+		var bounds := AABB()
+		for mesh: MeshInstance3D in item.find_children("*", "MeshInstance3D", true, false):
+			var box := item.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+			bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		shape.shape.size = bounds.size
+		shape.position = bounds.get_center()
+		var body := StaticBody3D.new()
+		body.add_child(shape)
+		item.add_child(body)

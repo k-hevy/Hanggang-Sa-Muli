@@ -21,8 +21,10 @@ func _refresh() -> void:
 		objective.text = "Tingnan ang telepono."
 	elif GameState.has_flag(Flags.MISTLETOE):
 		objective.text = "Sundan ang ilaw."
-	else:
+	elif GameState.has_flag(&"chores_done"):
 		objective.text = "May iniwan si Lolo."
+	else:
+		objective.text = "Tingnan ang sulat, ref, at orasan."
 
 
 func _on_prompt_changed(text: String) -> void:

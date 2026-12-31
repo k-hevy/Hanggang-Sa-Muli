@@ -15,6 +15,9 @@ var active := false
 ## Said one per successful step, without stopping the game.
 @export var step_lines: PackedStringArray
 var _said := 0
+@export var max_misses := 3
+@export var fail_line := "Nanay: Ay, mali. Ulit tayo, anak."
+var _misses := 0
 var _subtitle: Label
 
 
@@ -28,6 +31,7 @@ func start() -> void:
 	if lock_player:
 		Player.freeze(self, needs_cursor)
 	get_tree().call_group(&"hud", "hide")
+	_misses = 0
 	_on_start()
 	Audio.play_sfx("minigame_start")
 
@@ -51,6 +55,11 @@ func finish() -> void:
 func say_step() -> void:
 	if _said >= step_lines.size():
 		return
+	_said += 1
+	_caption(step_lines[_said - 1])
+
+
+func _caption(words: String) -> void:
 	if _subtitle == null:
 		_subtitle = Label.new()
 		_subtitle.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -60,7 +69,19 @@ func say_step() -> void:
 		_subtitle.add_theme_font_size_override("font_size", 28)
 		_subtitle.add_theme_constant_override("outline_size", 8)
 		add_child(_subtitle)
-	_subtitle.text = step_lines[_said]
-	_said += 1
+	_subtitle.text = words
 	_subtitle.modulate.a = 0.0
 	create_tween().tween_property(_subtitle, "modulate:a", 1.0, 0.25)
+
+## A slip. Too many and you start over.
+func miss() -> void:
+	_misses += 1
+	if _misses >= max_misses:
+		fail()
+
+
+func fail() -> void:
+	_misses = 0
+	_said = 0
+	_on_start()
+	_caption(fail_line)
