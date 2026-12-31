@@ -93,6 +93,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_fast_forward(delta)
+	# nothing else may grab the cursor away while there is a choice to click
+	if balloon.visible and responses_menu.visible and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if is_instance_valid(dialogue_line):
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
@@ -110,7 +113,20 @@ func _fast_forward(delta: float) -> void:
 	_fast_wait = 0.15
 
 
-func _unhandled_input(_event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
+	var advance: bool = event.is_action_pressed(&"interact") or event.is_action_pressed(next_action)
+	if advance and is_instance_valid(dialogue_line):
+		if responses_menu.visible:   # E picks the highlighted choice
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused is BaseButton and responses_menu.is_ancestor_of(focused):
+				responses_menu.response_selected.emit(focused.get_meta("response"))
+			else:
+				responses_menu.focus_first_item()
+		elif dialogue_label.is_typing:
+			dialogue_label.skip_typing()
+		elif is_waiting_for_input:
+			is_waiting_for_input = false
+			next(dialogue_line.next_id)
 	# Only the balloon is allowed to handle input while it's showing
 	if will_block_other_input:
 		get_viewport().set_input_as_handled()

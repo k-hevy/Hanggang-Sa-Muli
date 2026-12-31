@@ -1,3 +1,4 @@
+@tool
 class_name KitPiece
 extends Node3D
 ## One object taken out of a model pack, resized and stood on this node's origin.

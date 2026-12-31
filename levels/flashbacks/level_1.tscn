@@ -14,9 +14,11 @@
 [ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="ex"]
 [ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
 [ext_resource type="PackedScene" uid="uid://grrq0htqic4s" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
+[ext_resource type="PackedScene" uid="uid://cisc44lvxpfv1" path="res://assets/kit/props/mistletoeBundle.glb" id="mistle"]
 [ext_resource type="PackedScene" uid="uid://b2y7ccql5tr0i" path="res://assets/kit/props/cup.glb" id="m_cup"]
 [ext_resource type="PackedScene" uid="uid://dlqqisq77dg2g" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
 [ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
+[ext_resource type="Script" uid="uid://cqr2xjgxf0hei" path="res://components/pickup_spot.gd" id="pickup"]
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
 [ext_resource type="Script" uid="uid://jsjho2hd4amj" path="res://components/prop_model.gd" id="pm"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
@@ -47,11 +49,10 @@ size = Vector3(0.3024521, 0.25, 0.3024521)
 
 [node name="NewLevel1" unique_id=2119407484 node_paths=PackedStringArray("activity") instance=ExtResource("1_hqvgv")]
 activity = NodePath("SequenceGame")
+mistletoe_hint = "by the front door"
 fog_color = Color(0.55, 0.36, 0.2, 1)
 fog_density = 0.008
 time_caption = "Twenty years ago"
-mistletoe_position = Vector3(-2.0, 1.9, -4.35)
-mistletoe_hint = "by the front door"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015633583, 0.08601391, 0.12567496)
@@ -117,7 +118,7 @@ shape = SubResource("BoxShape3D_apw7v")
 visible = false
 
 [node name="lolo_song" parent="Examinables" index="2" unique_id=977055993 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15580988, -2.45)
+transform = Transform3D(0.9211854, 0, 0.38912395, 0, 1, 0, -0.38912395, 0, 0.9211854, 0.106549025, 0.15580988, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "lolo_song"
 balloon_scene = ExtResource("4_i8fl0")
@@ -163,7 +164,7 @@ transform = Transform3D(-0.8, 0, -6.9938224e-08, 0, 0.8, 0, 6.9938224e-08, 0, -0
 script = ExtResource("7_biyl1")
 
 [node name="parol" parent="Examinables" index="4" unique_id=244247191 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -4.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -4.098627)
 dialogue = ExtResource("2_o4q0j")
 title = "parol"
 balloon_scene = ExtResource("4_i8fl0")
@@ -183,7 +184,7 @@ transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 script = ExtResource("sway")
 
 [node name="spaghetti" parent="Examinables" index="5" unique_id=359817095 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.66, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1834142, 0.76242024, 0.86335385)
 dialogue = ExtResource("2_o4q0j")
 title = "spaghetti"
 balloon_scene = ExtResource("4_i8fl0")
@@ -200,7 +201,7 @@ visible = false
 transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
 
 [node name="Pinoy_keso" type="StaticBody3D" parent="Examinables" index="6" unique_id=166909478]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5309875, 0.75812256, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3544848, 0.75812256, 1.1566032)
 script = ExtResource("ex")
 dialogue = ExtResource("2_o4q0j")
 title = "keso"
@@ -211,7 +212,7 @@ prompt_text = "Look"
 script = ExtResource("pinoy")
 
 [node name="Pinoy_bibingka" type="StaticBody3D" parent="Examinables" index="7" unique_id=1367980714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7222621, 0.8695848, 0.8526278)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.827197, 0.74526656, 0.8526278)
 script = ExtResource("ex")
 dialogue = ExtResource("2_o4q0j")
 title = "bibingka"
@@ -223,7 +224,7 @@ script = ExtResource("pinoy")
 kind = 1
 
 [node name="Pinoy_videoke" type="StaticBody3D" parent="Examinables" index="8" unique_id=1647466693]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.5, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.635174, 0.2289185, -0.08688949)
 script = ExtResource("ex")
 dialogue = ExtResource("2_o4q0j")
 title = "videoke"
@@ -236,11 +237,10 @@ kind = 4
 
 [node name="SequenceGame" parent="." index="10" unique_id=309126901 instance=ExtResource("seq_game")]
 title = "Cooking Noche Buena"
-hit_sound = "spoon_stir"
-step_lines = PackedStringArray("Nanay: That's it, nice and easy.", "Me: I still remember.", "Lolo: Smells amazing!")
+step_lines = PackedStringArray("Nanay: That\'s it, nice and easy.", "Me: I still remember.", "Lolo: Smells amazing!")
 
 [node name="Nanay" parent="." index="11" unique_id=1262254194 instance=ExtResource("nanay")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12550366, 1.85)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0351238, 0.12550366, 1.85)
 
 [node name="CharacterPose" type="Node" parent="Nanay" index="3" unique_id=1453607592]
 script = ExtResource("7_biyl1")
@@ -290,6 +290,21 @@ script = ExtResource("kitp")
 pack = ExtResource("kit_PSX_")
 piece = "BirchBeer"
 width = 0.09
+
+[node name="Favor" type="StaticBody3D" parent="." index="13" unique_id=280019274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.162084, 0.9165398, 5.159116)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/plate.glb"
+size = 0.35
+prompt_text = "Pick up"
+
+[node name="LoloNote" type="StaticBody3D" parent="." index="14" unique_id=460232651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.600666, 0.6458554, -1.2153087)
+script = ExtResource("pickup")
+prompt_text = "Read the note"
+
+[node name="WayHome" parent="." index="15" unique_id=1847655304 instance=ExtResource("mistle")]
+transform = Transform3D(1.6098241e-07, 1.9869539e-08, 0.9, 0.8932915, -0.10968236, -1.57361e-07, 0.10968235, 0.89329153, -3.934025e-08, -2.0082011, 1.75, -4.4885106)
 
 [editable path="Examinables/table"]
 [editable path="Examinables/sala"]

@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://b2y7ccql5tr0i" path="res://assets/kit/props/cup.glb" id="m_cup"]
 [ext_resource type="PackedScene" uid="uid://dlqqisq77dg2g" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
 [ext_resource type="PackedScene" uid="uid://cmtpvou75fmy8" path="res://assets/kit/props/photoFrame.glb" id="m_photoFrame"]
+[ext_resource type="Script" uid="uid://cqr2xjgxf0hei" path="res://components/pickup_spot.gd" id="pickup"]
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
 [ext_resource type="Script" uid="uid://jsjho2hd4amj" path="res://components/prop_model.gd" id="pm"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
@@ -147,7 +148,15 @@ visible = false
 script = ExtResource("sway")
 
 [node name="Mistletoe" parent="World/TaskProps" unique_id=1322469987 instance=ExtResource("3_074og")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38931, 0.73, -2.9)
+transform = Transform3D(0.8, 0, 1.3987645e-07, 0, 0.8, 0, -1.3987645e-07, 0, 0.8, 6.450057, -0.035369724, -3.8014517)
+
+[node name="Glint" parent="World/TaskProps/Mistletoe" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.2)
+
+[node name="FlagToggle" parent="World/TaskProps/Mistletoe" index="5" unique_id=1121863089]
+flag = &""
+mode = 0
+affect_collision = true
 
 [node name="Phone" parent="World/TaskProps" unique_id=1957668346 instance=ExtResource("5_82xsv")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -5.00069, 0.5, -1.42)
@@ -228,7 +237,7 @@ shape = SubResource("BoxShape3D_4k2k6")
 visible = false
 
 [node name="Model" parent="World/Examinables/box" unique_id=534047505 instance=ExtResource("13_qsp4k")]
-transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, -0.3)
+transform = Transform3D(-0.45516214, 0, 0.6334251, 0, 0.78, 0, -0.6334251, 0, -0.45516214, 0, 0, -0.3)
 
 [node name="photos" parent="World/Examinables" unique_id=1927362375 instance=ExtResource("8_0odxb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93, 1.7, -1.05)
@@ -337,7 +346,7 @@ shape = SubResource("BoxShape3D_0cp0l")
 visible = false
 
 [node name="Pinoy_box_now" type="StaticBody3D" parent="World/Examinables" unique_id=433137612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.5, -1)
+transform = Transform3D(0.53139865, 0, -0.8471219, 0, 1, 0, 0.8471219, 0, 0.53139865, -4.8445816, 0.02697134, -1)
 script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "box_now"
@@ -349,7 +358,7 @@ script = ExtResource("pinoy")
 kind = 5
 
 [node name="Pinoy_videoke_now" type="StaticBody3D" parent="World/Examinables" unique_id=1862514538]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.5, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6472926, 0.009197533, -0.2260899)
 script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "videoke_now"
@@ -415,6 +424,7 @@ omni_range = 2.5
 [node name="Dressing" type="Node3D" parent="World" unique_id=1351005599]
 
 [node name="AfterNocheBuena" type="Node3D" parent="World/Dressing" unique_id=2063274625 node_paths=PackedStringArray("house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.073843, 0)
 script = ExtResource("reveal")
 when = 1
 flag = &"level_1_done"
@@ -424,38 +434,39 @@ house = NodePath("../../House")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.74, 0.8)
 
 [node name="Model" type="Node3D" parent="World/Dressing/AfterNocheBuena/cup3" unique_id=373629137]
+transform = Transform3D(-0.024432179, 0, 0.9997015, 0, 1, 0, -0.9997015, 0, -0.024432179, 0.30750942, 0, -0.06627953)
 script = ExtResource("pm")
 model = ExtResource("m_cup")
 
 [node name="cup24" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=370125005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.74, 1)
+transform = Transform3D(-0.797584, 0, -0.6032079, 0, 1, 0, 0.6032079, 0, -0.797584, -2.5572238, 0.74, 1)
 
 [node name="Model" type="Node3D" parent="World/Dressing/AfterNocheBuena/cup24" unique_id=2075971333]
 script = ExtResource("pm")
 model = ExtResource("m_cup2")
 
 [node name="Dish1" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=1607086233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 0.74, 0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5128193, 0.74, 0.93925035)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PSX_")
 piece = "Plate1"
 
 [node name="Pinya" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=709775123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.74, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.683163, 0.74, 0.8)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PSX_")
 piece = "Pineapple"
 width = 0.14
 
 [node name="Talaba" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=2068374186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.74, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6185517, 0.74, 1.1557082)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PSX_")
 piece = "Oysters"
 width = 0.18
 
 [node name="Beer" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=182567599]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.74, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3751094, 0.74, 1.1847258)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PSX_")
 piece = "BirchBeer"
@@ -477,7 +488,7 @@ model = ExtResource("13_qsp4k")
 yaw_degrees = 9.47399999999999
 
 [node name="box21" type="Node3D" parent="World/Dressing/AfterGifts" unique_id=283850863]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -3.1)
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -5.4, 0, -2.2257135)
 
 [node name="Model" type="Node3D" parent="World/Dressing/AfterGifts/box21" unique_id=1344821523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
@@ -503,6 +514,7 @@ house = NodePath("../../House")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.75, -1.9)
 
 [node name="Model" type="Node3D" parent="World/Dressing/AfterPacking/photoFrame0" unique_id=301317434]
+transform = Transform3D(-0.4162808, 0.18282731, -0.8906652, 0, 0.9795753, 0.20107792, 0.9092361, 0.08370488, -0.40777838, 0, -0.120360136, -0.028366208)
 script = ExtResource("pm")
 model = ExtResource("m_photoFrame")
 
@@ -512,6 +524,39 @@ when = 1
 flag = &"level_4_done"
 furniture = PackedStringArray("garlandLights3", "garlandLights4", "garlandLights5", "garlandLights6", "garlandStraight2")
 house = NodePath("../../House")
+
+[node name="Keepsakes" type="Node3D" parent="World" unique_id=1850072126]
+script = ExtResource("keeps")
+dialogue = ExtResource("10_cegan")
+balloon_scene = ExtResource("16_seu75")
+
+[node name="keep_1" type="StaticBody3D" parent="World/Keepsakes" unique_id=1033699473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1786107, 0.74, 5.05364)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/plate.glb"
+size = 0.35
+prompt_text = "Nanay's plate"
+
+[node name="keep_2" type="StaticBody3D" parent="World/Keepsakes" unique_id=58908230]
+transform = Transform3D(-0.7325429, 0, 0.6807209, 0, 1, 0, -0.6807209, 0, -0.7325429, 4.6410093, 0.7513652, 1.2879578)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/scotch.glb"
+size = 0.2
+prompt_text = "Tatay's tape"
+
+[node name="keep_3" type="StaticBody3D" parent="World/Keepsakes" unique_id=1794887813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.74, -2.8066516)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/phone.glb"
+size = 0.22
+prompt_text = "Nanay's old phone"
+
+[node name="keep_4" type="StaticBody3D" parent="World/Keepsakes" unique_id=657934575]
+transform = Transform3D(0.0069812723, 0, 0.9999756, 0, 1, 0, -0.9999756, 0, 0.0069812723, -2.1, 0.4625067, -1.952538)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/teddybear.glb"
+size = 0.4
+prompt_text = "Bunso's bear"
 
 [node name="Systems" type="Node3D" parent="." unique_id=430552784]
 
@@ -584,12 +629,6 @@ chores = NodePath("../Chores")
 script = ExtResource("hwarm")
 house = NodePath("../../World/House")
 
-[node name="Keepsakes" type="Node" parent="Systems" unique_id=830068516 node_paths=PackedStringArray("world")]
-script = ExtResource("keeps")
-world = NodePath("../../World")
-dialogue = ExtResource("10_cegan")
-balloon_scene = ExtResource("16_seu75")
-
 [node name="FlashbackRunner" type="Node" parent="Systems" unique_id=1101956103 node_paths=PackedStringArray("world", "host", "player")]
 script = ExtResource("9_1u8w0")
 world = NodePath("../../World")
@@ -638,6 +677,7 @@ visible = false
 [editable path="World/TaskProps/TaskProp2"]
 [editable path="World/TaskProps/TaskProp3"]
 [editable path="World/TaskProps/TaskProp4"]
+[editable path="World/TaskProps/Mistletoe"]
 [editable path="World/Examinables/clock"]
 [editable path="World/Examinables/fan"]
 [editable path="World/Examinables/fridge"]

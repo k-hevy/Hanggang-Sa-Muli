@@ -1,37 +1,54 @@
+@tool
 class_name PickupSpot
 extends Interactable
-## A small thing lying around a house: it settles on whatever is under (x, z) and glints.
-## Make one with PickupSpot.make(), add it to the scene, and connect `interacted`.
+## A small thing you can pick up or look at. Drag it anywhere in the editor:
+## in game it rests on whatever is underneath it.
 
-var model_path := ""          ## empty = a folded note
-var size := 0.3               ## longest side, in metres
-var spot := Vector2.ZERO
+@export_file("*.glb") var model_path := "":   ## empty = a folded note
+	set(value):
+		model_path = value
+		_build()
+@export var size := 0.3:   ## longest side, in metres
+	set(value):
+		size = value
+		_build()
+@export var drop_to_surface := true   ## off = stays exactly where you put it
 
-
-static func make(node_name: String, prompt: String, model: String, at: Vector2) -> PickupSpot:
-	var pickup := PickupSpot.new()
-	pickup.name = node_name
-	pickup.prompt_text = prompt
-	pickup.model_path = model
-	pickup.spot = at
-	return pickup
+var _built: Array[Node] = []
 
 
 func _ready() -> void:
-	position = Vector3(spot.x, 0.1, spot.y)
+	_build()
+	if drop_to_surface and not Engine.is_editor_hint():
+		_settle()
+
+
+## Shows or hides it, and makes it usable or not.
+func set_present(on: bool) -> void:
+	visible = on
+	enabled = on
+	collision_layer = 1 if on else 0
+	if on and drop_to_surface:
+		_settle()
+
+
+func _build() -> void:
+	if not is_inside_tree():
+		return
+	for child in _built:
+		child.free()
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	shape.shape.size = Vector3(0.45, 0.4, 0.45)
 	shape.position.y = 0.15
-	add_child(shape)
-	add_child(_look())
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.85, 0.5)
 	light.light_energy = 0.7
 	light.omni_range = 0.8
 	light.position.y = 0.3
-	add_child(light)
-	_settle()
+	_built = [shape, _look(), light]
+	for child in _built:
+		add_child(child)   # no owner, so these are never saved into the scene
 
 
 func _look() -> Node3D:
@@ -67,14 +84,13 @@ func _look() -> Node3D:
 	return holder
 
 
-## Rest on the floor or the furniture under the spot.
 func _settle() -> void:
 	for i in 2:
 		await get_tree().physics_frame
 	if not is_inside_tree():
 		return
-	var from := Vector3(spot.x, 1.3, spot.y)
-	var ray := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 2.0)
+	var from := global_position + Vector3.UP * 0.4
+	var ray := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 3.0)
 	ray.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	if hit:

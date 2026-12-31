@@ -1,3 +1,4 @@
+@tool
 class_name PinoyProp
 extends Node3D
 ## Low-poly Filipino household items built from simple shapes.
@@ -35,7 +36,8 @@ func _ready() -> void:
 			_block(Vector3(0.62, 0.02, 0.1), Vector3(0, 0.455, 0), Color(0.8, 0.7, 0.45))
 	if kind == Kind.NOTE:
 		_block(Vector3(0.16, 0.006, 0.22), Vector3(0, 0.003, 0), Color(0.95, 0.92, 0.8))
-	_fit.call_deferred()
+	if not Engine.is_editor_hint():   # in the editor it stays where you put it
+		_fit.call_deferred()
 
 
 func _fit() -> void:

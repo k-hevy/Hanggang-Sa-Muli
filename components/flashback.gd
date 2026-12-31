@@ -23,7 +23,6 @@ signal finished    ## the player actually left the flashback
 @export var auto_leave: bool = false
 
 @export_group("Way home")
-@export var mistletoe_position := Vector3(-2.0, 1.5, -4.35)   ## where it hides after the task
 @export var mistletoe_hint := "by a door"                      ## shown if the player takes a while
 
 const BARKS := preload("res://components/bark.gd")
@@ -41,19 +40,15 @@ var _waiting := {}   # Interactable -> name, for those not checked on yet
 
 ## After everyone: one small favor before the activity.
 const FAVORS := {
-	"level_1": {"who": "talk_nanay", "item": "plate", "size": 0.35, "at": Vector2(-2.4, 3.9),
+	"level_1": {"who": "talk_nanay",
 			"ask": "Nanay: Anak, get me a plate from the kitchen.", "thanks": "Nanay: That's my helper."},
-	"level_2": {"who": "talk_tatay", "item": "scotch", "size": 0.2, "at": Vector2(3.4, -2.0),
+	"level_2": {"who": "talk_tatay",
 			"ask": "Tatay: Where did the tape go? Check the bedroom by the sala.", "thanks": "Tatay: Ha. Found it. Don't peek."},
-	"level_3": {"who": "talk_nanay", "item": "phone", "size": 0.22, "at": Vector2(3.4, 2.4),
+	"level_3": {"who": "talk_nanay",
 			"ask": "Nanay: My phone, anak. I left it in the back bedroom.", "thanks": "Nanay: I'll call you on this. Promise."},
-	"level_4": {"who": "siblings", "item": "teddybear", "size": 0.4, "at": Vector2(3.2, -2.6),
+	"level_4": {"who": "siblings",
 			"ask": "Bunso: I want my bear. It's in the room by the sala.", "thanks": "Bunso: Lolo gave me this one."},
 }
-
-## Where Lolo hid a note in each memory (optional to find).
-const NOTES := {"level_1": Vector2(-4.6, -1.5), "level_2": Vector2(-3.0, 4.6),
-		"level_3": Vector2(3.0, -1.6), "level_4": Vector2(-4.7, 1.8)}
 
 enum Favor { NOT_ASKED, SEARCHING, CARRYING, DONE }
 var _favor := Favor.NOT_ASKED
@@ -86,6 +81,9 @@ func _ready() -> void:
 		else:
 			push_error("%s: the activity needs a `solved` signal and a `start()` method." % name)
 	_gather_family()
+	($WayHome as Node3D).hide()   # until the task is done
+	if has_node("Favor"):
+		($Favor as PickupSpot).set_present(false)
 	_hide_note()
 
 
@@ -231,15 +229,14 @@ func _level() -> String:
 
 func _ask_favor(favor: Dictionary) -> void:
 	_favor = Favor.SEARCHING
-	_item = PickupSpot.make("Favor", "Pick up", "res://assets/kit/props/%s.glb" % favor.item, favor.at)
-	_item.size = favor.size
+	_item = get_node("Favor")
 	_item.interacted.connect(func(_by: Node) -> void:
 		Audio.play_sfx("interact_look")
 		Puff.over(_item)
 		_item.queue_free()
 		_favor = Favor.CARRYING
 		_show_family_objective())
-	add_child(_item)
+	_item.set_present(true)
 	_objective(favor.ask)
 
 
@@ -256,9 +253,12 @@ func _hand_over(_by: Node) -> void:
 
 func _hide_note() -> void:
 	var number := _level().get_slice("_", 1)
-	if not NOTES.has(_level()) or GameState.has_flag("note_" + number) or outro == null:
+	var note := get_node_or_null("LoloNote") as PickupSpot
+	if note == null or outro == null:
 		return
-	var note := PickupSpot.make("LoloNote", "Read the note", "", NOTES[_level()])
+	if GameState.has_flag("note_" + number):
+		note.set_present(false)
+		return
 	note.interacted.connect(func(_by: Node) -> void:
 		GameState.set_flag(StringName("note_" + number))
 		if range(1, 5).all(func(i: int) -> bool: return GameState.has_flag("note_%d" % i)):
@@ -273,7 +273,6 @@ func _hide_note() -> void:
 		await talk.play()
 		talk.queue_free()
 		_show_family_objective())
-	add_child(note)
 
 
 # --- the way home -----------------------------------------------------------
@@ -282,15 +281,13 @@ func _show_mistletoe() -> void:
 	var mistletoe := Interactable.new()
 	mistletoe.name = "WayHome"
 	mistletoe.prompt_text = "Hold the mistletoe"
-	mistletoe.position = mistletoe_position
+	var model := get_node("WayHome") as Node3D   # placed in each level's scene
+	mistletoe.position = model.position + Vector3.UP * 0.15
+	model.show()
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	shape.shape.size = Vector3(0.55, 0.65, 0.55)
 	mistletoe.add_child(shape)
-	var model: Node3D = load("res://assets/kit/props/mistletoeBundle.glb").instantiate()
-	model.scale = Vector3.ONE * 0.9
-	model.position.y = -0.15
-	mistletoe.add_child(model)
 	var light := OmniLight3D.new()
 	light.light_color = Color(0.75, 1.0, 0.5)
 	light.omni_range = 1.3

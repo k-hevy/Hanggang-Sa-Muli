@@ -37,8 +37,7 @@ func _travel(task: Task) -> void:
 		Player.freeze(self)
 		await get_tree().create_timer(1.0).timeout
 		Audio.play_sfx("first_touch")
-		DialogueManager.show_dialogue_balloon_scene(load("res://ui/balloons/balloon_cold.tscn"), load("res://data/dialogue/opening.dialogue"), "first_touch")
-		await DialogueManager.dialogue_ended
+		await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "first_touch", load("res://ui/balloons/balloon_cold.tscn"))
 		Player.unfreeze(self)
 	Audio.play_sfx("memory_in")
 	await Transition.fade_out()
@@ -63,17 +62,14 @@ func _travel(task: Task) -> void:
 	_place_player(return_transform)
 	Events.flashback_finished.emit(task.stage_id)
 	await Transition.fade_in()
-	player.unlock(self)
 
 	task.complete()   # the prop lights up only once the house is visible again
 
 	# --- what did that do to you? ---
 	_returns += 1
 	await get_tree().create_timer(1.6).timeout
-	Player.freeze(self)
-	DialogueManager.show_dialogue_balloon_scene(load("res://ui/balloons/balloon_cold.tscn"), load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4))
-	await DialogueManager.dialogue_ended
-	Player.unfreeze(self)
+	await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4), load("res://ui/balloons/balloon_cold.tscn"))
+	player.unlock(self)
 
 
 func _place_player(t: Transform3D) -> void:

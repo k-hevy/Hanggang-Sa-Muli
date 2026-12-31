@@ -13,16 +13,18 @@
 [ext_resource type="Script" uid="uid://cmyhub1mpk1xf" path="res://components/character_pose.gd" id="11_75r2t"]
 [ext_resource type="PackedScene" uid="uid://dcktern27yqt2" path="res://assets/kit/props/radio.glb" id="12_yatdu"]
 [ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="ex"]
+[ext_resource type="Script" uid="uid://c4i8kg4rmbjx" path="res://components/idle_life.gd" id="fam_idle"]
+[ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="fam_nanay"]
+[ext_resource type="PackedScene" uid="uid://dyk2c15n6ja7w" path="res://entities/characters/tatay/Character_Male_52.fbx" id="fam_tatay"]
 [ext_resource type="Script" uid="uid://bgblry20ke6sc" path="res://ui/minigames/wrap_game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://cisc44lvxpfv1" path="res://assets/kit/props/mistletoeBundle.glb" id="mistle"]
 [ext_resource type="PackedScene" uid="uid://p3txtefbfc11" path="res://assets/kit/props/box.glb" id="m_box"]
 [ext_resource type="PackedScene" uid="uid://csoenqmr66we6" path="res://assets/kit/props/box2.glb" id="m_box2"]
 [ext_resource type="PackedScene" uid="uid://dlrqso42okasu" path="res://assets/kit/props/box3.glb" id="m_box3"]
+[ext_resource type="Script" uid="uid://cqr2xjgxf0hei" path="res://components/pickup_spot.gd" id="pickup"]
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
 [ext_resource type="Script" uid="uid://jsjho2hd4amj" path="res://components/prop_model.gd" id="pm"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
-[ext_resource type="PackedScene" path="res://entities/characters/tatay/Character_Male_52.fbx" id="fam_tatay"]
-[ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="fam_nanay"]
-[ext_resource type="Script" path="res://components/idle_life.gd" id="fam_idle"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_amh3u"]
 size = Vector3(0.37190473, 0.297, 0.25)
@@ -44,10 +46,9 @@ size = Vector3(0.2564451, 0.2605253, 0.3798204)
 
 [node name="FlasbackBase" unique_id=2119407484 node_paths=PackedStringArray("activity") instance=ExtResource("1_ndir1")]
 activity = NodePath("Game")
+mistletoe_hint = "in the kitchen"
 fog_color = Color(0.45, 0.33, 0.25, 1)
 time_caption = "Fifteen years ago"
-mistletoe_position = Vector3(-1.25, 1.45, 5.3)
-mistletoe_hint = "in the kitchen"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 light_color = Color(0.8847677, 0.7145957, 0.43766835, 1)
@@ -77,7 +78,7 @@ dialogue = ExtResource("2_p6je6")
 [node name="Examinables" type="Node3D" parent="." index="9" unique_id=669620434]
 
 [node name="piggybank" parent="Examinables" index="0" unique_id=1131070216 instance=ExtResource("3_x44jk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.66, 1)
+transform = Transform3D(0.36487675, 0, 0.93105584, 0, 1, 0, -0.93105584, 0, 0.36487675, -3, 0.66, 1)
 dialogue = ExtResource("2_p6je6")
 title = "piggybank"
 balloon_scene = ExtResource("4_wi8oe")
@@ -93,7 +94,7 @@ visible = false
 [node name="Model" parent="Examinables/piggybank" index="2" unique_id=732013069 instance=ExtResource("5_4gyon")]
 
 [node name="medicine" parent="Examinables" index="1" unique_id=1076450518 instance=ExtResource("3_x44jk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.5, -0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7115855, 0.5, -1.3874505)
 dialogue = ExtResource("2_p6je6")
 title = "medicine"
 balloon_scene = ExtResource("4_wi8oe")
@@ -127,7 +128,7 @@ visible = false
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="bills" parent="Examinables" index="3" unique_id=1968612936 instance=ExtResource("3_x44jk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.66, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7063854, 0.66, 0.9235479)
 dialogue = ExtResource("2_p6je6")
 title = "bills"
 balloon_scene = ExtResource("4_wi8oe")
@@ -144,7 +145,7 @@ visible = false
 transform = Transform3D(0.7329602, 0, 0.2667757, 0, 0.78, 0, -0.2667757, 0, 0.7329602, 0, 0, 0)
 
 [node name="lolo_blanket" parent="Examinables" index="4" unique_id=1175836745 instance=ExtResource("3_x44jk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, -2.9)
+transform = Transform3D(-0.797584, 0, -0.6032079, 0, 1, 0, 0.6032079, 0, -0.797584, -3.1, 0, -2.7139525)
 dialogue = ExtResource("2_p6je6")
 title = "lolo_blanket"
 balloon_scene = ExtResource("4_wi8oe")
@@ -193,7 +194,7 @@ script = ExtResource("pinoy")
 kind = 2
 
 [node name="Pinoy_banig" type="StaticBody3D" parent="Examinables" index="7" unique_id=380445934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.4, -1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4281173, 0.020635277, -2.7879066)
 script = ExtResource("ex")
 dialogue = ExtResource("2_p6je6")
 title = "banig"
@@ -222,7 +223,7 @@ furniture = PackedStringArray("Gift_Box_Large_Plaid2")
 house = NodePath("../House")
 
 [node name="box0" type="Node3D" parent="Presents" index="0" unique_id=430799850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -3.3)
+transform = Transform3D(0.82609826, 0, -0.5635261, 0, 1, 0, 0.5635261, 0, 0.82609826, -4.886639, 0, -1.9885504)
 
 [node name="Model" type="Node3D" parent="Presents/box0" index="0" unique_id=391942771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79035044, 0, 1.0244701)
@@ -230,7 +231,7 @@ script = ExtResource("pm")
 model = ExtResource("m_box")
 
 [node name="box21" type="Node3D" parent="Presents" index="1" unique_id=1625192416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -3.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -2.4713032)
 
 [node name="Model" type="Node3D" parent="Presents/box21" index="0" unique_id=2071724593]
 script = ExtResource("pm")
@@ -243,27 +244,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, -4)
 script = ExtResource("pm")
 model = ExtResource("m_box3")
 
+[node name="Tatay" parent="." index="13" unique_id=1376839854 instance=ExtResource("fam_tatay")]
+transform = Transform3D(0.90105724, 0, -0.43364957, 0, 1, 0, 0.43364957, 0, 0.90105724, -3.55, 0, -3.55)
+
+[node name="CharacterPose" type="Node" parent="Tatay" index="2" unique_id=978542548]
+script = ExtResource("11_75r2t")
+
+[node name="IdleLife" type="Node" parent="Tatay" index="3" unique_id=204220612]
+script = ExtResource("fam_idle")
+
+[node name="Nanay" parent="." index="14" unique_id=1140197898 instance=ExtResource("fam_nanay")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12, 1.85)
+
+[node name="CharacterPose" type="Node" parent="Nanay" index="3" unique_id=1587611295]
+script = ExtResource("11_75r2t")
+
+[node name="IdleLife2" type="Node" parent="Nanay" index="4" unique_id=347729654]
+script = ExtResource("fam_idle")
+
+[node name="Favor" type="StaticBody3D" parent="." index="15" unique_id=865429078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7030458, 0.50756925, -2.4088764)
+script = ExtResource("pickup")
+model_path = "res://assets/kit/props/scotch.glb"
+size = 0.2
+drop_to_surface = false
+prompt_text = "Pick up"
+
+[node name="LoloNote" type="StaticBody3D" parent="." index="16" unique_id=143827144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4.6)
+script = ExtResource("pickup")
+prompt_text = "Read the note"
+
+[node name="WayHome" parent="." index="17" unique_id=576406665 instance=ExtResource("mistle")]
+transform = Transform3D(-3.934025e-08, -0.9, 0, 0.9, -3.934025e-08, 0, 0, 0, 0.9, 0.13954246, 1.4002932, 3.4555078)
+
 [editable path="Examinables/piggybank"]
 [editable path="Examinables/medicine"]
 [editable path="Examinables/calendar"]
 [editable path="Examinables/bills"]
 [editable path="Examinables/lolo_blanket"]
 [editable path="Examinables/radio"]
-
-[node name="Tatay" parent="." instance=ExtResource("fam_tatay")]
-transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -3.55, 0, -3.55)
-
-[node name="CharacterPose" type="Node" parent="Tatay"]
-script = ExtResource("11_75r2t")
-
-[node name="IdleLife" type="Node" parent="Tatay"]
-script = ExtResource("fam_idle")
-
-[node name="Nanay" parent="." instance=ExtResource("fam_nanay")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12, 1.85)
-
-[node name="CharacterPose" type="Node" parent="Nanay"]
-script = ExtResource("11_75r2t")
-
-[node name="IdleLife" type="Node" parent="Nanay"]
-script = ExtResource("fam_idle")

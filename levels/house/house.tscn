@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://u0gnaprhvaop"]
 
-[ext_resource type="PackedScene" path="res://assets/kit/PS1RoomAssets.glb" id="kit_PS1R"]
-[ext_resource type="Script" path="res://components/kit_piece.gd" id="kitp"]
-[ext_resource type="Script" path="res://components/switch.gd" id="switch"]
-[ext_resource type="Script" path="res://components/backdrop.gd" id="backdrop"]
 [ext_resource type="PackedScene" uid="uid://dvfsbe5s55wj2" path="res://assets/kit/props/Tree_Xmas_Tall_Lit.glb" id="50_ygcv1"]
 [ext_resource type="PackedScene" uid="uid://cfh0kbtswdic0" path="res://assets/kit/props/Rug_Holiday_Tattered.glb" id="51_1twu7"]
 [ext_resource type="PackedScene" uid="uid://c0pxnwl8j0x36" path="res://assets/kit/props/Gift_Box_Large_Plaid.glb" id="52_0l3xx"]
 [ext_resource type="PackedScene" uid="uid://bhci4cqp4sxss" path="res://assets/kit/props/Flashlight_Retro_DCell.glb" id="53_6qkou"]
 [ext_resource type="PackedScene" uid="uid://vrjac5elsxln" path="res://assets/kit/props/Cookies_And_Milk_Plate.glb" id="54_gs075"]
 [ext_resource type="PackedScene" uid="uid://2hf1mucsprk5" path="res://assets/kit/props/lightSwitch.glb" id="55_dfcmx"]
-[ext_resource type="PackedScene" uid="uid://bgk0kb2stgrnq" path="res://assets/kit/props/phone.glb" id="56_cbjd3"]
 [ext_resource type="PackedScene" uid="uid://dgaecfrskq3ro" path="res://assets/kit/props/pan.glb" id="57_2s8xg"]
 [ext_resource type="PackedScene" uid="uid://b1ng3arv3srbk" path="res://assets/kit/props/pot.glb" id="58_30ne4"]
 [ext_resource type="PackedScene" uid="uid://csoenqmr66we6" path="res://assets/kit/props/box2.glb" id="59_8qcgl"]
@@ -21,11 +16,14 @@
 [ext_resource type="PackedScene" uid="uid://bxlx8ojwxrpor" path="res://assets/kit/props/garlandLights.glb" id="64_svyls"]
 [ext_resource type="PackedScene" uid="uid://d3bd8h6l7ll3j" path="res://assets/kit/props/wreath.glb" id="65_k3mlv"]
 [ext_resource type="PackedScene" uid="uid://bq36qkopscrpl" path="res://assets/kit/props/garlandStraight.glb" id="66_jcjo0"]
+[ext_resource type="Script" uid="uid://6s17ebc04d04" path="res://components/backdrop.gd" id="backdrop"]
 [ext_resource type="PackedScene" uid="uid://d3aimg77c3f7p" path="res://entities/door/door.tscn" id="door"]
 [ext_resource type="PackedScene" uid="uid://b6sm3bnpn1iyv" path="res://assets/kit/props/doorWood.glb" id="d_doorWood"]
 [ext_resource type="PackedScene" uid="uid://d4mpf8t8fyjou" path="res://assets/kit/props/doorWood2.glb" id="d_doorWood2"]
 [ext_resource type="PackedScene" uid="uid://c1k0ae4f1qdct" path="res://entities/furniture/furniture.tscn" id="furn"]
 [ext_resource type="Script" uid="uid://dpeb7gkuqy85g" path="res://levels/house/house.gd" id="house_script"]
+[ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
+[ext_resource type="PackedScene" uid="uid://crtnfv3knmkuv" path="res://assets/kit/PS1RoomAssets.glb" id="kit_PS1R"]
 [ext_resource type="PackedScene" uid="uid://eyj7xlxjwkqa" path="res://assets/kit/props/basketball.glb" id="m_basketball"]
 [ext_resource type="PackedScene" uid="uid://w7yctlosapso" path="res://assets/kit/props/bathroomSink.glb" id="m_bathroomSink"]
 [ext_resource type="PackedScene" uid="uid://cdsye1jc68hwt" path="res://assets/kit/props/bed.glb" id="m_bed"]
@@ -62,6 +60,8 @@
 [ext_resource type="PackedScene" uid="uid://bxpowsvvofe6n" path="res://assets/kit/props/tv.glb" id="m_tv"]
 [ext_resource type="PackedScene" uid="uid://1n05sodj7ic0" path="res://assets/kit/props/windowCurtains.glb" id="m_windowCurtains"]
 [ext_resource type="PackedScene" uid="uid://wcgiv84rpn6h" path="res://assets/kit/props/windowCurtains2.glb" id="m_windowCurtains2"]
+[ext_resource type="Script" uid="uid://dr13gn1gnn18d" path="res://components/family_portraits.gd" id="portraits"]
+[ext_resource type="Script" uid="uid://cdqn1464oy1nt" path="res://components/switch.gd" id="switch"]
 [ext_resource type="Texture2D" uid="uid://dmentesb8w82j" path="res://assets/textures/house/floorCarpet2.png" id="t_bath"]
 [ext_resource type="Texture2D" uid="uid://bu3elqigp8fv6" path="res://assets/textures/house/ceilingPlaster.png" id="t_ceiling"]
 [ext_resource type="Texture2D" uid="uid://b0pqqcovmylw0" path="res://assets/textures/house/floorTiles.png" id="t_checker"]
@@ -69,7 +69,6 @@
 [ext_resource type="Texture2D" uid="uid://clvdovb1u5h5c" path="res://assets/textures/house/wallPlaster.png" id="t_wall"]
 [ext_resource type="Texture2D" uid="uid://cqfap1l2x3un7" path="res://assets/textures/house/floorWood.png" id="t_wood"]
 [ext_resource type="Texture2D" uid="uid://d0avvhuh8m361" path="res://assets/textures/house/floorWood2.png" id="t_wood_dark"]
-[ext_resource type="Script" path="res://components/family_portraits.gd" id="portraits"]
 
 [sub_resource type="StandardMaterial3D" id="mat_wall"]
 albedo_color = Color(0.5342893, 0.6417513, 0.4351115, 1)
@@ -128,7 +127,7 @@ uv1_world_triplanar = true
 texture_filter = 2
 
 [sub_resource type="BoxMesh" id="remote_mesh"]
-size = Vector3(0.06, 0.03, 0.18)
+size = Vector3(0.06, 0.032089844, 0.18)
 
 [node name="House" type="Node3D" unique_id=1677042501]
 script = ExtResource("house_script")
@@ -545,7 +544,7 @@ model = ExtResource("m_mirror")
 solid = false
 
 [node name="Bucket" parent="Furniture" unique_id=949415067 instance=ExtResource("furn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0614614, 0.13638139, 4.7372007)
 model = ExtResource("m_bucket")
 
 [node name="CeilingLight4" parent="Furniture" unique_id=723081752 instance=ExtResource("furn")]
@@ -604,7 +603,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, 4.85)
 model = ExtResource("m_bed3")
 
 [node name="Teddy" parent="Furniture" unique_id=1346331429 instance=ExtResource("furn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.45, 4.85)
+transform = Transform3D(-0.6613119, 0, -0.75011104, 0, 1, 0, 0.75011104, 0, -0.6613119, 5.3, 0.45, 4.85)
 model = ExtResource("m_teddybear")
 solid = false
 
@@ -618,7 +617,7 @@ model = ExtResource("m_carpet2")
 solid = false
 
 [node name="Ball" parent="Furniture" unique_id=1035390860 instance=ExtResource("furn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.18, 3)
 model = ExtResource("m_basketball")
 solid = false
 
@@ -639,13 +638,13 @@ transform = Transform3D(-0.782584, 0, -0.402445, 0, 0.88, 0, 0.402445, 0, -0.782
 transform = Transform3D(-0.007907772, 0, 0.99996877, 0, 1, 0, -0.99996877, 0, -0.007907772, -3.8781922, 0.01042819, -2.1776476)
 
 [node name="Gift_Box_Large_Plaid2" parent="Furniture" unique_id=508869650 instance=ExtResource("52_0l3xx")]
-transform = Transform3D(0.8965857, 0, 0.4428703, 0, 1, 0, -0.4428703, 0, 0.8965857, 5.4868603, 0, -3.3495834)
+transform = Transform3D(0.44829285, 0, 0.22143514, 0, 0.5, 0, -0.22143514, 0, 0.44829285, 5.4868603, 1.9658425, -4.3169985)
 
 [node name="Flashlight_Retro_DCell2" parent="Furniture" unique_id=1655328443 instance=ExtResource("53_6qkou")]
 transform = Transform3D(0.879694, 0, -0.47554, 0, 1, 0, 0.47554, 0, 0.879694, 0.721276, 0.67562, -2.00987)
 
 [node name="Cookies_And_Milk_Plate2" parent="Furniture" unique_id=1964990049 instance=ExtResource("54_gs075")]
-transform = Transform3D(-0.8535508, 0, 0.5210096, 0, 1, 0, -0.5210096, 0, -0.8535508, -0.8643512, 0.50417113, -2.3700213)
+transform = Transform3D(-0.8535508, 0, 0.5210096, 0, 1, 0, -0.5210096, 0, -0.8535508, -0.8643512, 0.5107335, -2.4546888)
 
 [node name="lightSwitch2" parent="Furniture" unique_id=1035775335 instance=ExtResource("55_dfcmx")]
 transform = Transform3D(0.0054863584, 0.012916095, -0.99990153, -7.086824e-05, 0.9999166, 0.012915902, 0.9999849, 0, 0.0054868157, -2.7516382, 1.4399834, -4.489279)
@@ -675,7 +674,7 @@ transform = Transform3D(0.6984153, 0, 0.71569276, 0, 1, 0, -0.71569276, 0, 0.698
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.5570638, 0.8683437, 5.0914087)
 
 [node name="box22" parent="Furniture" unique_id=1937702474 instance=ExtResource("59_8qcgl")]
-transform = Transform3D(-0.096010506, 0.07323172, 0.48520002, 0.09482834, 0.4878495, -0.05486715, -0.48144525, 0.081485786, -0.10756625, -1.7944247, 0.87756646, 5.120093)
+transform = Transform3D(-0.3662714, 0, 0.34036043, 0, 0.49999994, 0, -0.34036043, 0, -0.3662714, -1.7944247, 0.87756646, 5.120093)
 
 [node name="broom2" parent="Furniture" unique_id=1476302990 instance=ExtResource("60_svyls")]
 transform = Transform3D(-0.096010506, 0.07323172, 0.48520002, 0.09482834, 0.4878495, -0.05486715, -0.48144525, 0.081485786, -0.10756625, 0.57796836, 0.05267179, 2.269889)
@@ -737,87 +736,79 @@ transform = Transform3D(-0.8, 0, 6.9938224e-08, 0, 0.8, 0, -6.9938224e-08, 0, -0
 [node name="garlandStraight2" parent="Furniture" unique_id=1147225539 instance=ExtResource("66_jcjo0")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.9132752, 2.5661979, -0.60618365)
 
-[node name="Backdrop" type="Node3D" parent="."]
-script = ExtResource("backdrop")
-
-[node name="Switches" type="Node3D" parent="."]
-
-[node name="SalaLight" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-2.8, 1.4, -4.42)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Sala")
-box = Vector3(0.2, 0.25, 0.12)
-
-[node name="DiningLight" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-2.3, 1.4, 2.4)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Dining")
-box = Vector3(0.2, 0.25, 0.14)
-
-[node name="CRLight" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-5.46, 1.81, 2.56)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_CR")
-box = Vector3(0.2, 0.25, 0.2)
-
-[node name="DiningLightWest" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-5.62, 1.38, -0.44)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Dining")
-box = Vector3(0.2, 0.25, 0.2)
-
-[node name="KitchenLight" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(0.93, 1.38, 1.34)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Kitchen")
-box = Vector3(0.2, 0.25, 0.2)
-
-[node name="Bedroom2Light" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(2.68, 1.38, 1.11)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Bedroom2")
-box = Vector3(0.2, 0.25, 0.2)
-
-[node name="Bedroom1Light" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(2.71, 1.38, -0.59)
-script = ExtResource("switch")
-kind = 0
-target = NodePath("../../Lights/Light_Bedroom1")
-box = Vector3(0.2, 0.25, 0.2)
-
-[node name="Remote" type="StaticBody3D" parent="Switches" node_paths=PackedStringArray("target")]
-position = Vector3(-1.25, 0.5, -2.2)
-script = ExtResource("switch")
-kind = 1
-target = NodePath("../../Furniture/TV")
-box = Vector3(0.25, 0.15, 0.25)
-
-[node name="Look" type="MeshInstance3D" parent="Switches/Remote"]
-mesh = SubResource("remote_mesh")
-
-[node name="Aparador" type="Node3D" parent="Furniture"]
-position = Vector3(5.65, 0, 2.0)
-rotation = Vector3(0, -1.5708, 0)
+[node name="Aparador" type="Node3D" parent="Furniture" unique_id=745347289]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.324629, 0, 1.9384949)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PS1R")
 piece = "Cube_001"
 width = 1.0
 solid = true
 
-[node name="Tokador" type="Node3D" parent="Furniture"]
-position = Vector3(5.65, 0, -1.0)
-rotation = Vector3(0, -1.5708, 0)
+[node name="Tokador" type="Node3D" parent="Furniture" unique_id=740760809]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, 5.65, 0, -1)
 script = ExtResource("kitp")
 pack = ExtResource("kit_PS1R")
 piece = "Cube"
 width = 0.9
 solid = true
 
-[node name="FamilyPortraits" type="Node3D" parent="."]
+[node name="Backdrop" type="Node3D" parent="." unique_id=909853084]
+script = ExtResource("backdrop")
+
+[node name="Switches" type="Node3D" parent="." unique_id=141402769]
+
+[node name="SalaLight" type="StaticBody3D" parent="Switches" unique_id=25291126 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 1.4, -4.42)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Sala")
+box = Vector3(0.2, 0.25, 0.12)
+
+[node name="DiningLight" type="StaticBody3D" parent="Switches" unique_id=122489806 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.4, 2.4)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Dining")
+box = Vector3(0.2, 0.25, 0.14)
+
+[node name="CRLight" type="StaticBody3D" parent="Switches" unique_id=877410642 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.46, 1.81, 2.56)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_CR")
+box = Vector3(0.2, 0.25, 0.2)
+
+[node name="DiningLightWest" type="StaticBody3D" parent="Switches" unique_id=608767829 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.62, 1.38, -0.44)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Dining")
+box = Vector3(0.2, 0.25, 0.2)
+
+[node name="KitchenLight" type="StaticBody3D" parent="Switches" unique_id=1504866533 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.38, 1.34)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Kitchen")
+box = Vector3(0.2, 0.25, 0.2)
+
+[node name="Bedroom2Light" type="StaticBody3D" parent="Switches" unique_id=2008996979 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.68, 1.38, 1.11)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Bedroom2")
+box = Vector3(0.2, 0.25, 0.2)
+
+[node name="Bedroom1Light" type="StaticBody3D" parent="Switches" unique_id=2041928618 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71, 1.38, -0.59)
+script = ExtResource("switch")
+target = NodePath("../../Lights/Light_Bedroom1")
+box = Vector3(0.2, 0.25, 0.2)
+
+[node name="Remote" type="StaticBody3D" parent="Switches" unique_id=1246992704 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.5, -2.2)
+script = ExtResource("switch")
+kind = 1
+target = NodePath("../../Furniture/TV")
+box = Vector3(0.25, 0.15, 0.25)
+
+[node name="Look" type="MeshInstance3D" parent="Switches/Remote" unique_id=337305754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26165193, -0.001044929, 0.02122283)
+mesh = SubResource("remote_mesh")
+
+[node name="FamilyPortraits" type="Node3D" parent="." unique_id=1406558680]
 script = ExtResource("portraits")

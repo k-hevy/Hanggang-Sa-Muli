@@ -24,6 +24,7 @@ var _locks: Dictionary = {}   # untyped: a freed key must still be erasable
 
 @onready var camera: Camera3D = $Head/Camera3D
 var _stride := 0.0
+var _safe := Vector3(0, 0.9, 0)
 var _fov := 0.0
 
 ## Read-only on purpose. Change it with lock() and unlock().
@@ -56,6 +57,11 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
+	if global_position.y > -0.5:
+		_safe = global_position
+	elif global_position.y < -4.0:   # slipped through the floor
+		global_position = _safe
+		velocity = Vector3.ZERO
 	# head bob while walking; settles back when we stop
 	if dir != Vector3.ZERO and is_on_floor():
 		_stride += delta * 9.0

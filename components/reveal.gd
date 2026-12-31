@@ -41,7 +41,9 @@ func _settle() -> void:
 
 
 func _apply(on: bool) -> void:
-	var changed := _started and on != _shown
+	if _started and on == _shown:
+		return   # some other flag changed; nothing to redo
+	var changed := _started
 	_shown = on
 	if on:
 		_settle.call_deferred()
