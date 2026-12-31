@@ -1,23 +1,5 @@
 [gd_scene format=3 uid="uid://c27g7ohhtw881"]
 
-[ext_resource type="PackedScene" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
-[ext_resource type="Script" path="res://components/kit_piece.gd" id="kitp"]
-[ext_resource type="PackedScene" path="res://ui/balloons/balloon_warm.tscn" id="exb"]
-[ext_resource type="Resource" path="res://data/dialogue/level_1.dialogue" id="exd"]
-[ext_resource type="Script" path="res://components/pinoy_prop.gd" id="pinoy"]
-[ext_resource type="Script" path="res://components/examinable.gd" id="ex"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/pan.glb" id="m_pan"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/box.glb" id="m_box"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/cup.glb" id="m_cup"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/plate3.glb" id="m_plate3"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/plate2.glb" id="m_plate2"]
-[ext_resource type="PackedScene" path="res://assets/kit/props/plate.glb" id="m_plate"]
-[ext_resource type="Script" path="res://components/prop_model.gd" id="pm"]
-[ext_resource type="Script" path="res://components/reveal.gd" id="reveal"]
-[ext_resource type="Script" path="res://components/character_pose.gd" id="nanay_pose"]
-[ext_resource type="PackedScene" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
-[ext_resource type="PackedScene" path="res://ui/minigames/sequence_game.tscn" id="seq_game"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_hqvgv"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="2_1l3v7"]
 [ext_resource type="Resource" uid="uid://ckwmtu5sgq6m3" path="res://data/dialogue/level_1.dialogue" id="2_o4q0j"]
@@ -29,6 +11,18 @@
 [ext_resource type="PackedScene" uid="uid://ltklkm6iolq8" path="res://entities/characters/tita1/character_36_female.tscn" id="9_q7f43"]
 [ext_resource type="PackedScene" uid="uid://b5y86yhv1pnti" path="res://assets/kit/props/parol.glb" id="10_k5j2g"]
 [ext_resource type="PackedScene" uid="uid://cnjehoahg6k8y" path="res://assets/kit/props/plate.glb" id="11_584e7"]
+[ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="ex"]
+[ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
+[ext_resource type="PackedScene" uid="uid://grrq0htqic4s" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
+[ext_resource type="PackedScene" uid="uid://b2y7ccql5tr0i" path="res://assets/kit/props/cup.glb" id="m_cup"]
+[ext_resource type="PackedScene" uid="uid://dlqqisq77dg2g" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
+[ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="nanay"]
+[ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
+[ext_resource type="Script" uid="uid://jsjho2hd4amj" path="res://components/prop_model.gd" id="pm"]
+[ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
+[ext_resource type="PackedScene" path="res://ui/minigames/sequence_game.tscn" id="seq_game"]
+[ext_resource type="Script" uid="uid://bh8rpnc1qmtvu" path="res://components/steam.gd" id="steam"]
+[ext_resource type="Script" uid="uid://m1lc4t8trl1i" path="res://components/sway.gd" id="sway"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ryguw"]
 size = Vector3(0.30493164, 0.23120117, 0.4058838)
@@ -51,20 +45,20 @@ size = Vector3(0.88839805, 1.4188455, 0.28399998)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uqxm0"]
 size = Vector3(0.3024521, 0.25, 0.3024521)
 
-[node name="NewLevel1" unique_id=2119407484 instance=ExtResource("1_hqvgv") node_paths=PackedStringArray("activity")]
+[node name="NewLevel1" unique_id=2119407484 node_paths=PackedStringArray("activity") instance=ExtResource("1_hqvgv")]
+activity = NodePath("SequenceGame")
 fog_color = Color(0.55, 0.36, 0.2, 1)
 fog_density = 0.008
 time_caption = "Dalawampung taon na ang nakaraan"
-activity = NodePath("SequenceGame")
 
 [node name="House" parent="." index="3" unique_id=1677042501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016423225, 0.081284404, 0.13043547)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015633583, 0.08601391, 0.12567496)
 light_energy = 1.4
 light_color = Color(0.97004265, 0.68417907, 0.1433348, 1)
 
-[node name="ActivityTrigger" parent="." index="5" unique_id=1355398491]
-prompt_text = "Lutuin"
+[node name="ActivityTrigger" parent="." index="4" unique_id=1355398491]
 transform = Transform3D(1, -2.3283064e-09, 1.8626451e-09, -2.7939677e-09, 0.9999999, 1.8626451e-09, 1.8626451e-09, 0, 0.9999999, -3.0013201, 0.7572155, 1.2891557)
+prompt_text = "Lutuin"
 
 [node name="pot2" parent="ActivityTrigger" index="0" unique_id=265674132 instance=ExtResource("2_olyuj")]
 transform = Transform3D(1, 0, 0, -2.2551405e-16, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -76,13 +70,23 @@ shape = SubResource("BoxShape3D_ryguw")
 [node name="MeshInstance3D" parent="ActivityTrigger" index="2" unique_id=2079528267]
 visible = false
 
-[node name="Intro" parent="." index="6" unique_id=125278525]
+[node name="Glow" type="OmniLight3D" parent="ActivityTrigger" index="3" unique_id=1505484203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.3)
+light_color = Color(1, 0.78, 0.4, 1)
+light_energy = 1.2
+omni_range = 1.8
+
+[node name="Steam" type="CPUParticles3D" parent="ActivityTrigger" index="4" unique_id=1644443596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+script = ExtResource("steam")
+
+[node name="Intro" parent="." index="5" unique_id=125278525]
 dialogue = ExtResource("2_o4q0j")
 
-[node name="Outro" parent="." index="7" unique_id=380679627]
+[node name="Outro" parent="." index="6" unique_id=380679627]
 dialogue = ExtResource("2_o4q0j")
 
-[node name="Examinables" type="Node3D" parent="." index="10" unique_id=515554443]
+[node name="Examinables" type="Node3D" parent="." index="9" unique_id=515554443]
 
 [node name="table" parent="Examinables" index="0" unique_id=1131070216 instance=ExtResource("2_1l3v7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.36, 1)
@@ -111,7 +115,7 @@ shape = SubResource("BoxShape3D_apw7v")
 visible = false
 
 [node name="lolo_song" parent="Examinables" index="2" unique_id=977055993 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15580988, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "lolo_song"
 balloon_scene = ExtResource("4_i8fl0")
@@ -131,14 +135,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 script = ExtResource("7_biyl1")
 
 [node name="kids" parent="Examinables" index="3" unique_id=1196800427 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0, -2.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8630319, 0.1174714, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "kids"
 balloon_scene = ExtResource("4_i8fl0")
 prompt_text = "Look"
 
 [node name="Collision" parent="Examinables/kids" index="0" unique_id=1391387367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.018750012)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87047714, 0.018749952)
 shape = SubResource("BoxShape3D_wytft")
 
 [node name="Visual" parent="Examinables/kids" index="1" unique_id=573185333]
@@ -173,6 +177,9 @@ visible = false
 [node name="Model" parent="Examinables/parol" index="2" unique_id=1974978519 instance=ExtResource("10_k5j2g")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
 
+[node name="Sway" type="Node" parent="Examinables/parol/Model" index="81" unique_id=47323901]
+script = ExtResource("sway")
+
 [node name="spaghetti" parent="Examinables" index="5" unique_id=359817095 instance=ExtResource("2_1l3v7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.66, 1)
 dialogue = ExtResource("2_o4q0j")
@@ -190,111 +197,101 @@ visible = false
 [node name="Model" parent="Examinables/spaghetti" index="2" unique_id=311790148 instance=ExtResource("11_584e7")]
 transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
 
+[node name="Pinoy_keso" type="StaticBody3D" parent="Examinables" index="6" unique_id=166909478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5309875, 0.75812256, 1.3)
+script = ExtResource("ex")
+dialogue = ExtResource("2_o4q0j")
+title = "keso"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_keso" index="0" unique_id=1275474865]
+script = ExtResource("pinoy")
+
+[node name="Pinoy_bibingka" type="StaticBody3D" parent="Examinables" index="7" unique_id=1367980714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7222621, 0.8695848, 0.8526278)
+script = ExtResource("ex")
+dialogue = ExtResource("2_o4q0j")
+title = "bibingka"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_bibingka" index="0" unique_id=1600883831]
+script = ExtResource("pinoy")
+kind = 1
+
+[node name="Pinoy_videoke" type="StaticBody3D" parent="Examinables" index="8" unique_id=1647466693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0.5, 0.2)
+script = ExtResource("ex")
+dialogue = ExtResource("2_o4q0j")
+title = "videoke"
+balloon_scene = ExtResource("4_i8fl0")
+prompt_text = "Look"
+
+[node name="Prop" type="Node3D" parent="Examinables/Pinoy_videoke" index="0" unique_id=1754987287]
+script = ExtResource("pinoy")
+kind = 4
+
+[node name="SequenceGame" parent="." index="10" unique_id=309126901 instance=ExtResource("seq_game")]
+title = "Lutuin ang Noche Buena"
+hit_sound = "spoon_stir"
+step_lines = PackedStringArray("Lolo: Abot mo ba ang kaldero?", "Nanay: Dahan-dahan.", "Ikaw: Natatandaan ko pa.", "Lolo: Ang bango!", "Nanay: Galing ng anak ko.")
+
+[node name="Nanay" parent="." index="11" unique_id=1262254194 instance=ExtResource("nanay")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12550366, 1.85)
+
+[node name="CharacterPose" type="Node" parent="Nanay" index="3" unique_id=1453607592]
+script = ExtResource("7_biyl1")
+
+[node name="Feast" type="Node3D" parent="." index="12" unique_id=1213072418 node_paths=PackedStringArray("house")]
+script = ExtResource("reveal")
+when = 2
+house = NodePath("../House")
+
+[node name="cup3" type="Node3D" parent="Feast" index="0" unique_id=159484225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.74, 0.8)
+
+[node name="Model" type="Node3D" parent="Feast/cup3" index="0" unique_id=1690011142]
+script = ExtResource("pm")
+model = ExtResource("m_cup")
+
+[node name="cup24" type="Node3D" parent="Feast" index="1" unique_id=2016483680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.74, 1)
+
+[node name="Model" type="Node3D" parent="Feast/cup24" index="0" unique_id=1369976027]
+script = ExtResource("pm")
+model = ExtResource("m_cup2")
+
+[node name="Dish1" type="Node3D" parent="Feast" index="2" unique_id=2056728905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 0.74, 0.85)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Plate1"
+
+[node name="Pinya" type="Node3D" parent="Feast" index="3" unique_id=838159610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.74, 0.8)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Pineapple"
+width = 0.14
+
+[node name="Talaba" type="Node3D" parent="Feast" index="4" unique_id=815197170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.74, 1.3)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Oysters"
+width = 0.18
+
+[node name="Beer" type="Node3D" parent="Feast" index="5" unique_id=321716597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.74, 1.3)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "BirchBeer"
+width = 0.09
+
 [editable path="Examinables/table"]
 [editable path="Examinables/sala"]
 [editable path="Examinables/lolo_song"]
 [editable path="Examinables/kids"]
 [editable path="Examinables/parol"]
 [editable path="Examinables/spaghetti"]
-
-[node name="Glow" type="OmniLight3D" parent="ActivityTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.3)
-light_color = Color(1, 0.78, 0.4, 1)
-light_energy = 1.2
-omni_range = 1.8
-
-[node name="SequenceGame" parent="." instance=ExtResource("seq_game")]
-step_lines = PackedStringArray("Lolo: Abot mo ba ang kaldero?", "Nanay: Dahan-dahan.", "Ikaw: Natatandaan ko pa.", "Lolo: Ang bango!", "Nanay: Galing ng anak ko.")
-title = "Lutuin ang Noche Buena"
-hit_sound = "spoon_stir"
-speaker = "Nanay"
-sequence = PackedStringArray("Sibuyas", "Bawang", "Manok", "Tubig", "Haluin")
-
-[node name="Nanay" parent="." instance=ExtResource("nanay")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0, 1.85)
-
-[node name="CharacterPose" type="Node" parent="Nanay"]
-script = ExtResource("nanay_pose")
-
-[node name="Feast" type="Node3D" parent="." node_paths=PackedStringArray("house")]
-script = ExtResource("reveal")
-when = 2
-house = NodePath("../House")
-
-[node name="cup3" type="Node3D" parent="Feast"]
-position = Vector3(-3.6, 0.74, 0.8)
-
-[node name="Model" type="Node3D" parent="Feast/cup3"]
-script = ExtResource("pm")
-model = ExtResource("m_cup")
-
-[node name="cup24" type="Node3D" parent="Feast"]
-position = Vector3(-2.4, 0.74, 1)
-
-[node name="Model" type="Node3D" parent="Feast/cup24"]
-script = ExtResource("pm")
-model = ExtResource("m_cup2")
-
-[node name="Pinoy_keso" type="StaticBody3D" parent="Examinables"]
-position = Vector3(-2.9, 1.0, 1.3)
-script = ExtResource("ex")
-dialogue = ExtResource("exd")
-title = "keso"
-balloon_scene = ExtResource("exb")
-prompt_text = "Look"
-
-[node name="Prop" type="Node3D" parent="Examinables/Pinoy_keso"]
-script = ExtResource("pinoy")
-kind = 0
-
-[node name="Pinoy_bibingka" type="StaticBody3D" parent="Examinables"]
-position = Vector3(-2.9, 1.0, 0.8)
-script = ExtResource("ex")
-dialogue = ExtResource("exd")
-title = "bibingka"
-balloon_scene = ExtResource("exb")
-prompt_text = "Look"
-
-[node name="Prop" type="Node3D" parent="Examinables/Pinoy_bibingka"]
-script = ExtResource("pinoy")
-kind = 1
-
-[node name="Pinoy_videoke" type="StaticBody3D" parent="Examinables"]
-position = Vector3(-5.3, 0.5, 0.2)
-script = ExtResource("ex")
-dialogue = ExtResource("exd")
-title = "videoke"
-balloon_scene = ExtResource("exb")
-prompt_text = "Look"
-
-[node name="Prop" type="Node3D" parent="Examinables/Pinoy_videoke"]
-script = ExtResource("pinoy")
-kind = 4
-
-[node name="Dish1" type="Node3D" parent="Feast"]
-position = Vector3(-3.55, 0.74, 0.85)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Plate1"
-width = 0.3
-
-[node name="Pinya" type="Node3D" parent="Feast"]
-position = Vector3(-2.45, 0.74, 0.8)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Pineapple"
-width = 0.14
-
-[node name="Talaba" type="Node3D" parent="Feast"]
-position = Vector3(-2.5, 0.74, 1.3)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Oysters"
-width = 0.18
-
-[node name="Beer" type="Node3D" parent="Feast"]
-position = Vector3(-3.6, 0.74, 1.3)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "BirchBeer"
-width = 0.09

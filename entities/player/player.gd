@@ -20,6 +20,12 @@ static var current: Player
 ## Who is freezing us right now, and whether that source needs the mouse cursor.
 var _locks: Dictionary = {}   # untyped: a freed key must still be erasable
 
+@export var bob_height := 0.025   ## 0 turns head bob off
+
+@onready var camera: Camera3D = $Head/Camera3D
+var _stride := 0.0
+var _fov := 0.0
+
 ## Read-only on purpose. Change it with lock() and unlock().
 var can_move: bool:
 	get:
@@ -50,6 +56,12 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
+	# head bob while walking; settles back when we stop
+	if dir != Vector3.ZERO and is_on_floor():
+		_stride += delta * 9.0
+		camera.position.y = lerpf(camera.position.y, sin(_stride) * bob_height, 0.3)
+	else:
+		camera.position.y = lerpf(camera.position.y, 0.0, 0.15)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -58,7 +70,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 	elif event.is_action_pressed("interact") and can_move:
-		interactor.try_interact(self)
+		if interactor.try_interact(self):
+			_punch()
 
 
 ## Freeze the player. `source` is whoever asks, usually `self`.
@@ -86,6 +99,15 @@ static func unfreeze(source: Object) -> void:
 
 func set_eye_height(h: float, duration: float = 0.5) -> void:
 	create_tween().tween_property(head, "position:y", h, duration)
+
+
+## A small push-in, so using something feels like it happened.
+func _punch() -> void:
+	if _fov == 0.0:
+		_fov = camera.fov
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(camera, "fov", _fov - 4.0, 0.12)
+	t.tween_property(camera, "fov", _fov, 0.3)
 
 
 func _refresh_control() -> void:

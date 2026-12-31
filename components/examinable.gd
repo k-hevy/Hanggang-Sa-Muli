@@ -9,6 +9,9 @@ class_name Examinable
 @export var balloon_scene: PackedScene     ## same balloon the Intro uses
 @export var once: bool = false             ## true = can only be examined once
 
+## Optional: also flip this switch, e.g. looking at the TV turns it on.
+@export var also_toggles: NodePath
+
 var _trigger := DialogueTrigger.new()
 
 
@@ -22,6 +25,9 @@ func _ready() -> void:
 
 func _on_interacted(_by: Node) -> void:
 	Audio.play_sfx("interact_look")
+	var switch := get_node_or_null(also_toggles) as Switch
+	if switch:
+		switch._toggle()
 	await _trigger.play()
 	if once:
 		enabled = false

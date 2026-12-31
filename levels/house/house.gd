@@ -11,8 +11,8 @@ extends Node3D
 		if is_inside_tree():
 			_update_ceiling()
 
-## Off = solid walls: no window holes, curtains or curtain switches.
-@export var show_windows := false:
+## Off = solid walls: no window holes or curtains.
+@export var show_windows := true:
 	set(value):
 		show_windows = value
 		if is_inside_tree():
@@ -46,12 +46,6 @@ func _update_windows() -> void:
 		hole.visible = show_windows
 	for curtain: Node3D in find_children("Curtains*", "Node3D", true, false):
 		curtain.visible = show_windows
-	if Engine.is_editor_hint():
-		return
-	for switch_name in ["SalaCurtain", "DiningCurtain"]:
-		var switch := get_node_or_null("Switches/" + switch_name) as CollisionObject3D
-		if switch and not show_windows:
-			switch.collision_layer = 0
 
 
 func _update_ceiling() -> void:

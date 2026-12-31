@@ -49,7 +49,9 @@ func light_up() -> void:
 	is_lit = true
 	stop_hint(false)   # keep the current brightness so the light doesn't jump
 	var t := create_tween()
-	t.tween_method(_set_state, _current, 1.0, duration)
+	for step: float in [0.7, 0.15, 0.85, 0.4]:   # catches like an old bulb
+		t.tween_method(_set_state, step, step, 0.09)
+	t.tween_method(_set_state, 0.4, 1.0, duration)
 	t.finished.connect(func(): lit.emit())
 
 

@@ -15,10 +15,16 @@ func _ready() -> void:
 	_show_reward(false)
 
 
+## The next thing still to look at, or null when all are seen.
+func next_thing() -> Interactable:
+	return null if _left.is_empty() else _left.keys()[0]
+
+
 func _seen(thing: Interactable) -> void:
 	_left.erase(thing)
 	if _left.is_empty() and not GameState.has_flag(&"chores_done"):
 		_show_reward(true)
+		Puff.over(reward)
 		GameState.set_flag(&"chores_done")
 
 

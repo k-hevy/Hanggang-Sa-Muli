@@ -37,6 +37,7 @@ func _ready() -> void:
 func complete() -> void:
 	state = State.DONE
 	warmth.light_up()
+	Puff.over(interactable)
 	Audio.play_sfx("light_up")
 	Events.task_completed.emit(task_id)
 	if echo:

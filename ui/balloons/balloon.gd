@@ -32,6 +32,8 @@ var is_waiting_for_input: bool = false
 ## See if we are running a long mutation and should hide the balloon
 var will_hide_balloon: bool = false
 
+var _fast_wait := 0.0
+
 ## A dictionary to store any ephemeral variables
 var locals: Dictionary = {}
 
@@ -90,9 +92,23 @@ func _ready() -> void:
 
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_fast_forward(delta)
 	if is_instance_valid(dialogue_line):
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
+
+
+## Hold Ctrl to run through lines already heard. Stops at choices.
+func _fast_forward(delta: float) -> void:
+	_fast_wait -= delta
+	if _fast_wait > 0.0 or not Input.is_key_pressed(KEY_CTRL) or not is_instance_valid(dialogue_line):
+		return
+	if dialogue_label.is_typing:
+		dialogue_label.skip_typing()
+	elif is_waiting_for_input and dialogue_line.responses.is_empty():
+		is_waiting_for_input = false
+		next(dialogue_line.next_id)
+	_fast_wait = 0.15
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -211,7 +227,8 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 	if dialogue_label.is_typing:
 		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
 		var skip_button_was_pressed: bool = event.is_action_pressed(skip_action)
-		if mouse_was_clicked or skip_button_was_pressed:
+		var advance_was_pressed: bool = event.is_action_pressed(next_action) or event.is_action_pressed(&"interact")
+		if mouse_was_clicked or skip_button_was_pressed or advance_was_pressed:
 			get_viewport().set_input_as_handled()
 			dialogue_label.skip_typing()
 			return

@@ -1,23 +1,22 @@
 class_name IdleLife
 extends Node
-## Makes a standing character feel alive: slow breathing, and the head turns to
+## Makes a character feel alive: plays the breathing clip, and the head turns to
 ## the player when they are close. Add it as a child of the character.
 
 @export var look_distance := 4.0                      ## metres
 @export_range(0.0, 90.0) var max_head_turn := 60.0    ## degrees to each side
 @export var turn_speed := 3.0
-@export var breath_degrees := 1.5
-@export var breath_seconds := 4.0
 
 var _person: Node3D
 var _skeleton: Skeleton3D
 var _head := -1
-var _chest := -1
-var _head_rest: Quaternion
-var _chest_rest: Quaternion
 var _yaw := 0.0
 var _time := 0.0
 var _talk := 0.0   # seconds of talking left
+var _wave := 0.0   # seconds of waving left
+var _right_arm := -1
+var _right_forearm := -1
+const WAVE_SECONDS := 2.6
 
 
 func _ready() -> void:
@@ -33,13 +32,14 @@ func _setup() -> void:
 		return
 	_skeleton = found[0]
 	_head = _find_bone("Head")
-	_chest = _find_bone("Spine1")
-	if _head < 0 or _chest < 0:
+	if _head < 0:
 		push_warning("IdleLife: '%s' is not a Mixamo rig." % _person.name)
 		return
-	_head_rest = _skeleton.get_bone_pose_rotation(_head)
-	_chest_rest = _skeleton.get_bone_pose_rotation(_chest)
-	_time = randf() * breath_seconds   # so people don't breathe in unison
+	_right_arm = _find_bone("RightArm")
+	_right_forearm = _find_bone("RightForeArm")
+	var motion := MixamoMotion.on(_person)
+	if motion.clip == "":   # SitPose may already have chosen sitting
+		motion.play(MixamoMotion.IDLE)
 	set_process(true)
 	DialogueManager.got_dialogue.connect(func(line: DialogueLine) -> void:
 		_talk = 0.05 * line.text.length() if line.character == _person.name else 0.0)
@@ -47,14 +47,33 @@ func _setup() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	var breath := deg_to_rad(breath_degrees) * sin(_time * TAU / breath_seconds)
-	_turn_bone(_chest, _chest_rest, _person.global_basis.x, breath)
 	_yaw = lerp_angle(_yaw, _wanted_yaw(), 1.0 - exp(-turn_speed * delta))
-	_turn_bone(_head, _head_rest, Vector3.UP, _yaw)
+	_turn_bone(_head, _skeleton.get_bone_pose_rotation(_head), Vector3.UP, _yaw)
+	_move_arms(delta)
 	if _talk > 0.0:
 		_talk -= delta
 		var side := _person.global_basis.x.normalized()
 		_turn_bone(_head, _skeleton.get_bone_pose_rotation(_head), side, sin(_time * 11.0) * 0.07)
+
+
+## Raise the right hand and wave it.
+func wave() -> void:
+	_wave = WAVE_SECONDS
+
+
+func _move_arms(delta: float) -> void:
+	var forward := _person.global_basis.z.normalized()
+	# how far the arm is up: eases in at the start and out at the end
+	var up := 0.0
+	if _wave > 0.0:
+		_wave -= delta
+		up = smoothstep(0.0, 0.5, WAVE_SECONDS - _wave) * smoothstep(0.0, 0.5, _wave)
+	if up <= 0.0:
+		return
+	# swinging round "forward" lifts the right arm out to the side and overhead
+	_turn_bone(_right_arm, _skeleton.get_bone_pose_rotation(_right_arm), forward, -up * deg_to_rad(80.0))
+	_turn_bone(_right_forearm, _skeleton.get_bone_pose_rotation(_right_forearm), forward,
+			-up * (deg_to_rad(75.0) + sin(_time * 10.0) * 0.4))
 
 
 ## How far the head should turn to face the camera (0 = look straight ahead).

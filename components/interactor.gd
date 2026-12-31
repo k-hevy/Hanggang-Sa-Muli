@@ -11,9 +11,11 @@ func _physics_process(_delta: float) -> void:
 	_set_target(_find_target())
 
 
-func try_interact(by: Node) -> void:
-	if is_instance_valid(_target):
-		_target.interact(by)
+func try_interact(by: Node) -> bool:
+	if not is_instance_valid(_target):
+		return false
+	_target.interact(by)
+	return true
 
 
 func _find_target() -> Interactable:

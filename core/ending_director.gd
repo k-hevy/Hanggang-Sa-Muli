@@ -56,7 +56,8 @@ func _run() -> void:
 	GameState.set_flag(Flags.DOOR_OPEN)
 	if ending_camera:   # the whole house turns warm as the family comes in
 		var house := ending_camera.get_parent().get_node("House")
-		house.get_node("Furniture/Armchair").hide()
+		for lamp: Light3D in house.get_node("Lights").get_children():
+			lamp.visible = true
 		var warm := create_tween().set_parallel()
 		warm.tween_property(house, "light_energy", 1.2, 2.0)
 		warm.tween_property(house, "light_color", Color(1.0, 0.72, 0.38), 2.0)
@@ -67,13 +68,33 @@ func _run() -> void:
 	await _say(mistletoe_line)
 
 	if ending_camera:
-		ending_camera.make_current()
-	await get_tree().create_timer(hold_time).timeout
+		await _final_shot()
 	await title_card.play()
 	await get_tree().create_timer(6.0).timeout
 	Audio.stop_music()
 	GameState.reset()
 	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
+
+
+## Everyone turns to you and waves, then we drift over to Lolo's chair, still empty.
+func _final_shot() -> void:
+	ending_camera.make_current()
+	for person in ending_camera.get_parent().get_node("Guests").get_children():
+		if not person is Node3D:
+			continue
+		var towards: Vector3 = ending_camera.global_position - person.global_position
+		create_tween().tween_property(person, "rotation:y", atan2(towards.x, towards.z), 0.8)
+		for life: IdleLife in person.find_children("*", "IdleLife", true, false):
+			life.wave()
+	await get_tree().create_timer(3.0).timeout
+
+	var start := ending_camera.global_transform
+	var close := Transform3D(Basis(), Vector3(-0.35, 1.45, -2.25)).looking_at(Vector3(-0.8, 0.55, -3.85))
+	var drift := create_tween().set_trans(Tween.TRANS_SINE)
+	drift.tween_method(func(t: float) -> void:
+		ending_camera.global_transform = start.interpolate_with(close, t), 0.0, 1.0, 4.0)
+	await drift.finished
+	await get_tree().create_timer(hold_time).timeout
 
 
 func _say(trigger: DialogueTrigger) -> void:

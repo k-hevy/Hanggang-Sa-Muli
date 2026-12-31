@@ -10,6 +10,9 @@ enum When { NEVER, FLAG_SET, TASK_DONE, UNTIL_TASK_DONE }
 @export var furniture: PackedStringArray ## names under House/Furniture
 @export var house: Node3D
 
+var _shown := false
+var _started := false   ## no smoke while the scene is first being set up
+
 
 func _ready() -> void:
 	match when:
@@ -21,6 +24,13 @@ func _ready() -> void:
 			_apply(when == When.UNTIL_TASK_DONE)
 		_:
 			_apply(false)
+	_started = true
+
+
+## One cloud per extra prop, once it has settled into place.
+func _smoke() -> void:
+	for prop: Node3D in find_children("*", "Node3D", false, false):
+		Puff.over(prop)
 
 
 ## Extra props fall onto whatever is under them. Hanging things keep their height.
@@ -31,6 +41,8 @@ func _settle() -> void:
 
 
 func _apply(on: bool) -> void:
+	var changed := _started and on != _shown
+	_shown = on
 	if on:
 		_settle.call_deferred()
 	var targets: Array[Node] = [self]
@@ -42,5 +54,9 @@ func _apply(on: bool) -> void:
 			push_warning("Reveal: no furniture called '%s'." % item)
 	for target: Node3D in targets:
 		target.visible = on
+		if changed and target != self:
+			Puff.over(target)
 		for shape: CollisionShape3D in target.find_children("*", "CollisionShape3D", true, false):
 			shape.set_deferred("disabled", not on)
+	if changed:
+		_smoke.call_deferred()

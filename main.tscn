@@ -1,8 +1,5 @@
 [gd_scene format=3 uid="uid://oxd10it6fm0x"]
 
-[ext_resource type="PackedScene" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
-[ext_resource type="Script" path="res://components/kit_piece.gd" id="kitp"]
-[ext_resource type="Script" path="res://components/chores.gd" id="chores"]
 [ext_resource type="PackedScene" uid="uid://u0gnaprhvaop" path="res://levels/house/house.tscn" id="1_getpj"]
 [ext_resource type="PackedScene" uid="uid://conhj0n6vdapn" path="res://entities/props/tasks/task_prop_1.tscn" id="2_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cddp8my2jh6s0" path="res://entities/props/mistletoe.tscn" id="3_074og"]
@@ -28,24 +25,28 @@
 [ext_resource type="PackedScene" uid="uid://nsnn8oxtchkr" path="res://entities/props/tasks/task_prop_3.tscn" id="17_cegan"]
 [ext_resource type="PackedScene" uid="uid://hiwsarux1l04" path="res://entities/props/tasks/task_prop_4.tscn" id="18_82xsv"]
 [ext_resource type="PackedScene" uid="uid://cqxvilk1bb2gy" path="res://ui/menus/pause_menu.tscn" id="21_getpj"]
+[ext_resource type="Script" uid="uid://bauw1i3c67vmr" path="res://components/arrival.gd" id="arrival"]
+[ext_resource type="Script" uid="uid://dc6k5in38lyhr" path="res://components/chores.gd" id="chores"]
 [ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="ex"]
 [ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="guest0"]
 [ext_resource type="PackedScene" uid="uid://ltklkm6iolq8" path="res://entities/characters/tita1/character_36_female.tscn" id="guest1"]
 [ext_resource type="PackedScene" uid="uid://du3be4dleu67s" path="res://entities/characters/tita2/character_38_female.tscn" id="guest2"]
+[ext_resource type="Script" uid="uid://bos87070icj" path="res://ui/guide_arrow.gd" id="guide"]
 [ext_resource type="Script" uid="uid://cmyhub1mpk1xf" path="res://components/character_pose.gd" id="g_pose"]
 [ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="g_toggle"]
+[ext_resource type="Script" uid="uid://dxh3ppppu76eh" path="res://components/house_warmth.gd" id="hwarm"]
 [ext_resource type="Script" uid="uid://cld3rp68btt4e" path="res://core/intro_director.gd" id="intro"]
+[ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
+[ext_resource type="PackedScene" uid="uid://grrq0htqic4s" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
 [ext_resource type="PackedScene" uid="uid://csoenqmr66we6" path="res://assets/kit/props/box2.glb" id="m_box2"]
 [ext_resource type="PackedScene" uid="uid://dlrqso42okasu" path="res://assets/kit/props/box3.glb" id="m_box3"]
 [ext_resource type="PackedScene" uid="uid://b2y7ccql5tr0i" path="res://assets/kit/props/cup.glb" id="m_cup"]
 [ext_resource type="PackedScene" uid="uid://dlqqisq77dg2g" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
 [ext_resource type="PackedScene" uid="uid://cmtpvou75fmy8" path="res://assets/kit/props/photoFrame.glb" id="m_photoFrame"]
-[ext_resource type="PackedScene" uid="uid://cnjehoahg6k8y" path="res://assets/kit/props/plate.glb" id="m_plate"]
-[ext_resource type="PackedScene" uid="uid://ce2nvcmdmfl20" path="res://assets/kit/props/plate2.glb" id="m_plate2"]
-[ext_resource type="PackedScene" uid="uid://bgqdem51qux3v" path="res://assets/kit/props/plate3.glb" id="m_plate3"]
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
 [ext_resource type="Script" uid="uid://jsjho2hd4amj" path="res://components/prop_model.gd" id="pm"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
+[ext_resource type="Script" uid="uid://m1lc4t8trl1i" path="res://components/sway.gd" id="sway"]
 
 [sub_resource type="Environment" id="Environment_xiose"]
 
@@ -122,17 +123,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.30069, 0, -3.6)
 [node name="Visual" parent="World/TaskProps/TaskProp2" index="1" unique_id=121436233]
 visible = false
 
+[node name="Model" parent="World/TaskProps/TaskProp2" index="6" unique_id=819991755]
+yaw_degrees = 115.98399999999998
+
 [node name="TaskProp3" parent="World/TaskProps" unique_id=1585109040 instance=ExtResource("17_cegan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30069, 0, -4.05)
 
 [node name="Visual" parent="World/TaskProps/TaskProp3" index="1" unique_id=121436233]
 visible = false
 
+[node name="Model" parent="World/TaskProps/TaskProp3" index="6" unique_id=819991755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+yaw_degrees = -0.05000000000001137
+
 [node name="TaskProp4" parent="World/TaskProps" unique_id=411348841 instance=ExtResource("18_82xsv")]
 transform = Transform3D(0.56352603, 0, 0.8260983, 0, 1, 0, -0.8260983, 0, 0.56352603, -3.6006901, 1.95, -2.5)
 
 [node name="Visual" parent="World/TaskProps/TaskProp4" index="1" unique_id=121436233]
 visible = false
+
+[node name="Sway" type="Node" parent="World/TaskProps/TaskProp4/Model" parent_id_path=PackedInt32Array(411348841, 819991755) index="0" unique_id=848466782]
+script = ExtResource("sway")
 
 [node name="Mistletoe" parent="World/TaskProps" unique_id=1322469987 instance=ExtResource("3_074og")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38931, 0.73, -2.9)
@@ -216,7 +227,7 @@ shape = SubResource("BoxShape3D_4k2k6")
 visible = false
 
 [node name="Model" parent="World/Examinables/box" unique_id=534047505 instance=ExtResource("13_qsp4k")]
-transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, -0.3)
 
 [node name="photos" parent="World/Examinables" unique_id=1927362375 instance=ExtResource("8_0odxb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93, 1.7, -1.05)
@@ -288,6 +299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 0.56, -2.4)
 dialogue = ExtResource("15_kq58d")
 title = "tv"
 balloon_scene = ExtResource("16_seu75")
+also_toggles = NodePath("../../House/Switches/Remote")
 prompt_text = "Look"
 
 [node name="Collision" parent="World/Examinables/tv" index="0" unique_id=1391387367]
@@ -360,28 +372,38 @@ script = ExtResource("pinoy")
 kind = 6
 
 [node name="Guests" type="Node3D" parent="World" unique_id=1729822238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
 [node name="FlagToggle" type="Node" parent="World/Guests" unique_id=1047897090]
 script = ExtResource("g_toggle")
 flag = &"door_open"
 
+[node name="Arrival" type="Node" parent="World/Guests" unique_id=828738896]
+script = ExtResource("arrival")
+
 [node name="Nanay" parent="World/Guests" unique_id=1628912152 instance=ExtResource("guest0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0, -3.35)
 
 [node name="CharacterPose" type="Node" parent="World/Guests/Nanay" unique_id=996349975]
 script = ExtResource("g_pose")
 
 [node name="Ate" parent="World/Guests" unique_id=788097254 instance=ExtResource("guest1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -3.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 0, -3.1)
 
 [node name="CharacterPose" type="Node" parent="World/Guests/Ate" unique_id=187028547]
 script = ExtResource("g_pose")
 
 [node name="Tita" parent="World/Guests" unique_id=389821360 instance=ExtResource("guest2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -3.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -3.2)
 
 [node name="CharacterPose" type="Node" parent="World/Guests/Tita" unique_id=2034168298]
 script = ExtResource("g_pose")
+
+[node name="WindowLight" type="OmniLight3D" parent="World" unique_id=407694190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -4.1)
+light_color = Color(0.35, 0.5, 0.9, 1)
+light_energy = 0.7
+omni_range = 2.5
 
 [node name="TvLight" type="OmniLight3D" parent="World" unique_id=1763154910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.9, -2.4)
@@ -411,6 +433,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.74, 1)
 script = ExtResource("pm")
 model = ExtResource("m_cup2")
 
+[node name="Dish1" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=1607086233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 0.74, 0.85)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Plate1"
+
+[node name="Pinya" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=709775123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.74, 0.8)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Pineapple"
+width = 0.14
+
+[node name="Talaba" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=2068374186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.74, 1.3)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "Oysters"
+width = 0.18
+
+[node name="Beer" type="Node3D" parent="World/Dressing/AfterNocheBuena" unique_id=182567599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.74, 1.3)
+script = ExtResource("kitp")
+pack = ExtResource("kit_PSX_")
+piece = "BirchBeer"
+width = 0.09
+
 [node name="AfterGifts" type="Node3D" parent="World/Dressing" unique_id=1986549153 node_paths=PackedStringArray("house")]
 script = ExtResource("reveal")
 when = 1
@@ -424,11 +473,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -3.3)
 [node name="Model" type="Node3D" parent="World/Dressing/AfterGifts/box0" unique_id=295629059]
 script = ExtResource("pm")
 model = ExtResource("13_qsp4k")
+yaw_degrees = 9.47399999999999
 
 [node name="box21" type="Node3D" parent="World/Dressing/AfterGifts" unique_id=283850863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -3.1)
 
 [node name="Model" type="Node3D" parent="World/Dressing/AfterGifts/box21" unique_id=1344821523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 script = ExtResource("pm")
 model = ExtResource("m_box2")
 
@@ -438,6 +489,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, -4)
 [node name="Model" type="Node3D" parent="World/Dressing/AfterGifts/box32" unique_id=374508939]
 script = ExtResource("pm")
 model = ExtResource("m_box3")
+offset = Vector3(0, 0, -0.2)
 
 [node name="AfterPacking" type="Node3D" parent="World/Dressing" unique_id=2038310242 node_paths=PackedStringArray("house")]
 script = ExtResource("reveal")
@@ -513,6 +565,16 @@ metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 [node name="TaskTracker" type="Node" parent="Systems" unique_id=288864237]
 script = ExtResource("8_d13ii")
 
+[node name="GuideArrow" type="CanvasLayer" parent="Systems" unique_id=1946293755 node_paths=PackedStringArray("world", "host", "chores")]
+script = ExtResource("guide")
+world = NodePath("../../World")
+host = NodePath("../../FlashBackHost")
+chores = NodePath("../Chores")
+
+[node name="HouseWarmth" type="Node" parent="Systems" unique_id=469488857 node_paths=PackedStringArray("house")]
+script = ExtResource("hwarm")
+house = NodePath("../../World/House")
+
 [node name="FlashbackRunner" type="Node" parent="Systems" unique_id=1101956103 node_paths=PackedStringArray("world", "host", "player")]
 script = ExtResource("9_1u8w0")
 world = NodePath("../../World")
@@ -527,6 +589,11 @@ metadata/_custom_type_script = "uid://cnbqcinf2xbhp"
 script = ExtResource("intro")
 wake_line = NodePath("../../DialogueTriger")
 player = NodePath("../../Player")
+
+[node name="Chores" type="Node" parent="Systems" unique_id=1469942930 node_paths=PackedStringArray("things", "reward")]
+script = ExtResource("chores")
+things = [NodePath("../../World/Examinables/LoloNote"), NodePath("../../World/Examinables/fridge"), NodePath("../../World/Examinables/clock")]
+reward = NodePath("../../World/TaskProps/Mistletoe")
 
 [node name="FlashBackHost" type="Node3D" parent="." unique_id=670792824]
 
@@ -569,36 +636,3 @@ visible = false
 [editable path="World/Examinables/tv"]
 [editable path="World/Examinables/cookies"]
 [editable path="World/Examinables/teddy"]
-
-[node name="Chores" type="Node" parent="Systems" node_paths=PackedStringArray("things", "reward")]
-script = ExtResource("chores")
-things = [NodePath("../../World/Examinables/LoloNote"), NodePath("../../World/Examinables/fridge"), NodePath("../../World/Examinables/clock")]
-reward = NodePath("../../World/TaskProps/Mistletoe")
-
-[node name="Dish1" type="Node3D" parent="World/Dressing/AfterNocheBuena"]
-position = Vector3(-3.55, 0.74, 0.85)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Plate1"
-width = 0.3
-
-[node name="Pinya" type="Node3D" parent="World/Dressing/AfterNocheBuena"]
-position = Vector3(-2.45, 0.74, 0.8)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Pineapple"
-width = 0.14
-
-[node name="Talaba" type="Node3D" parent="World/Dressing/AfterNocheBuena"]
-position = Vector3(-2.5, 0.74, 1.3)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "Oysters"
-width = 0.18
-
-[node name="Beer" type="Node3D" parent="World/Dressing/AfterNocheBuena"]
-position = Vector3(-3.6, 0.74, 1.3)
-script = ExtResource("kitp")
-pack = ExtResource("kit_PSX_")
-piece = "BirchBeer"
-width = 0.09
