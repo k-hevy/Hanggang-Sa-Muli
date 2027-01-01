@@ -114,6 +114,7 @@ func tick(delta: float) -> void:
 			if calling != _called and calling >= 0 and calling < _order.size():
 				_called = calling
 				Audio.play_sfx("ing_call", 0.0, 0.85 + _order[calling] * 0.06)   # one note per ingredient
+				Audio.chatter("%s: %s" % [speaker, ITEMS[_order[calling]]])
 			if _timer >= _order.size() * (call_seconds + 0.15 * mini(fails, 3)):
 				_phase = Phase.PICK
 				_limit = _order.size() * seconds_per_item + mini(fails, 3) * 2.0

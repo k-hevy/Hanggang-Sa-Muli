@@ -72,10 +72,25 @@ func _travel(task: Task) -> void:
 
 	# --- what did that do to you? ---
 	_returns += 1
-	await get_tree().create_timer(1.6).timeout
+	await _show_off(task.interactable)
 	await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4), load("res://ui/balloons/balloon_cold.tscn"))
 	get_tree().call_group(&"hud", "hold_objective", false)
 	player.unlock(self)
+
+
+## Turns and zooms to the finished object while it lights up.
+func _show_off(thing: Node3D) -> void:
+	var camera: Camera3D = player.head.get_node("Camera3D")
+	var to := thing.global_position - camera.global_position
+	var yaw := player.rotation.y + angle_difference(player.rotation.y, atan2(-to.x, -to.z))
+	var fov := camera.fov
+	var look := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	look.tween_property(player, "rotation:y", yaw, 0.7)
+	look.tween_property(player.head, "rotation:x", atan2(to.y, Vector2(to.x, to.z).length()), 0.7)
+	look.tween_property(camera, "fov", 55.0, 0.7)
+	await get_tree().create_timer(2.8).timeout
+	create_tween().tween_property(camera, "fov", fov, 0.5)
+	await get_tree().create_timer(0.5).timeout
 
 
 func _place_player(t: Transform3D) -> void:

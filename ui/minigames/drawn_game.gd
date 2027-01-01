@@ -110,6 +110,7 @@ func fail() -> void:
 func _caption(words: String) -> void:
 	_say = words
 	_say_left = 3.0
+	Audio.chatter(words)
 
 
 # --- loop and input ----------------------------------------------------------

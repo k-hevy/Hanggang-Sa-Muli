@@ -3,6 +3,8 @@ class_name Warmth
 
 signal lit
 
+const SPARKLE := preload("res://components/sparkle.gd")
+
 @export var light: OmniLight3D
 @export var glow_mesh: MeshInstance3D
 ## Imported models are made of many meshes. Point this at the node that holds them
@@ -58,6 +60,8 @@ func light_up() -> void:
 func start_hint() -> void:
 	if is_lit or _hint_tween:
 		return
+	if get_parent() is Node3D:
+		SPARKLE.glitter.call_deferred(get_parent())
 	_hint_tween = create_tween().set_loops()
 	_hint_tween.tween_method(_set_state, 0.0, hint_strength, hint_time).set_trans(Tween.TRANS_SINE)
 	_hint_tween.tween_method(_set_state, hint_strength, 0.0, hint_time).set_trans(Tween.TRANS_SINE)
@@ -69,6 +73,9 @@ func stop_hint(reset: bool = true) -> void:
 		_hint_tween = null
 	if reset and not is_lit:
 		_set_state(0.0)
+		var dust := get_parent().get_node_or_null("Glitter")
+		if dust:
+			dust.free()
 
 
 ## Finds every mesh that should glow and gives each material its own copy.

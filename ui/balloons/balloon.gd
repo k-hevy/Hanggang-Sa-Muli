@@ -252,6 +252,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
+	Audio.play_sfx("item_pick")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	next(response.next_id)
 

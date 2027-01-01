@@ -37,7 +37,7 @@ static func on(person: Node) -> MixamoMotion:
 func play(path: String) -> void:
 	clip = path
 	_data = _load(path)
-	_time = randf() * _data.anim.length if path != WALK else 0.0
+	_time = randf() * _data.anim.length if path == SIT else 0.0
 	_map.resize(_skeleton.get_bone_count())
 	for i in _map.size():
 		_map[i] = _data.bones.get(_skeleton.get_bone_name(i), -1)
@@ -96,7 +96,8 @@ static func _load(path: String) -> Dictionary:
 func _process(delta: float) -> void:
 	if clip == "":
 		return
-	_time = fposmod(_time + delta, _data.anim.length)
+	if clip != IDLE:   # standing people hold one pose: no swaying
+		_time = fposmod(_time + delta, _data.anim.length)
 	_apply()
 
 

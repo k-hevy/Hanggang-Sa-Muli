@@ -43,9 +43,16 @@ func _on_end(_resource: Resource) -> void:
 ## False when a wall or furniture is between the camera and the face.
 func _can_see(who: Node3D) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(_camera.global_position, _face_of(who))
-	query.exclude = [_player.get_rid()]
-	var hit := _camera.get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or (hit.collider as Node).is_ancestor_of(who)
+	var skip: Array[RID] = [_player.get_rid()]
+	while true:
+		query.exclude = skip
+		var hit := _camera.get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty() or (hit.collider as Node).is_ancestor_of(who):
+			return true
+		if not hit.collider is Interactable:   # their own "Talk" shape is not a wall
+			return false
+		skip.append(hit.rid)
+	return false
 
 
 func _zoom(fov: float) -> void:
@@ -57,22 +64,15 @@ func _zoom(fov: float) -> void:
 	_tween.tween_property(_camera, "fov", fov, time)
 
 
-## Someone you can see comes first; if the speaker is behind something, still turn to them.
+## Only someone you can actually see; otherwise the camera would stare into a wall.
 func _find(character: String) -> Node3D:
 	if character == "" or character == "Me":
 		return null
-	var hidden: Node3D = null
-	var nearest := max_distance
 	for node: Node3D in get_tree().root.find_children(character, "Node3D", true, false):
-		var distance := node.global_position.distance_to(_player.global_position)
-		if not node.is_visible_in_tree() or distance >= max_distance:
-			continue
-		if _can_see(node):
+		if node.is_visible_in_tree() and node.global_position.distance_to(_player.global_position) < max_distance \
+				and _can_see(node):
 			return node
-		if distance < nearest:
-			nearest = distance
-			hidden = node
-	return hidden
+	return null
 
 
 ## Where their head really is, whether they stand, sit or lie down.

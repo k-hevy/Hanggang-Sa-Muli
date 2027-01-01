@@ -45,7 +45,7 @@ func complete() -> void:
 	SPARKLE.glitter(interactable)   # stays on, so you can see what is finished
 	Events.task_completed.emit(task_id)
 	if echo:
-		await get_tree().create_timer(1.5).timeout   # let the player see it light up first
+		await get_tree().create_timer(3.4).timeout   # let the player see it light up first
 		await echo.play()
 
 

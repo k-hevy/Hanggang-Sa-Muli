@@ -1,7 +1,7 @@
 class_name Arrival
 extends Node
 ## The family comes in: when `flag` is set, each person walks from the front door to their
-## spot, turns to face you, then waves.
+## spot, then turns to face you.
 ## Put it under the node that holds the characters.
 
 @export var flag: StringName = &"door_open"
@@ -47,8 +47,6 @@ func _walk(person: Node3D, delay: float) -> void:
 	var you := get_viewport().get_camera_3d()
 	if you:
 		_face(person, you.global_position, 0.6)
-	for life: IdleLife in person.find_children("*", "IdleLife", true, false):
-		life.wave()
 
 
 ## Turn (the short way round) until the character's front, +Z, points at `target`.

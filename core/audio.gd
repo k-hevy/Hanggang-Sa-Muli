@@ -8,7 +8,7 @@ const SILENT := -80.0
 ##   music   its own track          bed     the background that never stops
 ##   room    one extra close sound  now_and_then  things heard at random moments
 const SCENES: Array[Dictionary] = [
-	{"music": "music_present", "music_db": -12.0, "bed": "amb_present", "bed_db": -6.0, "room": "",
+	{"music": "music_present", "music_db": -12.0, "bed": "amb_present", "bed_db": -6.0, "room": "night_crickets", "room_db": -24.0,
 			"now_and_then": ["far_dog", "far_tricycle", "far_firecracker", "house_creak"]},
 	{"music": "music_l1", "music_db": -12.0, "bed": "amb_l1", "bed_db": -8.0, "room": "pot_bubbling", "room_db": -18.0,
 			"now_and_then": ["far_dishes", "far_firecracker", "far_tricycle"]},
@@ -99,7 +99,6 @@ func _enter_flashback(stage_id: int) -> void:
 
 
 func _leave_flashback() -> void:
-	_fade(_room, SILENT)
 	_fade(flashback, SILENT)
 	_present_day()
 
@@ -109,6 +108,9 @@ func _present_day() -> void:
 	_events = scene.now_and_then
 	present.stream = _loop(scene.bed)
 	_fade(present, scene.bed_db)
+	_room.stop()
+	_room.stream = _loop(scene.room)   # crickets outside: it is Christmas Eve night
+	_fade(_room, scene.room_db)
 	_play_music(scene.music, scene.music_db)
 
 
@@ -195,9 +197,31 @@ func _on_spoke(letter: String, _index: int, _speed: float, label: DialogueLabel)
 	if not sfx.has("voice_%s_0" % who):
 		who = "me"
 	# the letter picks the vowel, so a line always "sounds" the same way
+	_blip(who, letter)
+	_voice.pitch_scale = randf_range(0.96, 1.04)
+
+
+func _blip(who: String, letter: String) -> void:
 	_voice.stream = sfx["voice_%s_%d" % [who, letter.to_lower().unicode_at(0) % 3]]
 	_voice.pitch_scale = randf_range(0.96, 1.04)
 	_voice.play()
+
+
+var _chat := 0   # the newest chatter() wins
+
+## Blips for a line drawn by a minigame, written "Nanay: Good memory!".
+func chatter(line: String) -> void:
+	_chat += 1
+	var mine := _chat
+	var who := line.get_slice(":", 0).to_lower()
+	if not sfx.has("voice_%s_0" % who):
+		who = "me"
+	var words := line.substr(line.find(":") + 1).strip_edges()
+	for i in mini(words.length() / 3, 12):
+		if mine != _chat:
+			return
+		_blip(who, words[i * 3])
+		await get_tree().create_timer(BLIP_GAP_MS / 1000.0).timeout
 
 ## Every new node passes through here: buttons click, dialogue boxes talk.
 func _wire_node(node: Node) -> void:
@@ -207,4 +231,5 @@ func _wire_node(node: Node) -> void:
 		node.spoke.connect(_on_spoke.bind(node))
 	if node is BaseButton:
 		node.pressed.connect(play_sfx.bind("ui_click", -6.0))
-		node.mouse_entered.connect(play_sfx.bind("ui_hover", -10.0))
+		node.mouse_entered.connect(play_sfx.bind("ui_hover", 0.0))
+		node.focus_entered.connect(play_sfx.bind("ui_hover", -4.0))   # keyboard

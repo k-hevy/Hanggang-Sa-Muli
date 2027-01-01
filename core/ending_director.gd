@@ -88,7 +88,10 @@ func _run() -> void:
 	if ending_camera:
 		await _final_shot()
 	await title_card.play()
-	await get_tree().create_timer(6.0).timeout
+	await get_tree().create_timer(4.0).timeout
+	var credits := CreditsRoll.new()
+	add_child(credits)
+	await credits.play()
 	Audio.stop_music()
 	GameState.reset()
 	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
@@ -111,7 +114,7 @@ func _look_at_speaker(line: DialogueLine) -> void:
 		ending_camera.global_transform = start.interpolate_with(view, t), 0.0, 1.0, 0.5)
 
 
-## Everyone waves at you, still facing you, and we drift over to Lolo's chair.
+## Everyone faces you, Bunso waves, and we drift over to Lolo's chair.
 func _final_shot() -> void:
 	DialogueManager.got_dialogue.disconnect(_look_at_speaker)
 	if _look:
@@ -123,7 +126,8 @@ func _final_shot() -> void:
 		var yaw: float = person.rotation.y + angle_difference(person.rotation.y, atan2(towards.x, towards.z))
 		create_tween().tween_property(person, "rotation:y", yaw, 0.8)
 		for life: IdleLife in person.find_children("*", "IdleLife", true, false):
-			life.wave()
+			if person.name == &"Bunso":
+				life.wave()
 	await get_tree().create_timer(3.0).timeout
 
 	var start := ending_camera.global_transform

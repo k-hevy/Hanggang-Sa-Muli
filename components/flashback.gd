@@ -81,6 +81,7 @@ func _ready() -> void:
 	_set_exit_enabled(can_leave())
 	if activity_trigger:
 		activity_trigger.interacted.connect(_start_activity)
+		SPARKLE.glitter.call_deferred(activity_trigger)
 	if activity:
 		if activity.has_signal(&"solved") and activity.has_method(&"start"):
 			activity.connect(&"solved", complete_task)
@@ -140,6 +141,8 @@ func complete_task() -> void:
 	if activity_trigger and activity_trigger.has_node("Glow"):
 		activity_trigger.get_node("Glow").hide()
 	_set_exit_enabled(true)
+	if activity_trigger and activity_trigger.has_node("Glitter"):
+		activity_trigger.get_node("Glitter").queue_free()
 	task_done.emit()
 	_celebrate()
 	if outro:
@@ -263,6 +266,7 @@ func _ask_favor() -> void:
 		_receiver_says("found")
 		_show_family_objective())
 	_item.set_present(true)
+	SPARKLE.glitter.call_deferred(_item)
 	_receiver_says("waiting")
 	# they ask out loud, then the card says where to go
 	if outro:
@@ -296,6 +300,8 @@ func _hand_over(_by: Node) -> void:
 func _hide_note() -> void:
 	var number := _level().get_slice("_", 1)
 	var note := get_node_or_null("LoloNote") as PickupSpot
+	if note:
+		SPARKLE.glitter.call_deferred(note)
 	if note == null or outro == null:
 		return
 	if GameState.has_flag("note_" + number):

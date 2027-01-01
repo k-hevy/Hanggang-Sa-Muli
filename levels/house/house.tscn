@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://u0gnaprhvaop"]
 
+[ext_resource type="Script" path="res://components/clock_hands.gd" id="hands"]
 [ext_resource type="PackedScene" uid="uid://dvfsbe5s55wj2" path="res://assets/kit/props/Tree_Xmas_Tall_Lit.glb" id="50_ygcv1"]
 [ext_resource type="PackedScene" uid="uid://cfh0kbtswdic0" path="res://assets/kit/props/Rug_Holiday_Tattered.glb" id="51_1twu7"]
 [ext_resource type="PackedScene" uid="uid://c0pxnwl8j0x36" path="res://assets/kit/props/Gift_Box_Large_Plaid.glb" id="52_0l3xx"]
@@ -455,6 +456,9 @@ solid = false
 transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -3.2, 1.901298, -4.47)
 model = ExtResource("m_clock")
 solid = false
+
+[node name="Hands" type="Node3D" parent="Furniture/Clock"]
+script = ExtResource("hands")
 
 [node name="Doormat" parent="Furniture" unique_id=1778542456 instance=ExtResource("furn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3.85)

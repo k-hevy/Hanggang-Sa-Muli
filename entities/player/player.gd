@@ -43,7 +43,25 @@ func _exit_tree() -> void:
 		current = null
 
 
+const SETTINGS := "user://settings.cfg"
+
+
+## The mouse sensitivity from last time (or `fallback` on a first visit).
+static func saved_sensitivity(fallback: float) -> float:
+	var file := ConfigFile.new()
+	file.load(SETTINGS)
+	return file.get_value("controls", "sensitivity", fallback)
+
+
+static func save_sensitivity(value: float) -> void:
+	var file := ConfigFile.new()
+	file.load(SETTINGS)
+	file.set_value("controls", "sensitivity", value)
+	file.save(SETTINGS)
+
+
 func _ready() -> void:
+	mouse_sensitivity = saved_sensitivity(mouse_sensitivity)
 	_refresh_control()
 
 

@@ -129,8 +129,8 @@ static func glitter(thing: Node3D) -> void:
 
 	var dust := CPUParticles3D.new()
 	dust.name = "Glitter"
-	dust.mesh = quad(0.08, BaseMaterial3D.BILLBOARD_PARTICLES)
-	dust.amount = 18
+	dust.mesh = quad(0.11, BaseMaterial3D.BILLBOARD_PARTICLES)
+	dust.amount = 30
 	dust.lifetime = 1.6
 	dust.preprocess = 1.6
 	dust.randomness = 1.0

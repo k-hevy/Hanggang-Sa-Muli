@@ -71,7 +71,3 @@ func _process(delta: float) -> void:
 		visible = true
 		_shown = 3.0
 		_quiet = WAIT
-		if _next == 1:
-			for child in person.get_children():
-				if child is IdleLife:
-					child.wave()

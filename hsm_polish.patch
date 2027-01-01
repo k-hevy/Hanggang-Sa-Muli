@@ -1,0 +1,354 @@
+diff --git a/components/arrival.gd b/components/arrival.gd
+index c9295fc..f74f220 100644
+--- a/components/arrival.gd
++++ b/components/arrival.gd
+@@ -1,7 +1,7 @@
+ class_name Arrival
+ extends Node
+ ## The family comes in: when `flag` is set, each person walks from the front door to their
+-## spot, turns to face you, then waves.
++## spot, then turns to face you.
+ ## Put it under the node that holds the characters.
+ 
+ @export var flag: StringName = &"door_open"
+@@ -47,8 +47,6 @@ func _walk(person: Node3D, delay: float) -> void:
+ 	var you := get_viewport().get_camera_3d()
+ 	if you:
+ 		_face(person, you.global_position, 0.6)
+-	for life: IdleLife in person.find_children("*", "IdleLife", true, false):
+-		life.wave()
+ 
+ 
+ ## Turn (the short way round) until the character's front, +Z, points at `target`.
+diff --git a/components/bark.gd b/components/bark.gd
+index 55f359d..ac724aa 100644
+--- a/components/bark.gd
++++ b/components/bark.gd
+@@ -71,7 +71,3 @@ func _process(delta: float) -> void:
+ 		visible = true
+ 		_shown = 3.0
+ 		_quiet = WAIT
+-		if _next == 1:
+-			for child in person.get_children():
+-				if child is IdleLife:
+-					child.wave()
+diff --git a/components/flashback.gd b/components/flashback.gd
+index 87b25f6..0fb782f 100644
+--- a/components/flashback.gd
++++ b/components/flashback.gd
+@@ -81,6 +81,7 @@ func _ready() -> void:
+ 	_set_exit_enabled(can_leave())
+ 	if activity_trigger:
+ 		activity_trigger.interacted.connect(_start_activity)
++		SPARKLE.glitter.call_deferred(activity_trigger)
+ 	if activity:
+ 		if activity.has_signal(&"solved") and activity.has_method(&"start"):
+ 			activity.connect(&"solved", complete_task)
+@@ -140,6 +141,8 @@ func complete_task() -> void:
+ 	if activity_trigger and activity_trigger.has_node("Glow"):
+ 		activity_trigger.get_node("Glow").hide()
+ 	_set_exit_enabled(true)
++	if activity_trigger and activity_trigger.has_node("Glitter"):
++		activity_trigger.get_node("Glitter").queue_free()
+ 	task_done.emit()
+ 	_celebrate()
+ 	if outro:
+@@ -263,6 +266,7 @@ func _ask_favor() -> void:
+ 		_receiver_says("found")
+ 		_show_family_objective())
+ 	_item.set_present(true)
++	SPARKLE.glitter.call_deferred(_item)
+ 	_receiver_says("waiting")
+ 	# they ask out loud, then the card says where to go
+ 	if outro:
+@@ -296,6 +300,8 @@ func _hand_over(_by: Node) -> void:
+ func _hide_note() -> void:
+ 	var number := _level().get_slice("_", 1)
+ 	var note := get_node_or_null("LoloNote") as PickupSpot
++	if note:
++		SPARKLE.glitter.call_deferred(note)
+ 	if note == null or outro == null:
+ 		return
+ 	if GameState.has_flag("note_" + number):
+diff --git a/components/mixamo_motion.gd b/components/mixamo_motion.gd
+index 97533f1..84f402a 100644
+--- a/components/mixamo_motion.gd
++++ b/components/mixamo_motion.gd
+@@ -37,7 +37,7 @@ static func on(person: Node) -> MixamoMotion:
+ func play(path: String) -> void:
+ 	clip = path
+ 	_data = _load(path)
+-	_time = randf() * _data.anim.length if path != WALK else 0.0
++	_time = randf() * _data.anim.length if path == SIT else 0.0
+ 	_map.resize(_skeleton.get_bone_count())
+ 	for i in _map.size():
+ 		_map[i] = _data.bones.get(_skeleton.get_bone_name(i), -1)
+@@ -96,7 +96,8 @@ static func _load(path: String) -> Dictionary:
+ func _process(delta: float) -> void:
+ 	if clip == "":
+ 		return
+-	_time = fposmod(_time + delta, _data.anim.length)
++	if clip != IDLE:   # standing people hold one pose: no swaying
++		_time = fposmod(_time + delta, _data.anim.length)
+ 	_apply()
+ 
+ 
+diff --git a/components/sparkle.gd b/components/sparkle.gd
+index b9ccee1..f163277 100644
+--- a/components/sparkle.gd
++++ b/components/sparkle.gd
+@@ -129,8 +129,8 @@ static func glitter(thing: Node3D) -> void:
+ 
+ 	var dust := CPUParticles3D.new()
+ 	dust.name = "Glitter"
+-	dust.mesh = quad(0.08, BaseMaterial3D.BILLBOARD_PARTICLES)
+-	dust.amount = 18
++	dust.mesh = quad(0.11, BaseMaterial3D.BILLBOARD_PARTICLES)
++	dust.amount = 30
+ 	dust.lifetime = 1.6
+ 	dust.preprocess = 1.6
+ 	dust.randomness = 1.0
+diff --git a/components/speaker_focus.gd b/components/speaker_focus.gd
+index fcb8c7a..a44df77 100644
+--- a/components/speaker_focus.gd
++++ b/components/speaker_focus.gd
+@@ -43,9 +43,16 @@ func _on_end(_resource: Resource) -> void:
+ ## False when a wall or furniture is between the camera and the face.
+ func _can_see(who: Node3D) -> bool:
+ 	var query := PhysicsRayQueryParameters3D.create(_camera.global_position, _face_of(who))
+-	query.exclude = [_player.get_rid()]
+-	var hit := _camera.get_world_3d().direct_space_state.intersect_ray(query)
+-	return hit.is_empty() or (hit.collider as Node).is_ancestor_of(who)
++	var skip: Array[RID] = [_player.get_rid()]
++	while true:
++		query.exclude = skip
++		var hit := _camera.get_world_3d().direct_space_state.intersect_ray(query)
++		if hit.is_empty() or (hit.collider as Node).is_ancestor_of(who):
++			return true
++		if not hit.collider is Interactable:   # their own "Talk" shape is not a wall
++			return false
++		skip.append(hit.rid)
++	return false
+ 
+ 
+ func _zoom(fov: float) -> void:
+@@ -57,22 +64,15 @@ func _zoom(fov: float) -> void:
+ 	_tween.tween_property(_camera, "fov", fov, time)
+ 
+ 
+-## Someone you can see comes first; if the speaker is behind something, still turn to them.
++## Only someone you can actually see; otherwise the camera would stare into a wall.
+ func _find(character: String) -> Node3D:
+ 	if character == "" or character == "Me":
+ 		return null
+-	var hidden: Node3D = null
+-	var nearest := max_distance
+ 	for node: Node3D in get_tree().root.find_children(character, "Node3D", true, false):
+-		var distance := node.global_position.distance_to(_player.global_position)
+-		if not node.is_visible_in_tree() or distance >= max_distance:
+-			continue
+-		if _can_see(node):
++		if node.is_visible_in_tree() and node.global_position.distance_to(_player.global_position) < max_distance \
++				and _can_see(node):
+ 			return node
+-		if distance < nearest:
+-			nearest = distance
+-			hidden = node
+-	return hidden
++	return null
+ 
+ 
+ ## Where their head really is, whether they stand, sit or lie down.
+diff --git a/components/task.gd b/components/task.gd
+index cb504ac..b855e19 100644
+--- a/components/task.gd
++++ b/components/task.gd
+@@ -45,7 +45,7 @@ func complete() -> void:
+ 	SPARKLE.glitter(interactable)   # stays on, so you can see what is finished
+ 	Events.task_completed.emit(task_id)
+ 	if echo:
+-		await get_tree().create_timer(1.5).timeout   # let the player see it light up first
++		await get_tree().create_timer(3.4).timeout   # let the player see it light up first
+ 		await echo.play()
+ 
+ 
+diff --git a/components/warmth.gd b/components/warmth.gd
+index 0196124..b6f7511 100644
+--- a/components/warmth.gd
++++ b/components/warmth.gd
+@@ -3,6 +3,8 @@ class_name Warmth
+ 
+ signal lit
+ 
++const SPARKLE := preload("res://components/sparkle.gd")
++
+ @export var light: OmniLight3D
+ @export var glow_mesh: MeshInstance3D
+ ## Imported models are made of many meshes. Point this at the node that holds them
+@@ -58,6 +60,8 @@ func light_up() -> void:
+ func start_hint() -> void:
+ 	if is_lit or _hint_tween:
+ 		return
++	if get_parent() is Node3D:
++		SPARKLE.glitter.call_deferred(get_parent())
+ 	_hint_tween = create_tween().set_loops()
+ 	_hint_tween.tween_method(_set_state, 0.0, hint_strength, hint_time).set_trans(Tween.TRANS_SINE)
+ 	_hint_tween.tween_method(_set_state, hint_strength, 0.0, hint_time).set_trans(Tween.TRANS_SINE)
+@@ -69,6 +73,9 @@ func stop_hint(reset: bool = true) -> void:
+ 		_hint_tween = null
+ 	if reset and not is_lit:
+ 		_set_state(0.0)
++		var dust := get_parent().get_node_or_null("Glitter")
++		if dust:
++			dust.free()
+ 
+ 
+ ## Finds every mesh that should glow and gives each material its own copy.
+diff --git a/core/audio.gd b/core/audio.gd
+index 1ab03dc..c19d667 100644
+--- a/core/audio.gd
++++ b/core/audio.gd
+@@ -195,10 +195,32 @@ func _on_spoke(letter: String, _index: int, _speed: float, label: DialogueLabel)
+ 	if not sfx.has("voice_%s_0" % who):
+ 		who = "me"
+ 	# the letter picks the vowel, so a line always "sounds" the same way
++	_blip(who, letter)
++	_voice.pitch_scale = randf_range(0.96, 1.04)
++
++
++func _blip(who: String, letter: String) -> void:
+ 	_voice.stream = sfx["voice_%s_%d" % [who, letter.to_lower().unicode_at(0) % 3]]
+ 	_voice.pitch_scale = randf_range(0.96, 1.04)
+ 	_voice.play()
+ 
++
++var _chat := 0   # the newest chatter() wins
++
++## Blips for a line drawn by a minigame, written "Nanay: Good memory!".
++func chatter(line: String) -> void:
++	_chat += 1
++	var mine := _chat
++	var who := line.get_slice(":", 0).to_lower()
++	if not sfx.has("voice_%s_0" % who):
++		who = "me"
++	var words := line.substr(line.find(":") + 1).strip_edges()
++	for i in mini(words.length() / 3, 12):
++		if mine != _chat:
++			return
++		_blip(who, words[i * 3])
++		await get_tree().create_timer(BLIP_GAP_MS / 1000.0).timeout
++
+ ## Every new node passes through here: buttons click, dialogue boxes talk.
+ func _wire_node(node: Node) -> void:
+ 	if node.name == &"Main" and node.get_parent() == get_tree().root:
+@@ -207,4 +229,5 @@ func _wire_node(node: Node) -> void:
+ 		node.spoke.connect(_on_spoke.bind(node))
+ 	if node is BaseButton:
+ 		node.pressed.connect(play_sfx.bind("ui_click", -6.0))
+-		node.mouse_entered.connect(play_sfx.bind("ui_hover", -10.0))
++		node.mouse_entered.connect(play_sfx.bind("ui_hover", 0.0))
++		node.focus_entered.connect(play_sfx.bind("ui_hover", -4.0))   # keyboard
+diff --git a/core/ending_director.gd b/core/ending_director.gd
+index 3d15999..2f42142 100644
+--- a/core/ending_director.gd
++++ b/core/ending_director.gd
+@@ -111,7 +111,7 @@ func _look_at_speaker(line: DialogueLine) -> void:
+ 		ending_camera.global_transform = start.interpolate_with(view, t), 0.0, 1.0, 0.5)
+ 
+ 
+-## Everyone waves at you, still facing you, and we drift over to Lolo's chair.
++## Everyone faces you, Bunso waves, and we drift over to Lolo's chair.
+ func _final_shot() -> void:
+ 	DialogueManager.got_dialogue.disconnect(_look_at_speaker)
+ 	if _look:
+@@ -123,7 +123,8 @@ func _final_shot() -> void:
+ 		var yaw: float = person.rotation.y + angle_difference(person.rotation.y, atan2(towards.x, towards.z))
+ 		create_tween().tween_property(person, "rotation:y", yaw, 0.8)
+ 		for life: IdleLife in person.find_children("*", "IdleLife", true, false):
+-			life.wave()
++			if person.name == &"Bunso":
++				life.wave()
+ 	await get_tree().create_timer(3.0).timeout
+ 
+ 	var start := ending_camera.global_transform
+diff --git a/core/flashback_runner.gd b/core/flashback_runner.gd
+index e73acbe..476a647 100644
+--- a/core/flashback_runner.gd
++++ b/core/flashback_runner.gd
+@@ -72,12 +72,27 @@ func _travel(task: Task) -> void:
+ 
+ 	# --- what did that do to you? ---
+ 	_returns += 1
+-	await get_tree().create_timer(1.6).timeout
++	await _show_off(task.interactable)
+ 	await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4), load("res://ui/balloons/balloon_cold.tscn"))
+ 	get_tree().call_group(&"hud", "hold_objective", false)
+ 	player.unlock(self)
+ 
+ 
++## Turns and zooms to the finished object while it lights up.
++func _show_off(thing: Node3D) -> void:
++	var camera: Camera3D = player.head.get_node("Camera3D")
++	var to := thing.global_position - camera.global_position
++	var yaw := player.rotation.y + angle_difference(player.rotation.y, atan2(-to.x, -to.z))
++	var fov := camera.fov
++	var look := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
++	look.tween_property(player, "rotation:y", yaw, 0.7)
++	look.tween_property(player.head, "rotation:x", atan2(to.y, Vector2(to.x, to.z).length()), 0.7)
++	look.tween_property(camera, "fov", 55.0, 0.7)
++	await get_tree().create_timer(2.8).timeout
++	create_tween().tween_property(camera, "fov", fov, 0.5)
++	await get_tree().create_timer(0.5).timeout
++
++
+ func _place_player(t: Transform3D) -> void:
+ 	player.global_transform = t
+ 	player.velocity = Vector3.ZERO
+diff --git a/ui/balloons/balloon.gd b/ui/balloons/balloon.gd
+index 0c708e6..f1169a4 100644
+--- a/ui/balloons/balloon.gd
++++ b/ui/balloons/balloon.gd
+@@ -252,6 +252,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
+ 
+ 
+ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
++	Audio.play_sfx("item_pick")
+ 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+ 	next(response.next_id)
+ 
+diff --git a/ui/minigames/drawn_game.gd b/ui/minigames/drawn_game.gd
+index 3b0059e..24c3c73 100644
+--- a/ui/minigames/drawn_game.gd
++++ b/ui/minigames/drawn_game.gd
+@@ -110,6 +110,7 @@ func fail() -> void:
+ func _caption(words: String) -> void:
+ 	_say = words
+ 	_say_left = 3.0
++	Audio.chatter(words)
+ 
+ 
+ # --- loop and input ----------------------------------------------------------
+diff --git a/ui/minigames/sequence_game.gd b/ui/minigames/sequence_game.gd
+index 17aef82..276bd31 100644
+--- a/ui/minigames/sequence_game.gd
++++ b/ui/minigames/sequence_game.gd
+@@ -114,6 +114,7 @@ func tick(delta: float) -> void:
+ 			if calling != _called and calling >= 0 and calling < _order.size():
+ 				_called = calling
+ 				Audio.play_sfx("ing_call", 0.0, 0.85 + _order[calling] * 0.06)   # one note per ingredient
++				Audio.chatter("%s: %s" % [speaker, ITEMS[_order[calling]]])
+ 			if _timer >= _order.size() * (call_seconds + 0.15 * mini(fails, 3)):
+ 				_phase = Phase.PICK
+ 				_limit = _order.size() * seconds_per_item + mini(fails, 3) * 2.0
+diff --git a/ui/prompt_button.gd b/ui/prompt_button.gd
+index a41d41d..e3419b9 100644
+--- a/ui/prompt_button.gd
++++ b/ui/prompt_button.gd
+@@ -74,6 +74,7 @@ func show_prompt(text: String) -> void:
+ 	_thing.visible = parts.size() > 1
+ 	_thing.text = parts[1] if parts.size() > 1 else ""
+ 	reset_size()
++	Audio.play_sfx("card_hover", -6.0)
+ 	show()
+ 	_follow(1.0)
+ 	modulate.a = 0.0

@@ -27,7 +27,10 @@ func _ready() -> void:
 		child.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		child.custom_minimum_size.x = 260
 	quit_button.visible = not OS.has_feature("web")
-	%Sensitivity.value_changed.connect(func(v: float): Player.current.mouse_sensitivity = v)
+	%Sensitivity.set_value_no_signal(Player.saved_sensitivity(%Sensitivity.value))
+	%Sensitivity.value_changed.connect(func(v: float):
+		Player.current.mouse_sensitivity = v
+		Player.save_sensitivity(v))
 	%MenuButton.pressed.connect(_to_menu)
 	quit_button.pressed.connect(get_tree().quit)
 

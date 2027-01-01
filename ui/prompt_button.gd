@@ -74,6 +74,7 @@ func show_prompt(text: String) -> void:
 	_thing.visible = parts.size() > 1
 	_thing.text = parts[1] if parts.size() > 1 else ""
 	reset_size()
+	Audio.play_sfx("card_hover", -6.0)
 	show()
 	_follow(1.0)
 	modulate.a = 0.0
