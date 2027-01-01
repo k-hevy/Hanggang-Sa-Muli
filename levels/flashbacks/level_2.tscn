@@ -182,7 +182,7 @@ visible = false
 transform = Transform3D(-3.409488e-08, 0, -0.78, 0, 0.78, 0, 0.78, 0, -3.409488e-08, 0, 0, 0)
 
 [node name="Pinoy_ricecooker" type="StaticBody3D" parent="Examinables" index="6" unique_id=1453778300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.3, 5.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49370325, 0.8051648, 5.202308)
 script = ExtResource("ex")
 dialogue = ExtResource("2_p6je6")
 title = "ricecooker"
@@ -254,7 +254,7 @@ script = ExtResource("11_75r2t")
 script = ExtResource("fam_idle")
 
 [node name="Nanay" parent="." index="14" unique_id=1140197898 instance=ExtResource("fam_nanay")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.12, 1.85)
+transform = Transform3D(-0.16504766, 0, 0.98628557, 0, 1, 0, -0.98628557, 0, -0.16504766, -1.8828855, -0.014190681, 4.4507127)
 
 [node name="CharacterPose" type="Node" parent="Nanay" index="3" unique_id=1587611295]
 script = ExtResource("11_75r2t")

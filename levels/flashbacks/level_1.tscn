@@ -118,7 +118,7 @@ shape = SubResource("BoxShape3D_apw7v")
 visible = false
 
 [node name="lolo_song" parent="Examinables" index="2" unique_id=977055993 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(0.9211854, 0, 0.38912395, 0, 1, 0, -0.38912395, 0, 0.9211854, 0.106549025, 0.15580988, -2.45)
+transform = Transform3D(0.9211854, 0, 0.38912395, 0, 1, 0, -0.38912395, 0, 0.9211854, 0.106549025, 0.12429154, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "lolo_song"
 balloon_scene = ExtResource("4_i8fl0")
@@ -138,7 +138,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 script = ExtResource("7_biyl1")
 
 [node name="kids" parent="Examinables" index="3" unique_id=1196800427 instance=ExtResource("2_1l3v7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8630319, 0.1174714, -2.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8630319, 0.10306245, -2.45)
 dialogue = ExtResource("2_o4q0j")
 title = "kids"
 balloon_scene = ExtResource("4_i8fl0")
@@ -240,7 +240,7 @@ title = "Cooking Noche Buena"
 step_lines = PackedStringArray("Nanay: That\'s it, nice and easy.", "Me: I still remember.", "Lolo: Smells amazing!")
 
 [node name="Nanay" parent="." index="11" unique_id=1262254194 instance=ExtResource("nanay")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0351238, 0.12550366, 1.85)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.0351238, 0.07963002, 1.85)
 
 [node name="CharacterPose" type="Node" parent="Nanay" index="3" unique_id=1453607592]
 script = ExtResource("7_biyl1")
