@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://dnsbr1tnbanvg"]
 
-[ext_resource type="PackedScene" path="res://entities/weather/rain.tscn" id="rain_s"]
-[ext_resource type="PackedScene" path="res://entities/characters/tatay/tatay.tscn" id="tatay_s"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_r2umn"]
 [ext_resource type="Resource" uid="uid://eyevme7w2e1d" path="res://data/dialogue/level_4.dialogue" id="2_3x6gf"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="3_yxnds"]
@@ -19,7 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://cisc44lvxpfv1" path="res://assets/kit/props/mistletoeBundle.glb" id="mistle"]
 [ext_resource type="Script" uid="uid://cqr2xjgxf0hei" path="res://components/pickup_spot.gd" id="pickup"]
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
+[ext_resource type="PackedScene" path="res://entities/weather/rain.tscn" id="rain_s"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
+[ext_resource type="PackedScene" path="res://entities/characters/tatay/tatay.tscn" id="tatay_s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xswjo"]
 size = Vector3(1.18, 0.94, 0.98)
@@ -235,10 +235,10 @@ prompt_text = "Read: Lolo's note"
 [node name="WayHome" parent="." index="15" unique_id=1216107989 instance=ExtResource("mistle")]
 transform = Transform3D(-6.8313617e-09, -0.15628333, -0.8863269, 0.9, -3.934025e-08, 0, -3.874258e-08, -0.8863269, 0.15628333, -3.1939504, 1.5272256, 2.4147177)
 
-[node name="Tatay" parent="." instance=ExtResource("tatay_s")]
-transform = Transform3D(0.50000, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.50000, -4.6, 0.0, -1.4)
+[node name="Tatay" parent="." index="16" unique_id=1798013457 instance=ExtResource("tatay_s")]
+transform = Transform3D(-0.98163104, 0, -0.1908097, 0, 1, 0, 0.1908097, 0, -0.98163104, -0.1402595, 0.0509212, 1.9316883)
 
-[node name="Rain" parent="." instance=ExtResource("rain_s")]
+[node name="Rain" parent="." index="17" unique_id=525581027 instance=ExtResource("rain_s")]
 
 [editable path="Examinables/chair"]
 [editable path="Examinables/photo"]

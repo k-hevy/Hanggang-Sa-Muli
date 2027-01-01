@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbc5pxk1ok7mb"]
 
-[ext_resource type="PackedScene" path="res://levels/house/house.tscn" id="house"]
 [ext_resource type="Script" uid="uid://65md8kah8m4m" path="res://ui/menus/start_menu.gd" id="1_kyr7s"]
+[ext_resource type="PackedScene" uid="uid://u0gnaprhvaop" path="res://levels/house/house.tscn" id="house"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bxb74"]
 font_size = 84
@@ -18,11 +18,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kyr7s")
 
-[node name="House" parent="." instance=ExtResource("house")]
+[node name="House" parent="." unique_id=480338682 instance=ExtResource("house")]
 light_energy = 1.0
 light_color = Color(1, 0.7, 0.35, 1)
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2032278894]
 transform = Transform3D(0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5, 0, 1.25, -1.2)
 current = true
 
@@ -56,19 +56,14 @@ label_settings = SubResource("LabelSettings_bxb74")
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=873172436]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
 size_flags_horizontal = 4
 text = "Start"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=921199801]
 unique_name_in_owner = true
-layout_mode = 2
 custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
 size_flags_horizontal = 4
 text = "Quit"
-
-[node name="Controls" type="Label" parent="CenterContainer/VBoxContainer"]
-layout_mode = 2
-text = "WASD move  •  Mouse look  •  E interact  •  Esc pause"
-horizontal_alignment = 1

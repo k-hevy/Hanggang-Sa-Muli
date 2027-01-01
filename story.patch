@@ -1,0 +1,1817 @@
+From 8b7c8264a492878daf9967f1d001a18d1bc5eb54 Mon Sep 17 00:00:00 2001
+From: Claude <x@x>
+Date: Fri, 1 Jan 2027 18:52:15 +0800
+Subject: [PATCH] Ten-year story, quest reactions, softer objectives, small
+ fixes
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016gyc53b6UC3Knrsw3gagsM
+---
+ components/bark.gd             |  12 +-
+ components/examinable.gd       |   5 +
+ components/flashback.gd        |  63 +++++++----
+ core/ending_director.gd        |   6 +-
+ core/flashback_runner.gd       |   8 +-
+ data/dialogue/ending.dialogue  |  92 ++++++++--------
+ data/dialogue/level_1.dialogue | 194 +++++++++++++++-----------------
+ data/dialogue/level_2.dialogue | 188 +++++++++++++++----------------
+ data/dialogue/level_3.dialogue | 191 ++++++++++++++++----------------
+ data/dialogue/level_4.dialogue | 156 +++++++++++++-------------
+ data/dialogue/opening.dialogue | 195 ++++++++++++++++-----------------
+ levels/flashbacks/level_1.tscn |   2 +-
+ levels/flashbacks/level_2.tscn |   2 +-
+ levels/flashbacks/level_3.tscn |   4 +-
+ levels/flashbacks/level_4.tscn |   2 +-
+ ui/menus/memory_album.gd       |   8 +-
+ ui/menus/start_menu.gd         |   7 +-
+ ui/minigames/drawn_game.gd     |   1 -
+ ui/minigames/star_game.gd      |   7 +-
+ ui/prompt.gd                   |   8 +-
+ 20 files changed, 574 insertions(+), 577 deletions(-)
+
+diff --git a/components/bark.gd b/components/bark.gd
+index fc12e3c..2bb1e09 100644
+--- a/components/bark.gd
++++ b/components/bark.gd
+@@ -7,22 +7,22 @@ const LINES := {
+ 		"Nanay": ["There you are!", "Wash those hands first.", "Don't touch the ham yet!", "Stay close, the pot's hot."],
+ 		"Lolo": ["Apo! Come sing with me!", "Did I hit that note? I did.", "Your Lolo was famous once. In this sala."],
+ 		"Ate": ["You can't catch me!", "Stop copying me!", "Nanay, look at your favourite."],
+-		"Bunso": ["Wait for meee!", "Up! Carry me!", "I want the star one."],
++		"Bunso": ["Wait for me!", "Up! Carry me!", "I want the star one."],
+ 	},
+ 	"level_2": {
+ 		"Lolo": ["*cough* I'm fine. Stop staring.", "You've grown again.", "Sit. Keep an old man company."],
+ 		"Tatay": ["Don't peek at yours.", "Tape, anak? Where's the tape?", "You're quiet today."],
+-		"Nanay": ["We'll make do this year.", "Have you eaten?"],
++		"Nanay": ["We'll make do this year.", "Have you eaten?", "Where did I put that paper..."],
+ 	},
+ 	"level_3": {
+-		"Nanay": ["Anak, have you seen my other slipper?", "Don't look at me like that.", "I'll call every Sunday.", "Come here a second."],
++		"Nanay": ["Did we pack the vitamins?", "Don't look at me like that.", "I'll call every Sunday.", "Come here a second."],
+ 		"Tatay": ["I'm fine. Just dust in my eye.", "Go to your Nanay."],
+ 		"Lolo": ["My apo...", "Is she gone already?"],
+-		"Bunso": ["Is Nanay going to the mall?", "I'm coming too."],
++		"Bunso": ["I'm fine.", "Two years isn't that long... right?"],
+ 	},
+ 	"level_4": {
+-		"Ate": ["You okay?", "I keep expecting him to start singing.", "Sit with us."],
+-		"Bunso": ["Is Lolo still sleeping?", "He said he'd teach me a song.", "Are you sad too?"],
++		"Ate": ["You okay?", "I keep expecting him to start singing.", "My bus is on the second."],
++		"Bunso": ["Dorm rules say no rice cooker.", "He never finished teaching me that song.", "You'll call, right?"],
+ 	},
+ }
+ 
+diff --git a/components/examinable.gd b/components/examinable.gd
+index b3b25ca..dfd744b 100644
+--- a/components/examinable.gd
++++ b/components/examinable.gd
+@@ -36,6 +36,11 @@ func _ready() -> void:
+ 	interacted.connect(_on_interacted)
+ 
+ 
++## Swaps which "~ title" plays next, without changing the sound or the setting above.
++func set_title(next: String) -> void:
++	_trigger.title = next
++
++
+ func _on_interacted(_by: Node) -> void:
+ 	Audio.play_varied(LOOK_SOUNDS.get(title, "interact_look"))
+ 	var switch := get_node_or_null(also_toggles) as Switch
+diff --git a/components/flashback.gd b/components/flashback.gd
+index a4142df..cff1498 100644
+--- a/components/flashback.gd
++++ b/components/flashback.gd
+@@ -41,16 +41,18 @@ const MUST_TALK := {
+ 
+ var _waiting := {}   # Interactable -> name, for those not checked on yet
+ 
+-## After everyone: one small favor before the activity.
++## After everyone: one small favor before the activity. Who asks for it; the words are
++## the "ask", "waiting" and "found" titles in each level's .dialogue file.
+ const FAVORS := {
+-	"level_1": {"who": "talk_nanay",
+-			"ask": "Nanay: Anak, get me a plate from the kitchen.", "thanks": "Nanay: That's my helper."},
+-	"level_2": {"who": "talk_tatay",
+-			"ask": "Tatay: Where did the tape go? Check the bedroom by the sala.", "thanks": "Tatay: Ha. Found it. Don't peek."},
+-	"level_3": {"who": "talk_nanay",
+-			"ask": "Nanay: My phone, anak. I left it in the back bedroom.", "thanks": "Nanay: I'll call you on this. Promise."},
+-	"level_4": {"who": "siblings",
+-			"ask": "Bunso: I want my bear. It's in the room by the sala.", "thanks": "Bunso: Lolo gave me this one."},
++	"level_1": "talk_nanay", "level_2": "talk_tatay", "level_3": "talk_nanay", "level_4": "siblings",
++}
++
++## What the card says at each step.
++const GOALS := {
++	"level_1": {"find": "Nanay needs a plate from the kitchen.", "bring": "Bring Nanay her plate.", "help": "Help Nanay with Noche Buena."},
++	"level_2": {"find": "Tatay's tape has wandered off.", "bring": "Take the tape back to Tatay.", "help": "Help Tatay with the gifts."},
++	"level_3": {"find": "Nanay left her phone in the back bedroom.", "bring": "Give Nanay her phone.", "help": "Help them pack."},
++	"level_4": {"find": "Bunso wants the bear before leaving.", "bring": "Give Bunso the bear.", "help": "Lolo's parol is waiting."},
+ }
+ 
+ enum Favor { NOT_ASKED, SEARCHING, CARRYING, DONE }
+@@ -205,7 +207,7 @@ func _gather_family() -> void:
+ 			push_warning("Flashback: nobody called '%s' to talk to." % node_name)
+ 			continue
+ 		_waiting[found] = needed[node_name]
+-		if node_name == FAVORS.get(_level(), {}).get("who", ""):
++		if node_name == FAVORS.get(_level(), ""):
+ 			_receiver = found
+ 			found.interacted.connect(_hand_over)
+ 		found.interacted.connect(_checked_on.bind(found))
+@@ -231,17 +233,17 @@ func next_person() -> Interactable:
+ func _show_family_objective() -> void:
+ 	if is_task_done or _activity_started:
+ 		return
+-	var favor: Dictionary = FAVORS.get(_level(), {})
++	var goals: Dictionary = GOALS.get(_level(), {})
+ 	if not _waiting.is_empty():
+-		_objective("First, check on: %s" % ", ".join(PackedStringArray(_waiting.values())))
++		_objective("Spend a moment with %s" % ", ".join(PackedStringArray(_waiting.values())))
+ 	elif _receiver and _favor == Favor.NOT_ASKED:
+-		_ask_favor(favor)
++		_ask_favor()
+ 	elif _favor == Favor.SEARCHING:
+-		_objective(favor.ask)
++		_objective(goals.find)
+ 	elif _favor == Favor.CARRYING:
+-		_objective("Bring it back.")
++		_objective(goals.bring)
+ 	else:
+-		_objective("Now help out.")
++		_objective(goals.get("help", "Lend a hand."))
+ 
+ 
+ func _level() -> String:
+@@ -250,7 +252,7 @@ func _level() -> String:
+ 
+ # --- one small favor --------------------------------------------------------
+ 
+-func _ask_favor(favor: Dictionary) -> void:
++func _ask_favor() -> void:
+ 	_favor = Favor.SEARCHING
+ 	_item = get_node("Favor")
+ 	_item.interacted.connect(func(_by: Node) -> void:
+@@ -258,18 +260,35 @@ func _ask_favor(favor: Dictionary) -> void:
+ 		Puff.over(_item)
+ 		_item.queue_free()
+ 		_favor = Favor.CARRYING
++		_receiver_says("found")
+ 		_show_family_objective())
+ 	_item.set_present(true)
+-	_objective(favor.ask)
++	_receiver_says("waiting")
++	# they ask out loud, then the card says where to go
++	if outro:
++		var talk := DialogueTrigger.new()
++		talk.dialogue = outro.dialogue
++		talk.title = "ask"
++		talk.balloon_scene = outro.balloon_scene
++		add_child(talk)
++		await talk.play()
++		talk.queue_free()
++	_show_family_objective()
++
++
++## Changes what the person waiting for the favor says when you talk to them.
++func _receiver_says(title: String) -> void:
++	(_receiver as Examinable).set_title(title)
+ 
+ 
+ func _hand_over(_by: Node) -> void:
+ 	if _favor != Favor.CARRYING:
+ 		return
+ 	_favor = Favor.DONE
+-	await DialogueManager.dialogue_ended
+-	_objective(FAVORS[_level()].thanks)
++	await DialogueManager.dialogue_ended   # the "found it" lines
++	_receiver_says((_receiver as Examinable).title)
+ 	Audio.play_sfx("light_up")
++	_show_family_objective()
+ 
+ 
+ # --- Lolo's notes -----------------------------------------------------------
+@@ -327,11 +346,11 @@ func _show_mistletoe() -> void:
+ 	pulse.tween_property(light, "light_energy", 1.8, 0.9)
+ 	pulse.tween_property(light, "light_energy", 0.4, 0.9)
+ 	Audio.play_sfx("light_up")
+-	_objective("Find Lolo's mistletoe to go back. (Take your time.)")
++	_objective("The mistletoe's back. Leave when you're ready.")
+ 	await get_tree().create_timer(40.0).timeout
+ 	if is_instance_valid(mistletoe) and not _has_left:
+ 		light.omni_range = 2.6
+-		_objective("The mistletoe is %s." % mistletoe_hint)
++		_objective("Something's glowing %s." % mistletoe_hint)
+ 
+ 
+ func _use_mistletoe(_by: Node, model: Node3D, hover: Node) -> void:
+diff --git a/core/ending_director.gd b/core/ending_director.gd
+index 50fe3df..c4f3f43 100644
+--- a/core/ending_director.gd
++++ b/core/ending_director.gd
+@@ -17,8 +17,8 @@ class_name EndingDirector
+ @export var title_card: TitleCard
+ @export var ending_camera: Camera3D   ## aim this at the empty chair in the editor
+ 
+-@export var chat_lines: PackedStringArray = ["Nanay: Are you coming home?"]
+-@export var reply_text: String = "Yes. I'm home."
++@export var chat_lines: PackedStringArray = ["Nanay: Merry Christmas, son!", "Nanay: Are you okay there by yourself?"]
++@export var reply_text: String = "I miss you all."
+ @export var call_contact: String = "Nanay"
+ @export var doorbell_delay: float = 1.5
+ @export var hold_time: float = 4.0
+@@ -48,7 +48,7 @@ func _run() -> void:
+ 		phone_ui.close()
+ 		await reply_line.play()
+ 		phone_ui.open()
+-		for choice: Array in [["reply_sorry", "I'm sorry it took so long."], ["reply_come", "Come home. Please."]]:
++		for choice: Array in [["reply_sorry", "I'm sorry I stopped answering."], ["reply_come", "Come home. Please."]]:
+ 			if GameState.has_flag(choice[0]):
+ 				reply_text = choice[1]
+ 	await phone_ui.ask_reply(reply_text)
+diff --git a/core/flashback_runner.gd b/core/flashback_runner.gd
+index 6dbd153..e3c39a2 100644
+--- a/core/flashback_runner.gd
++++ b/core/flashback_runner.gd
+@@ -17,6 +17,12 @@ func _ready() -> void:
+ 	Events.task_requested.connect(_on_task_requested)
+ 
+ 
++# Quit to the menu mid-memory: the house is outside the tree, so nothing else would free it.
++func _exit_tree() -> void:
++	if is_instance_valid(world) and not world.is_inside_tree():
++		world.queue_free()
++
++
+ func _on_task_requested(task: Task) -> void:
+ 	if _busy:
+ 		return
+@@ -34,11 +40,9 @@ func _travel(task: Task) -> void:
+ 		GameState.set_flag(&"first_touch")
+ 		Audio.present.stop()
+ 		Audio.music.stop()
+-		Player.freeze(self)
+ 		await get_tree().create_timer(1.0).timeout
+ 		Audio.play_sfx("first_touch")
+ 		await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "first_touch", load("res://ui/balloons/balloon_cold.tscn"))
+-		Player.unfreeze(self)
+ 	Audio.play_sfx("memory_in")
+ 	await Transition.fade_out()
+ 	_hide_world()
+diff --git a/data/dialogue/ending.dialogue b/data/dialogue/ending.dialogue
+index 63528fb..67445c9 100644
+--- a/data/dialogue/ending.dialogue
++++ b/data/dialogue/ending.dialogue
+@@ -1,99 +1,95 @@
+ ~ phone
+ Me: Twenty-three messages.
+-Me: No more "later."
++Me: I thought they'd stopped trying.
+ => END
+ 
+ ~ no_answer
+-Me: No one's picking up.
+-Me: That's okay. They waited long enough.
+-Me: My turn.
++Me: No answer.
++Me: That's okay. I made them wait a lot longer than this.
+ => END
+ 
+ ~ doorbell
+-Me: Wait.
+ Me: Was that the doorbell?
+-Me: At this hour? Who could...
+-Me: Don't get your hopes up. It's probably just carolers.
++Me: Carolers. It's just carolers.
++Me: ...They're not singing.
+ => END
+ 
+ ~ reply_choice
+-Me: (What do I say to her?)
+-- "I'm home."
++Me: (What do I even say?)
++- "I miss you all."
+ 	do GameState.set_flag("reply_home")
+-- "I'm sorry it took so long."
++- "I'm sorry I stopped answering."
+ 	do GameState.set_flag("reply_sorry")
+ - "Come home. Please."
+ 	do GameState.set_flag("reply_come")
+ => END
+ 
+ ~ guests
+-Ate: Wow, it's so bright in here!
++Ate: Why is it so dark in here? Do you live like this?
+ if GameState.has_flag("spoke_up")
+-	Ate: Did you hang that parol?
+-Me: Ate?
+-Nanay: Anak, we're here.
++	Ate: And where's the parol?
++Me: Ate? You're supposed to be in Cebu.
++Nanay: Anak.
+ if GameState.has_flag("reply_sorry")
+-	Nanay: No sorry. You answered. That's enough.
++	Nanay: Don't say sorry. You answered. That's the part I was waiting for.
+ elif GameState.has_flag("reply_come")
+-	Nanay: You asked us to come home. So we ran.
++	Nanay: You said come home. We were already on the road, but it was nice to hear.
+ if GameState.has_flag("told_nanay_truth")
+-	Nanay: Still mad?
+-	Me: I just missed you.
++	Nanay: Are you still mad at me?
++	Me: A little.
++	Nanay: Good. Be mad while you eat.
+ elif GameState.has_flag("said_miss_nanay")
+-	Me: I missed you all.
+-	Nanay: You've told me that before. When you were little.
++	Nanay: Say it to my face, too.
++	Me: I missed you, Nay.
+ else
+-	Nanay: You've lost weight.
+-Me: Nay. How did you...
+-Nanay: You replied. We were already at the corner.
+-Bunso: We brought spaghetti. Ate said you hadn't cooked a thing.
++	Nanay: You've gotten so thin.
++Me: How are you here?
++Nanay: You stopped answering, so we stopped waiting to be asked.
++Bunso: I skipped my org party for this. We brought spaghetti. Ate said you wouldn't have cooked anything.
+ if GameState.has_flag("told_bunso")
+-	Bunso: And I waved at your parol from the corner.
+-Me: She was right. There's only water in the fridge.
+-Tatay: Anak, I'm on video. Next Christmas, I'll be there.
++	Bunso: Also, you'd better still have that parol. I've been waiting to wave at it.
++Me: ...There's water in the fridge.
++Tatay: Anak, can you see me? They wouldn't give me leave this time. Next Christmas, I'm there.
+ if GameState.has_flag("thanked_tatay")
+-	Tatay: Just seeing you all is enough for me.
+-Me: I'll be waiting for you, Tay.
+-Me: There. I finally said it.
+-Me: Come in, everyone.
++	Tatay: Look at that. Everybody in one room. That's all I wanted.
++Me: We'll keep your chair, Tay.
++Me: Come in. All of you. Before I cry in front of the neighbors.
+ if GameState.has_flag("promised_cooking")
+-	Nanay: And the ham? Don't tell me you forgot your promise.
+-	Me: Tomorrow. I'll cook. You sit.
++	Nanay: And who's cooking? I seem to remember a promise.
++	Me: Me. You sit and complain.
+ if GameState.has_flag("kept_scarf")
+-	Nanay: Is that my old scarf in your drawer?
++	Nanay: Is that my scarf on your chair?
+ 	Me: You said until you're back.
+ if GameState.has_flag("promised_ate")
+-	Ate: Every Christmas. You owe me a few.
+-	Me: Then I'll start paying.
++	Ate: Christmas Eve, together. You owe me one.
++	Me: I know. I'm starting with this one.
+ if GameState.has_flag("sang_with_lolo")
+ 	Ate: Who's singing first? Don't look at me.
+-	Me: I know the low part now.
++	Me: I'll take the low part.
+ => END
+ 
+ ~ mistletoe_door
+ Me: You stay right here, Lo. By the door.
+-Me: So we've got a reason to stop and look back.
+-Me: I looked back.
+-Me: I can't get those years back, Lo. But I still have tonight.
+-Me: Thank you for the light.
++Me: They left, and it hurt. I thought that meant they'd left me.
++Me: I didn't look back long enough to see them looking too.
++Me: Thanks for the light.
+ if GameState.has_flag("all_notes")
+-	Me: (All four of your notes, Lo.)
+-	Me: Keep their place at the table. Give them your time.
+-	Me: I will. Every Christmas, for as long as I have one.
++	Me: (All four notes, Lo. I kept them.)
++	Me: Keep their chairs where they are. Give them your time. I will.
+ => END
+ 
+ ~ keep_1
+-Me: Nanay's plate. She always saved me the first serving.
++Me: Nanay's plate. The chipped one.
+ => END
+ 
+ ~ keep_2
+-Me: Tatay's tape. He wrapped everything twice.
++Me: Tatay's tape. He never did find the end of it without me.
+ => END
+ 
+ ~ keep_3
+-Me: Nanay's old phone. The calls always started with "Have you eaten?"
++Me: Nanay's old phone. Every call started with "Have you eaten?"
+ => END
+ 
+ ~ keep_4
+-Me: Bunso's bear. Lolo stitched this ear back on.
++Me: Bunso's bear. Still keeping me company.
+ => END
+diff --git a/data/dialogue/level_1.dialogue b/data/dialogue/level_1.dialogue
+index 8abd180..9841bb8 100644
+--- a/data/dialogue/level_1.dialogue
++++ b/data/dialogue/level_1.dialogue
+@@ -1,158 +1,146 @@
+ ~ start
+-Me: ...What was that? Where am I?
+-Me: My hands are so small.
+-Nanay: Anak! I've been calling you for ages.
+-Me: ...
+-Me: Nanay?
+-Nanay: Look at you, like you've seen a ghost. Come here, help me stir.
+-Me: That voice. I haven't heard it this close in years.
+-Nanay: What's wrong? You're staring.
+-- You look so young.
+-	Nanay: Young? I've got grey hair coming and it's your fault.
+-	Me: She has no idea how young she is.
+-- Nothing. I'm just happy.
+-	Nanay: Happy? Over an onion? Strange child.
+-- Is this real?
+-	Nanay: The pot is real, and it's about to burn.
+-	Me: Okay. Okay. Just... play along.
+-Lolo: Is that my apo? Come here, let me look at you!
+-Me: He's standing. He's standing all by himself.
+-Nanay: Look around first if you like. The stove will wait. A little.
++Me: ...Why is it so loud? Where...
++Me: Look at my hands. I'm a kid.
++Nanay: Anak! I've been calling you. Did you fall asleep standing up?
++Me: ...Nanay?
++Nanay: Yes, it's me. Who else would it be, the neighbor?
++Nanay: Come here, help me stir. If this sticks to the bottom, we're eating it anyway.
++Nanay: What? Why are you looking at me like that?
++- You look really young.
++	Nanay: Young! Hear that, everybody? Say it again later, when your Tatay's listening.
++- Nothing. I'm just happy to see you.
++	Nanay: You saw me five minutes ago. What did you break?
++- Is this really happening?
++	Nanay: The onions are really burning, if that's what you mean.
++Lolo: Is that my apo? Come, come. Let me see if you've grown since lunch.
++Me: He's standing. Dancing, even.
++Nanay: Go say hi first. But don't take forever.
+ => END
+ 
+ ~ finish
+-Nanay: Mmm, smell that! You're the official stirrer now.
+-Nanay: Why are you crying?
+-- I missed you.
++Nanay: Mmm. See? You're not useless in the kitchen after all.
++Nanay: Hala, why are you crying?
++- I just missed you.
+ 	do GameState.set_flag("said_miss_nanay")
+-	Nanay: Huh? I've been right beside you. Come here, you.
+-	Me: It's been so long since I smelled her hair.
+-- It's just the smoke.
+-	Nanay: Oh, please. Go open a door, then.
+-	Me: Even here, I still can't say it.
+-Lolo: It's midnight! Merry Christmas!
+-Me: Just five more minutes...
+-Nanay: Next year, you cook it and I'll just sit.
+-- I'll cook it every year.
++	Nanay: Missed me? I've been right here the whole night. Come, you're being strange.
++	Me: She still smells like garlic and that cheap shampoo.
++- It's the smoke.
++	Nanay: Then open the window, don't just stand in it.
++Lolo: Twelve o'clock! Merry Christmas! Somebody wake up the neighbors!
++Nanay: Next year you do all of this, ha? I'll just sit and complain.
++- Deal. Every year.
+ 	do GameState.set_flag("promised_cooking")
+-	Nanay: Every year? I'm holding you to that.
+-	Me: I haven't cooked it once.
+-- Next year you're still doing it.
+-	Nanay: Lazy! You got that from your Tatay.
++	Nanay: Every year. You said it. Your Lolo's my witness.
++- You'll still end up doing it.
++	Nanay: Lazy. You got that from your Tatay.
+ 	Tatay: I heard that!
+-Me: If I blink, will all of this be gone?
++Me: I don't want to blink.
++=> END
++
++~ ask
++Nanay: Wait, before we start. Get me a plate from the kitchen, anak.
++Nanay: Not the nice one. The nice one is for visitors who never come.
++=> END
++
++~ waiting
++Nanay: The plate, anak. I can't put Noche Buena in my hands.
++=> END
++
++~ found
++Nanay: Ayan, that's the one. Even the chipped side, you remembered.
++Nanay: Okay. Stove. Come on.
+ => END
+ 
+ ~ table
+-Me: There were so many of us back then.
+-Me: Not one empty chair. Not even enough of them.
+-Me: I used to sit on an upside-down pail. And I loved it.
++Me: We never had enough chairs.
++Me: I always got the upside-down pail. I used to fight for it.
+ => END
+ 
+ ~ sala
+-Me: The living room was so loud. Laughing, singing, shouting.
+-Me: I used to get annoyed because I couldn't hear the TV.
+-Me: I'd take all this noise home with me if I could.
++Me: Everybody talking at once, and somehow they all understood each other.
++Me: I used to turn up the TV to drown them out.
+ => END
+ 
+ ~ lolo_song
+-Lolo: One more! This one's for your Nanay!
+-Me: Lolo sang so loud. Completely off-key.
+-Me: Everyone still clapped.
+-Lolo: Hey, apo! Your turn to sing!
+-Me: Later, Lo.
+-Me: Later. It was always later.
+-Lolo: Well? You're looking at me like I'm a ghost.
+-- Sing with me, Lo.
++Lolo: One more! This one's for your Nanay, whether she likes it or not!
++Me: Completely off-key. Everyone's clapping anyway.
++Lolo: Hoy, apo. Your turn.
++- Okay. Sing it with me.
+ 	do GameState.set_flag("sang_with_lolo")
+-	Lolo: HA! Finally! Take the low part.
+-	Me: I don't even know the low part.
+-	Lolo: Nobody does. That's why it's free.
+-- I miss your singing.
+-	Lolo: Miss it? I've been singing since breakfast.
+-	Me: You'll stop. One day you'll just hum.
+-	Lolo: Then you'll have to sing louder, won't you?
+-- Maybe later.
+-	Lolo: Later, later. Later is a very busy day, apo.
++	Lolo: Ha! Finally. You take the low part.
++	Me: What's the low part?
++	Lolo: Nobody knows. Just sing quieter than me.
++- I like listening to you.
++	Lolo: Then you have very bad taste. Sit, sit.
++- Later, Lo.
++	Lolo: Later, later. You're always saving things for later.
+ => END
+ 
+ ~ kids
+-Me: Ate and Bunso, chasing each other around.
+-Me: Bunso couldn't even run in a straight line yet.
+-Me: When was the last time we played tag? I didn't know it was the last.
+-Ate: Don't just stand there. You're the taya!
++Ate: Finally! You're the taya. You can't just stand there.
++Bunso: Taya! Taya!
++Me: Bunso's still so small. Keeps tripping on those slippers.
+ - Chase them.
+-	Ate: Aaah! No fair, you've got long steps today!
+-	Bunso: Again! Again!
++	Ate: No fair, you didn't even count!
++	Bunso: Again! Do it again!
+ - Hug them both.
+-	Ate: Eww! What's wrong with you?
+-	Bunso: Me too! Tighter!
+-	Me: I'm not letting go first.
+-- I'm too tired to play.
+-	Ate: You sound like a grown-up. Gross.
+-	Me: ...Yeah. I really do.
++	Ate: Yuck. What's wrong with you? Are you sick?
++	Bunso: Me too!
++	Me: Just stay still for a second. Please.
++- I'm tired.
++	Ate: You sound like Tatay. Gross.
+ => END
+ 
+ ~ parol
+-Me: The parol in the living room. Lolo made that one.
+-Me: Bamboo, Japanese paper, and a single bulb.
+-Me: He said it was so we could find the house, even late at night.
++Me: Lolo's parol. Bamboo, Japanese paper, one bulb.
++Me: He said you make it big so nobody in the family can say they couldn't find the house.
+ => END
+ 
+ ~ spaghetti
+-Me: Sweet spaghetti. Ham. Keso de bola.
+-Me: The whole house smells like Christmas.
+-Me: Just one bite. Nanay won't notice.
+-Nanay: I saw that!
++Me: Sweet spaghetti with the red hotdogs. Just one forkful...
++Nanay: I have eyes at the back of my head!
+ => END
+ 
+ ~ echo
+-Me: No... that was a dream.
++Me: That felt longer than a dream.
+ Me: My hands still smell like garlic.
+-Me: Lo, what did you give me?
+ => END
+ 
+ ~ keso
+-Me: Keso de bola. Lolo peels off the wax like it's gold.
+-Lolo: Slice it thin! That has to last until New Year.
++Me: Keso de bola. Lolo peels the wax like he's opening a present.
++Lolo: Thin slices! That has to survive until New Year.
+ => END
+ 
+ ~ bibingka
+-Me: Bibingka, still warm. It smells like banana leaves.
+-Me: I burned my tongue on it every single year.
++Me: Still warm. I burned my tongue on this every single year and never learned.
+ => END
+ 
+ ~ videoke
+-Me: The videoke. Tatay only ever sang one song.
+-Tatay: One more! I haven't hit a hundred yet.
++Tatay: One more! I was robbed. That was a hundred, not ninety-four.
++Me: Same song. Always the same song.
+ => END
+ 
+ ~ talk_nanay
+-Nanay: Yes? Is my helper hungry already?
++Nanay: Hungry already? Don't even try.
+ - Are you happy, Nay?
+-	Nanay: With this noise? This mess? *laughs* Very.
+-	Me: I never asked her that. Not once.
++	Nanay: With this noise? This mess? Your Tatay singing?
++	Nanay: ...Yes. Very. Don't tell them, they'll get worse.
+ - How do you make it taste like that?
+-	Nanay: Garlic first, then patience. You always skip the patience.
+-	Me: I'm writing that down.
+-- Don't ever leave, okay?
++	Nanay: Garlic first, then you wait. You never wait.
++- You're not going anywhere, right?
+ 	Nanay: Where would I go? The pot's right here.
+-	Me: An airport. You'll go to an airport.
+ => END
+ 
+ ~ leave
+-Me: There it is. Dry again, but warm.
+-Me: If I hold it, this ends.
+-- Go back now.
++Me: That's the mistletoe. If I touch it, I think this is over.
++- Go back.
+ 	do GameState.set_flag("go_back")
+-	Nanay: Anak? Where are you going?
+-	Me: Not far, Nay. I hope.
+-- Not yet. A little longer.
+-	Me: One more minute. No one's counting here.
++	Nanay: Anak? Don't go too far, we're about to eat.
++	Me: ...Save me a plate, Nay.
++- Not yet.
++	Me: Five more minutes.
+ => END
+ 
+-
+ ~ lolo_note
+-Lolo (note): (a note in shaky handwriting)
+-Lolo (note): Apo, the pot is never really about the food. It's so everyone stays in one room.
++Lolo (note): Apo, the pot was never about the food. It's just the only thing that keeps all of you in one room.
+ => END
+diff --git a/data/dialogue/level_2.dialogue b/data/dialogue/level_2.dialogue
+index d5325b8..e3af67d 100644
+--- a/data/dialogue/level_2.dialogue
++++ b/data/dialogue/level_2.dialogue
+@@ -1,150 +1,152 @@
+ ~ start
+-Me: It worked again.
+-Me: The tree's smaller. This was the year money was tight.
+-Lolo: *cough* I'm still the loudest one in here!
+-Me: That cough. This is where it started.
+-Tatay: Anak, help me with the gifts. Just a few this year, okay?
+-Me: Lolo's thinner. Did I really not notice?
+-Tatay: Hey. You with me?
++Me: It worked again. The tree's smaller this time.
++Me: This was the year money got tight.
++Lolo: *cough* *cough* Don't look at me, I'm still the loudest one here.
++Me: That cough. I thought it was just a cold.
++Tatay: Anak, give me a hand with these. We're keeping it simple this year.
++Tatay: Hoy. Are you listening?
+ - What do you need, Tay?
+-	Tatay: Just your hands. And your patience. I wrap like a crocodile.
+-- Why so few gifts, Tay?
+-	Tatay: ...Work cut my hours, anak. Don't tell your sister.
+-	Me: He told me this before. I rolled my eyes.
+-- You look tired, Tay.
+-	Tatay: Me? Never. *yawns* Maybe a little.
+-Nanay: Walk around if you want. The wrapping paper isn't going anywhere.
++	Tatay: Your fingers. Mine keep sticking to the tape.
++- Why so few gifts?
++	Tatay: They cut my hours at work. It's fine. Don't bring it up with your sister.
++- You look tired.
++	Tatay: Me? This is just my face now.
++Nanay: Go look around if you want. The wrapper's not running away.
+ => END
+ 
+ ~ finish
+-Me: There's no gift from Tatay to himself.
+-Tatay: Sorry, anak. Next time it'll be bigger.
+-- This is more than enough, Tay.
++Tatay: There. Not pretty, but it's closed.
++Tatay: Sorry it's not much this year, anak.
++- It's more than enough, Tay.
+ 	do GameState.set_flag("thanked_tatay")
+-	Tatay: ...Thank you, anak.
+-	Me: I'd never seen him smile like that before.
+-- I hope so, Tay.
+-	Tatay: It will. I promise.
+-	Me: I said the same thing once.
+-Lolo: Apo. Do you know why there's mistletoe by the door?
+-Lolo: So you'll stop and look back before you leave.
+-Tatay: Not bad. You're better at this than me.
+-- You taught me.
+-	Tatay: Did I? Then I'm a genius.
+-	Me: He laughs exactly like Bunso does now.
+-- Next year I'll buy yours.
++	Tatay: ...Yeah? Okay. Good.
++	Me: He turned away fast. Pretended he was looking for the scissors.
++- Next year, then.
++	Tatay: Next year. Bigger ones. You'll see.
++Nanay: Did you call that agency back?
++Tatay: Later. Not in front of the kids.
++Nanay: They're going to find out. If one of us goes abroad, or both...
++Tatay: Not tonight. Please.
++Me: Abroad. So it started this early.
++Lolo: Apo, you know why there's mistletoe by the door?
++Lolo: So whoever's leaving stops and looks back first.
++Tatay: You're better at this than me, you know.
++- I learned from you.
++	Tatay: Then I'm a genius. Tell your mother.
++- Next year I'm buying yours.
+ 	do GameState.set_flag("promised_gift")
+ 	Tatay: With what money?
+-	Me: Money I'll earn. And then forget to send.
+-	Tatay: A pair of socks. That's all I'm asking.
++	Me: I'll have some.
++	Tatay: Socks, then. I'm not asking for a car.
++=> END
++
++~ ask
++Tatay: Where did the tape go? I had it a second ago.
++Tatay: Check the bedroom by the sala. Your Lolo probably used it on his slippers again.
++=> END
++
++~ waiting
++Tatay: No tape yet? I'm holding this corner with my chin.
++=> END
++
++~ found
++Tatay: You found it! Where... on the slippers, wasn't it?
++Tatay: Don't answer. I don't want to know. Come, sit.
+ => END
+ 
+ ~ piggybank
+-Me: The family piggy bank. It's so light.
+-Me: I dropped one peso in and felt so proud of myself.
+-Me: Now I know how far from enough it was.
++Me: The family piggy bank. It barely rattles.
++Me: I dropped in one peso and felt like I saved the whole family.
+ => END
+ 
+ ~ medicine
+-Me: Lolo's medicine. Three kinds now.
+-Me: Nanay wrote down the times. Some are crossed out.
+-Me: Maybe we couldn't afford them.
+-Me: He still kept laughing, though.
++Me: Three bottles now. Nanay wrote the times on tape.
++Me: Some are crossed out. I don't think he skipped them by choice.
+ => END
+ 
+ ~ calendar
+-Me: Payday is circled. Still three days away.
+-Me: Christmas would be over by then.
+-Me: So that's why all we had was pancit.
++Me: Payday's circled. It's after Christmas.
++Me: That's why it was only pancit.
+ => END
+ 
+ ~ bills
+-Me: The electric bill. Stamped in red.
+-Me: So that's why Nanay switched the tree lights off before bed.
+-Me: I thought she just didn't want them to break.
++Me: The electric bill, stamped in red.
++Me: Under it there's a flyer. "Caregivers and factory workers. Apply now, work abroad."
++Me: Someone folded it, opened it, folded it again.
+ => END
+ 
+ ~ handmade
+ Me: Gifts wrapped in old calendar pages.
+-Me: Nanay sewed them herself. She'd been up every night.
+-Me: I wonder where mine went. I wish I'd kept it.
++Me: Nanay sewed these at night. I thought she just couldn't sleep.
+ => END
+ 
+ ~ lolo_blanket
+-Lolo: Don't look at me like that. I'm still strong!
+-Me: I know, Lo. You're just cold.
+-Lolo: That's right, just cold. That's our secret, okay?
+-Me: I kept the secret. I wish I hadn't.
+-Lolo: While you're here. Tell me something. What do you want to be?
+-- Someone who makes you proud.
+-	Lolo: Too late. You did that by being born. Pick another.
++Lolo: Don't give me that face. I'm only cold.
++Lolo: While you're here. What do you want to be when you're big?
++- Someone you're proud of.
++	Lolo: Too late, that's done already. Pick another one.
+ - I don't know yet.
+-	Lolo: Good. Then you've still got time.
+-	Me: I still don't know, Lo.
+-- I want you to see a doctor.
++	Lolo: Good. Means you still have time.
++	Me: I still don't, Lo.
++- Someone who takes you to a doctor.
+ 	do GameState.set_flag("told_lolo_doctor")
+ 	Lolo: ...Aren't you sharp today.
+-	Lolo: After Christmas. I promise.
+-	Me: He never went. But he looked glad I asked.
++	Lolo: After Christmas. When there's money. Don't tell your Nanay I coughed.
+ => END
+ 
+ ~ radio
+-Me: Christmas on the radio. Broken antenna and all, it still sings.
+-Me: Tatay sings along, very quietly. Like he doesn't want anyone to hear.
++Me: The antenna's held up with a fork. Still works.
++Me: Tatay's humming along, quiet, like he doesn't want anyone to catch him.
+ => END
+ 
+ ~ echo
+-Me: Look back.
+-Me: I want to see more. One more time, Lo.
++Me: He said look back.
++Me: Show me the next one, Lo. Even if I already know.
+ => END
+ 
+ ~ ricecooker
+-Me: Nanay said plain rice can still be a feast.
+-Me: I thought she was joking.
++Me: Nanay said plain rice can still be a feast. She said it very cheerfully.
+ => END
+ 
+ ~ banig
+-Me: I slept on a mat in here when Lolo was sick.
+-Me: So I'd hear him if he called.
++Me: I used to sleep on this mat, next to Lolo. In case he called at night.
+ => END
+ 
+ ~ talk_nanay
+-Nanay: Are you hungry? There's rice.
+-- I'm sorry I complained about the food.
+-	Nanay: You haven't complained yet.
+-	Me: I will. In about an hour.
+-- Let me help with something.
+-	Nanay: Who are you, and what did you do with my child?
++Nanay: Hungry? There's rice.
++- Are you really going abroad?
++	Nanay: ...Who told you that? Your ears are too big.
++	Nanay: We're only asking around, anak. Asking is free.
++- Let me help.
++	Nanay: Who are you and what did you do with my child?
+ - Are we going to be okay?
+-	Nanay: We're eating, we're together. That's okay, anak.
+-=> END
+-
+-~ leave
+-Me: The mistletoe. In the kitchen, of all places.
+-Lolo: *from the sala* Don't forget to look back!
+-- Go back now.
+-	do GameState.set_flag("go_back")
+-	Me: I'm looking, Lo. I'm looking.
+-- Stay a while.
+-	Me: The tree's small. I want to remember it anyway.
++	Nanay: We're eating and we're together. That's okay for tonight.
++	Me: For tonight.
+ => END
+ 
+ ~ talk_tatay
+-Tatay: What's up, anak? Want to swap jobs? You wrap, I'll watch.
++Tatay: Want to swap? You wrap, I'll supervise.
+ - What do you want for Christmas, Tay?
+ 	Tatay: Me? Nobody's asked me that in a while.
+-	Tatay: ...Honestly? All of you in one room next year.
+-	Me: And then he spent ten of them on a video call.
+-- Are you working abroad too someday?
+-	Tatay: Who told you that? ...Maybe. If your Nanay needs me to.
+-	Me: He already knew. He was already scared.
+-- Thanks for the gifts, Tay.
++	Tatay: ...All of you in one room next year. And the year after.
++- What's with the agency, Tay?
++	Tatay: You heard that, huh.
++	Tatay: Your Nanay and I are just looking. Somebody has to pay for your school, and your Lolo's medicine.
++	Tatay: Looking isn't leaving, okay?
++- Thanks for the gifts.
+ 	Tatay: You haven't even opened yours.
+-	Me: I don't need to. I know what it cost.
++	Me: I don't have to.
+ => END
+ 
++~ leave
++Lolo: *from the sala* Don't forget to look back!
++- Go back.
++	do GameState.set_flag("go_back")
++	Me: I'm looking, Lo.
++- Stay a while.
++	Me: The tree's tiny. I want to remember it anyway.
++=> END
+ 
+ ~ lolo_note
+-Lolo (note): (a note in shaky handwriting)
+-Lolo (note): If there's no money for gifts, give them your time. They'll remember that longer.
++Lolo (note): No money for gifts? Then give them your time. Nobody remembers what was in the box.
+ => END
+diff --git a/data/dialogue/level_3.dialogue b/data/dialogue/level_3.dialogue
+index c90990d..2cf2ce3 100644
+--- a/data/dialogue/level_3.dialogue
++++ b/data/dialogue/level_3.dialogue
+@@ -1,155 +1,148 @@
+ ~ start
+-Me: No. Not this night.
+-Me: Take me back.
+-Nanay: Anak? Help me with my suitcase. My flight's early.
+-Me: ...
+-Me: Last time, I locked myself in my room.
+-Me: My chest hurts. I know exactly what happens tonight.
+-Nanay: Anak? You look pale.
+-- Please don't go.
+-	Nanay: ...Who will pay for school, hm? Don't make this harder.
+-	Me: I never knew her voice shook like that.
+-- I'm here. I'll help.
++Me: No. Not this one.
++Me: Please, not tonight.
++Nanay: Anak, help me close this suitcase. Our flight's early.
++Me: "Our." Both of them.
++Me: The first time, I stayed in my room until I heard the van.
++Nanay: Anak? Say something.
++- Do you both have to go?
++	Nanay: ...If one of us stays, it's not enough for school and the medicine. We counted. Many times.
++- Okay. I'll help you pack.
+ 	do GameState.set_flag("helped_nanay")
+-	Nanay: You will? I thought you'd hide in your room.
+-	Me: I did. Last time.
+-- Say nothing.
+-	Nanay: Still angry. That's all right.
+-	Me: I'm not. I just can't talk yet.
++	Nanay: You will? I thought you weren't speaking to me.
++- (Say nothing.)
++	Nanay: Still angry. That's fine. Be angry here, where I can see you.
+ => END
+ 
+ ~ finish
+-Nanay: There, all zipped up.
+-Nanay: Are you mad at me?
+-- Yes. You'll be gone so long.
++Nanay: There. It closed. I don't know how, but it closed.
++Nanay: You're mad at us, aren't you?
++- Yes. You're leaving us here.
+ 	do GameState.set_flag("told_nanay_truth")
+-	Nanay: I know. You're allowed to be mad. Just wait for me.
++	Nanay: I know. You're allowed. Just don't stay mad so long that you forget to answer.
+ - No.
+-	Nanay: You're a terrible liar, anak.
++	Nanay: You're a terrible liar.
+ - (Hug her.)
+-	Nanay: Go ahead. Let's just stay like this a while.
+-Nanay: I'm leaving, but I'm coming back. I promise.
+-Lolo: Apo... the parol. I don't think I can hang it anymore.
+-Lolo: It's up to you...
+-Nanay: Here. Keep this receipt... no, this. My old scarf.
+-- I'll keep it forever.
++	Nanay: ...Okay. Okay. One minute. If I cry now I won't get on that plane.
++Nanay: It's two years. We'll come home.
++Me: Two years. Then two more. Then I stopped asking.
++Lolo: Apo... that parol. My arms can't lift it anymore.
++Lolo: Next one's yours.
++Nanay: Here. My old scarf. It's too hot to wear where we're going. That's a lie, just take it.
++- I'll keep it.
+ 	do GameState.set_flag("kept_scarf")
+-	Nanay: Just until I'm back.
++	Nanay: Just until we're back.
+ 	Me: It's still in my drawer.
+-- Take it with you, it's cold there.
+-	Nanay: Look at you, worrying about me.
+-	Nanay: Who taught you to be a parent?
++- Take it. It's cold there.
++	Nanay: Listen to you. Who taught you to be the parent?
++=> END
++
++~ ask
++Nanay: My phone. I think I left it in the back bedroom.
++Nanay: Can you get it, anak? It has all your pictures. I'm not leaving without them.
++=> END
++
++~ waiting
++Nanay: The phone, anak. Back bedroom. Quickly, before your Tatay asks me for the third time.
++=> END
++
++~ found
++Nanay: There it is. Thank you.
++Nanay: I'll call you on this every Sunday. You'd better pick up.
+ => END
+ 
+ ~ photo
+-Me: A photo of all of us. Back when no one was missing.
+-Me: I'm frowning. I didn't want my picture taken.
+-Me: Turns out this was the only one like it.
++Me: The last one with all of us in it. I wouldn't smile.
+ => END
+ 
+ ~ lolo_room
+-Me: He's just sitting on the edge of the bed, still out of breath.
+-Me: He doesn't sing anymore. He only hums.
+-Me: I should've come in here more.
+-Lolo: Is that you, apo? Sit. My legs won't.
+-- I'll take care of you while she's away.
++Lolo: Is that you, apo? Sit. I'd stand, but my legs are on strike.
++Me: He used to fill the whole house. Now he barely fills the bed.
++- I'll take care of you while they're away.
+ 	do GameState.set_flag("cared_for_lolo")
+-	Lolo: Then you'd better learn which pills are the white ones.
+-	Me: I did learn. Too slowly.
+-- Aren't you sad she's leaving?
+-	Lolo: Sad? Of course. But doors open both ways.
+-- Hum something for me.
+-	Lolo: Hm, hm-hm... that's all the breath I've got.
+-	Me: It's enough. It's more than enough.
++	Lolo: Then learn which pills are the white ones. There are two white ones. Good luck.
++- Aren't you sad they're leaving?
++	Lolo: Of course. He's my son. But I can't feed him anymore. He has to feed you.
++- Sing something for me.
++	Lolo: Hm... hm-hm... that's all the breath I have tonight.
++	Me: That's enough, Lo.
+ => END
+ 
+ ~ luggage
+-Me: That suitcase is huge.
+-Me: The house feels so small without Nanay.
+-Me: I wanted to hide her shoes so she couldn't go.
++Me: Two suitcases by the door. The house already sounds bigger.
++Me: I wanted to hide Nanay's shoes.
+ => END
+ 
+ ~ passport
+-Me: A passport and a contract. Two years.
+-Me: Two, they said. How many has it been now?
+-Me: I stopped counting.
++Me: Two passports, two contracts. "Twenty-four months."
+ => END
+ 
+ ~ bunso
+-Me: Bunso's clinging tight to Nanay's leg.
+-Me: Won't let go.
+-Me: I wanted to do that too. But I was "too big" for it.
+-Bunso: Tell her to put me in the bag. I'm small!
+-- You're too cute to fit.
+-	Bunso: Then make her stay.
+-	Me: I tried. In my head, I tried so hard.
+-- Come here. Hold my hand instead.
++Me: Bunso's been staring at the same phone screen for an hour.
++Bunso: I'm not crying. The screen's just bright.
++Bunso: You're not leaving too, are you?
++- No. I'm staying right here.
+ 	do GameState.set_flag("held_bunso")
+-	Bunso: ...You won't go too?
+-	Me: ...
+ 	Bunso: Promise?
+-	Me: I'll come back. I promise.
++	Me: Promise.
++	Me: And I did stay. I was the only one who did.
++- I don't know. Maybe someday.
++	Bunso: Wow. At least lie properly.
+ => END
+ 
+ ~ tatay_door
+-Tatay: I'll just be outside, anak.
+-Tatay: I can't watch her carry that suitcase out.
+-Me: Tatay's crying.
+-Me: I'd never seen that before. Or maybe I just never looked.
+-Tatay: Don't tell them you saw this.
++Tatay: I'm just checking if the van's here.
++Me: The van's not due for an hour. His eyes are red.
++Tatay: Don't tell your mother. One of us has to look like we know what we're doing.
+ - It's okay to cry, Tay.
+-	Tatay: Is it? Nobody told me.
+-	Me: Nobody told me either.
+-- Stand beside him quietly.
+-	Tatay: ...Thanks. That's better than talking.
+-- Go inside, she needs you.
+-	Tatay: You're right. One minute. Then I'll be brave.
++	Tatay: If I start, I'll unpack.
++- (Stand beside him.)
++	Tatay: ...Thanks, anak.
++- Do you want to go?
++	Tatay: No.
++	Tatay: But I want you to eat three times a day more than I want to stay.
++	Me: He never said that the first time. I wasn't there to hear it.
+ => END
+ 
+ ~ taxi
+-Me: Honking. The ride's already outside.
+-Me: It's still early. Why is it here already?
+-Me: Not yet, kuya. Just a little longer.
++Me: The van's honking. It's early.
++Me: Not yet, kuya. Drive around the block or something.
+ => END
+ 
+ ~ echo
+-Me: She did come back. I'm the one who stopped coming home.
+-Me: ...One more. I already know which.
++Me: They didn't want to go.
++Me: ...That doesn't make the house less empty. But they didn't want to.
+ => END
+ 
+ ~ balikbayan
+-Me: A box with nothing in it yet.
+-Nanay: I'm going to fill that with chocolate for you, anak.
+-Me: I'd rather have you come home.
++Nanay: When that box arrives, it'll be full of chocolates.
++Me: I didn't want chocolates.
+ => END
+ 
+ ~ videoke_quiet
+-Me: No one's singing. It's already under a cloth.
++Me: Tatay put a cloth over it. Nobody asked him why.
+ => END
+ 
+ ~ talk_nanay
+-Nanay: Ask me anything. I've got until the taxi.
+-- Will you miss me?
+-	Nanay: Every meal. Every morning. Every stupid commercial with a child in it.
+-	Me: She never said that the first time. Did I ever ask?
++Nanay: Ask me anything. I have until the van.
++- Will you miss us?
++	Nanay: Every meal. Every morning. Every time I see somebody else's kid.
+ - What if you forget us?
+-	Nanay: Then why is half my suitcase your photos?
+-- Eat before you go.
+-	Nanay: *laughs* Now you're stealing my lines.
++	Nanay: Then why is half my suitcase your pictures?
++- Have you eaten?
++	Nanay: Ha. Now you're stealing my lines.
+ => END
+ 
+ ~ leave
+-Me: Here. In the hallway. Where I used to hide and listen.
+-- Go back now.
++Me: This is where I was supposed to say goodbye.
++- Say it, then go back.
+ 	do GameState.set_flag("go_back")
+-	Nanay: Anak! Text me, okay? Always reply.
+-	Me: ...I will, Nay. This time I will.
+-- Stay until the taxi leaves.
+-	Me: I missed this goodbye once. Not yet.
++	Nanay: Text us, okay? Even just "I ate."
++	Me: Bye, Nay. Bye, Tay. Take care.
++- Stay until the van leaves.
++	Me: I missed this once. Not yet.
+ => END
+ 
+-
+ ~ lolo_note
+-Lolo (note): (a note in shaky handwriting)
+-Lolo (note): When someone has to leave, don't count the days. Keep their place at the table.
++Lolo (note): When somebody has to leave, don't count the days. Just keep their chair where it is.
+ => END
+diff --git a/data/dialogue/level_4.dialogue b/data/dialogue/level_4.dialogue
+index 0aeddf9..077c1f0 100644
+--- a/data/dialogue/level_4.dialogue
++++ b/data/dialogue/level_4.dialogue
+@@ -1,133 +1,125 @@
+ ~ start
+-Me: No coughing. No singing.
+-Ate: No parol this year, right?
+-Ate: Tatay's joining Nanay abroad soon.
+-Me: Back then, I just nodded.
+-- I'll hang it.
++Me: It's quiet. No coughing. No singing.
++Me: Oh. This one.
++Ate: We're not putting up the parol this year, are we?
++Ate: I start work in Cebu in January. Bunso's leaving for college. It's a lot of trouble for one night.
++Me: Last time I just shrugged.
++- I'll put it up.
+ 	do GameState.set_flag("spoke_up")
+-	Ate: ...You know how?
++	Ate: You? Do you even know how?
+ 	Me: I watched him every year.
+-- (Stand up and get the parol.)
+-	Ate: Hey. Where are you going?
+-Me: No. Not this one. I'm not ready for this one.
+-Ate: You've been standing by the door for ten minutes.
+-- I keep waiting for him to walk in.
+-	Ate: Me too. I made his coffee by mistake.
+-- I'm fine.
+-	Ate: Liar. Your ears turn red when you lie.
+-- Why is everyone so quiet?
+-	Ate: Because he was the loud one. Who's going to be loud now?
+-Me: Someone has to be. Maybe not today.
++- (Go get the parol.)
++	Ate: Hey. I was talking to you.
++- Do you really have to go?
++	Ate: Somebody has to start earning. Nanay and Tatay can't do it forever.
++	Ate: ...And I can't stay in this house and keep hearing him. I'm sorry.
+ => END
+ 
+ ~ finish
+-Me: The wires are tangled. Like always.
+-Me: Come on. Light up...
+-Me: ...
+-Ate: It's beautiful. It's like he's still here.
+-Me: I've got it now, Lo.
+-Ate: Hey... did he ever tell you why he made it so big?
+-- So we could find home.
+-	Ate: ...Yeah. So nobody gets lost.
+-	Me: I got lost anyway, Lo. But I saw the light.
+-- Because he loved showing off.
+-	Ate: *laughs* He really did.
+-	Me: First laugh in the house all week.
+-Bunso: Is Lolo watching it?
+-- He is.
++Me: The wires are tangled. He always said that was how you know it's real Christmas.
++Me: Come on... light up.
++Ate: ...Oh.
++Ate: Okay. That's not fair. It looks exactly like when he did it.
++Ate: Did he ever tell you why he made it so big?
++- So we could find the house.
++	Ate: ...Yeah. Wherever we end up, I guess.
++- Because he was a show-off.
++	Ate: *laughs* He really was.
++	Me: First time anyone laughed all week.
++Bunso: Do you think Lolo can see it?
++- I think so.
+ 	do GameState.set_flag("told_bunso")
+-	Bunso: Then I'll wave.
++	Bunso: Then he can see I'm not crying.
++	Bunso: Much.
+ - I don't know. I hope so.
+-	Bunso: I'll wave just in case.
++	Bunso: Yeah. Me too.
++=> END
++
++~ ask
++Bunso: Can you get my bear? It's in the room by the sala.
++Bunso: Don't laugh. I'm packing it. My roommate doesn't need to know.
++=> END
++
++~ waiting
++Bunso: Bear's still in the room. I'd get it, but then I'd have to stop pretending I'm packing.
++=> END
++
++~ found
++Bunso: You found him.
++Bunso: Lolo sewed that ear back on. Badly.
++Bunso: ...Actually, can he stay here? So at least one of us is keeping you company.
+ => END
+ 
+ ~ chair
+-Me: Lolo's chair by the door.
+-Me: No one moves it. No one sits in it.
+-Me: The cushion's still sunken. In his shape.
++Me: His chair, by the door. Nobody's moved it. Nobody's sat in it.
+ => END
+ 
+ ~ photo
+-Me: That smile in his picture.
+-Me: He smiled like that last Christmas, even when it hurt.
+-Me: No fair, Lo. You never told us that was the last one.
++Me: He smiled like this last Christmas, even when it hurt to breathe.
++Me: You didn't say it was the last one, Lo.
+ => END
+ 
+ ~ siblings
+-Me: My siblings are so quiet.
+-Me: Bunso keeps asking when Lolo's going to wake up.
+-Me: No one wants to answer. Neither do I.
+-Bunso: When you're old, will you sleep a long time too?
+-- Not for a very, very long time.
+-	Bunso: Good. You can teach me his song.
+-	Me: I never did. It's not too late.
+-- Hold them close.
+-	Ate: ...Don't. I'll start again.
+-	Ate: Okay. Just a bit.
+-- Tell them a story about Lolo.
+-	Me: Did you know he once sang through a brownout?
++Ate: I sent them a photo of the table. Nanay just replied with a crying face.
++Bunso: You're gonna be okay here by yourself, right?
++- Yeah. I'll be fine.
++	Ate: Liar. Your ears turn red.
++- Honestly? No.
++	Ate: ...Then say that more. We can't hear it if you don't.
++- Tell us about Lolo instead.
++	Me: Remember when he sang through a whole brownout?
+ 	Ate: And a typhoon.
+-	Bunso: And a funeral that wasn't even ours!
++	Bunso: And a wake that wasn't even ours.
+ Ate: Promise me something?
+-- Anything.
++- Okay.
+ 	do GameState.set_flag("promised_ate")
+-	Ate: Come home every Christmas. Even when you're busy.
+-	Me: ...I broke that one.
+-- Depends.
++	Ate: Christmas Eve, we eat together. Even if it's just on video. Even if we're busy.
++- Depends what it is.
+ 	Ate: Just answer your messages. That's all.
+ => END
+ 
+ ~ phone_nanay
+-Me: Nanay's only here on video call. She couldn't come home.
+-Me: Her eyes are puffy. She says it's just the signal.
+-Me: We can't hug her. She can't hug us either.
++Me: Nanay and Tatay, squeezed into one small screen.
++Me: They couldn't get leave. Not even for the funeral.
++Me: Nanay keeps saying the signal's bad. Her eyes say it isn't.
+ => END
+ 
+ ~ food
+-Me: The food's all laid out. It's gone cold.
+-Me: No one's touched a spoon.
+-Me: "Everyone at the table," Nanay always said. When was that last true?
++Me: The food's gone cold. Everyone's waiting for someone else to start.
+ => END
+ 
+ ~ candle
+-Me: A candle beside his photo.
+-Me: I watched it until it burned all the way down.
+-Me: I didn't want it going out with no one looking.
++Me: A candle by his photo. I stayed until it burned out.
+ => END
+ 
+ ~ drawer
+-Me: Lolo's drawer. I can't open it yet.
+-Me: His glasses are probably in there. His dentures. His receipts.
+-Me: And maybe that mistletoe.
++Me: His drawer. Glasses, receipts, probably that mistletoe.
++Me: I can't open it yet.
+ => END
+ 
+ ~ echo
+ Me: So I was the last one to hang it.
+-Me: It's not too late. Right, Lo?
++Me: ...And then they all left, and I stopped.
+ => END
+ 
+ ~ banig_lolo
+-Me: His mat's still rolled out. No one wants to fold it.
++Me: His mat's still rolled out. Nobody wants to be the one to fold it.
+ => END
+ 
+ ~ keso_lolo
+-Me: Tatay still bought keso de bola.
+-Me: No one knows how to slice it thin.
++Me: Tatay sent money just for keso de bola.
++Me: Nobody here knows how to slice it thin.
+ => END
+ 
+-
+ ~ leave
+-Me: Lolo's mistletoe. Right where he'd see the whole table.
+-Me: This is the last one, isn't it?
+-- Go back. I know what to do now.
++Me: Right where he could see the whole table.
++- Go back.
+ 	do GameState.set_flag("go_back")
+-	Me: Goodbye, Lo. Properly, this time.
+-- One more look first.
+-	Me: His chair. His cup. Let me keep all of it.
++	Me: Bye, Lo. Properly, this time.
++- One more look.
++	Me: Ate's boxes. Bunso's bag. I want to see their faces a bit longer.
+ => END
+ 
+-
+ ~ lolo_note
+-Lolo (note): (a note in shaky handwriting)
+-Lolo (note): By the time you read this, my chair is empty. Sit with each other anyway.
++Lolo (note): By now my chair is empty, and maybe a few others. They didn't go to get away from you, apo.
+ => END
+diff --git a/data/dialogue/opening.dialogue b/data/dialogue/opening.dialogue
+index dd0bdb4..3003c2a 100644
+--- a/data/dialogue/opening.dialogue
++++ b/data/dialogue/opening.dialogue
+@@ -1,174 +1,167 @@
+-~ start
+-Me: ...
+-Me: The fan's still on. I left it running all day again.
+-Me: What a waste of power. Oh well. No one's here to scold me.
+-Me: What's the date, anyway? The twenty-fourth.
+-Me: It's already the twenty-fourth.
+-Me: Feels like it was October yesterday.
+-Phone: "Are you coming home?"
+-Me: There it is again.
+-Me: What do I even say? That I'm tired? That I've got too much work?
+-Me: I don't even have work tomorrow.
+-Me: Later. I'll answer it later.
+-Me: I said that last year too.
+-Me: Maybe I should turn on a light... nah. I know this house by heart.
++~ wake
++Me: ...Mm. Did I fall asleep again?
++Me: The fan's still on. I must have left it running the whole day.
++Me: What a waste of power. Oh well, it's not like anyone's here to scold me.
++Me: Eleven o'clock... at night. So it's still the twenty-fourth. Christmas Eve.
++Me: I swear it was October just yesterday.
++Phone: "Merry Christmas, son!"
++Me: ...There it is again.
++Me: It's been so long since I've seen any of them. I don't even know what I'd say anymore.
++Me: Christmas doesn't really feel like Christmas when they're not here.
++Me: I should eat something. I can't remember if I had lunch.
+ => END
+ 
+-~ mistletoe
+-Me: Mistletoe. All dried up.
+-Me: You hang this here, by the door.
+-Me: I'm not sad. Just tired.
+-Me: ...Fine. Just for tonight.
++~ note
++Me: Wait, that's Lolo's handwriting. That wasn't here before... was it?
++Lolo (note): "Hold on to it when you're sad, apo."
++Me: Hold on to what, Lo?
+ => END
+ 
+ ~ clock
+-Me: Time crawls when you've got nothing to do.
+-Me: But the year flew by.
++Me: Almost midnight already. I slept through the whole afternoon.
++Me: That's the whole year, actually. It went by so fast, and I don't think I did anything with it.
+ Me: Where was I all year?
+ => END
+ 
+ ~ fan
+-Me: The fan's still spinning. In December.
+-Me: It's not even hot. I just can't stand it too quiet.
++Me: An electric fan in December. Nanay would laugh at me.
++Me: It's not even that hot. I just can't stand how quiet it gets when it's off.
+ => END
+ 
+ ~ fridge
+-Me: Water and half an egg.
+-Me: When did I last eat a proper meal?
+-Me: No paycheck yet. No job anymore, either.
++Me: Water and half an egg. And the egg's gone bad.
++Me: When was the last time I had a real meal?
++Me: Right... no job, and the last pay still hasn't come in. So it's not like I can fill this up.
++=> END
++
++~ mistletoe
++Me: Is that... mistletoe? Where did this come from?
++Me: It definitely wasn't here earlier. And I'm the only one living here, so unless it's a ghost...
++Me: Maybe I'm just really tired.
++Me: Or is this what Lolo meant? Is this what you wanted me to hold on to, Lo?
+ => END
+ 
+ ~ table
+-Me: Six chairs. I only use one.
+-Me: This one's Nanay's, by the kitchen. She was always getting up.
+-Me: And this one's Lolo's, at the end. So he could see all of us, he said.
++Me: I should put the extra chairs away. It's only ever me.
++Me: ...But that one's Nanay's, by the kitchen. She never sat in it for more than a minute.
++Me: And Lolo's at the end, so he could see everybody.
++Me: Fine. They can stay.
+ => END
+ 
+ ~ box
+-Me: Decorations. Still boxed up.
+-Me: I said I'd take them out in November.
+-Me: Who would I even hang them for?
++Me: The decorations. Still in the box.
++Me: I told myself I'd put them up in November. Then the first week of December.
++Me: I don't know... who would I even be putting them up for?
+ => END
+ 
+ ~ photos
+-Me: Photos. I don't look at them anymore.
+-Me: It's easier not to.
+-Me: If I look, I'll start counting who's missing.
++Me: I don't really look at these anymore.
++Me: Because once I do, I start counting who's not here.
+ => END
+ 
+ ~ window
+-Me: Lolo used to hang the parol here. The nail's still there.
+-Me: Someone's singing next door. Videoke, probably.
+-Me: How many Christmases has it been just the nail?
++Me: This is where Lolo's parol goes. The nail's still there.
++Me: I hung it once, when it became my job. Then everyone left, and what's the point?
++Me: Next door's already on the videoke.
+ => END
+ 
+ ~ door
+-Me: It'll be Christmas at midnight.
+-Me: No one's going to knock.
+-Me: So why do I keep looking?
++Me: It's going to be Christmas in less than an hour.
++Me: Nobody's going to knock. I know that.
++Me: So why do I keep looking over here?
+ => END
+ 
+ ~ lolo_room
+ Me: Lolo's room.
+-Me: I still clean it sometimes. I just don't move his things.
+-Me: Like he might come back looking for his glasses.
++Me: I still dust it once in a while. I just never move anything.
++Me: It's silly, but it feels like he might come back looking for his glasses.
+ => END
+ 
+ ~ tree
+-Me: The tree. I can't remember the last time it lit up.
+-Me: I used to put the star on. Tatay would lift me up.
++Me: The tree. I honestly can't remember the last time its lights were on.
++Me: I used to be the one who put the star on top. Tatay had to lift me up so I could reach.
+ => END
+ 
+ ~ tv
+-Me: The TV's off. It never used to shut up at Christmas.
+-Me: Same shows every year. We still watched them.
++Me: The TV's off. At Christmas, this thing never used to shut up.
++Me: Same specials every single year, and we still watched every one.
+ => END
+ 
+ ~ cookies
+-Me: Milk and biscuits. I set them out from habit.
+-Me: I'm the one who eats them anyway.
++Me: Milk and biscuits. I set them out without even thinking about it.
++Me: Well, we all know who's going to end up eating them.
+ => END
+ 
+ ~ teddy
+-Me: This was Bunso's. Couldn't sleep without it.
+-Me: Now Bunso has a kid.
+-Me: I haven't even met the baby in person.
++Me: Bunso's bear. "College students don't bring bears," Bunso said, and left it here.
++Me: Pretty sure it was so I'd have company. It didn't work. Mostly.
+ => END
+ 
+ ~ box_now
+-Me: Nanay's balikbayan box. I still haven't opened it.
++Me: A balikbayan box from Nanay and Tatay. I haven't opened it.
++Me: They keep sending things. I keep wanting people.
+ => END
+ 
+ ~ videoke_now
+-Me: Tatay's videoke. I wonder when anyone will switch it on again.
+-=> END
+-
+-~ wake
+-Me: ...I dozed off again.
+-Me: Eleven o'clock. Still the twenty-fourth.
+-Me: I don't think I've been outside in three days.
+-Me: Another text. Later.
+-=> END
+-
+-~ note
+-Me: That's Lolo's handwriting.
+-Lolo (note): "Hold on to it when you're sad."
+-Me: Hold on to what, Lo?
++Me: Tatay's videoke. I wonder if anyone's ever going to switch this thing on again.
+ => END
+ 
+ ~ first_touch
+-Me: Wait. It's warm.
+-Me: Why is a dried leaf warm?
+-Me: Wait, wait, wait...
++Me: Wait... is it glowing?
++Me: Okay, why is it glowing?
++Me: It's warm. It's a dead leaf, why is it warm?
++Me: Wait, wait, what's happening...
++Me: Huh... HUH?
+ => END
+ 
+ ~ back_1
+-Me: ...I'm back. Same dust. Same fan.
++Me: ...I'm back. Same fan. Same dust.
+ Me: My hands still smell like garlic.
+-- That was real. I know it.
+-	Me: I'm not crazy. Or if I am, let me stay crazy tonight.
+-- It was just a dream.
+-	Me: Dreams don't leave onion under your nails.
+-- I want to go again.
+-	Me: She was right there. She was RIGHT there.
+-Me: The light stayed on. Lolo's light.
++- That was real.
++	Me: I'm not crazy. And if I am, let me be crazy just for tonight.
++- It had to be a dream.
++	Me: Since when do dreams leave onion under your fingernails?
++- I want to go back.
++	Me: Everybody was right there. Nobody had anywhere else to be.
++Me: The light's still on. Lolo's light.
+ => END
+ 
+ ~ back_2
+-Me: Tatay sold his watch that year. I only found out later.
+-Me: And I complained about the gift.
+-- I should message him.
++Me: They were already asking agencies. While wrapping our gifts.
++Me: And I sat there complaining about mine.
++- I should message Tatay.
+ 	do GameState.set_flag("thought_of_tatay")
+-	Me: What would I even say? "Thanks for the socks"?
+-	Me: ...Actually, that might be enough.
+-- It's too late at night over there.
+-	Me: It isn't. I'm just scared.
++	Me: And say what? "Thanks for the socks"?
++	Me: ...Honestly, he'd probably be happy with just that.
++- They still left.
++	Me: They did. I don't have to be fine with it.
+ - I was only a kid.
+-	Me: I was. I'm not anymore.
++	Me: I was. I didn't know what anything cost.
+ => END
+ 
+ ~ back_3
+-Me: She waved from the car. I didn't wave back.
+-Me: I've been not waving back for years.
+-- Scroll up through her messages.
+-	Me: "Have you eaten?" "Have you eaten?" "Are you there?"
+-	Me: Oh, Nay.
++Me: They waved from the van. I didn't wave back.
++Me: I wanted them to see that and stay.
++- Scroll up through the messages.
++	Me: "Have you eaten?" "Anak, have you eaten?" "Are you there?"
++	Me: Years of it. She never stopped asking.
+ - Put the phone face down.
+ 	Me: Not yet. If I read them now, I'll fall apart.
+-- Say sorry out loud.
+-	Me: Sorry, Nay.
+-	Me: The room doesn't answer. She would.
++- Be angry.
++	Me: You left. You all left.
++	Me: ...And I'd give anything to have you come back through that door.
+ => END
+ 
+ ~ back_4
+ Me: ...
+-Me: I'm crying in the dark like an idiot.
++Me: Look at me. Crying in the dark like an idiot.
+ - Let it out.
+-	Me: Ten years of it. It's a lot of water.
+-- Wipe your face. There's work to do.
+-	Me: Lolo would say a parol doesn't hang itself.
++	Me: I've been holding this in since that van. Might as well.
++- Wipe your face.
++	Me: A parol doesn't hang itself. That's what you'd say, right, Lo?
+ - Talk to Lolo.
+-	Me: Are you there, Lo? I looked back.
+-	Me: The fan stops for a second. Just one.
+-Me: The phone. I'm done saying later.
++	Me: Are you there, Lo? I looked back, like you said.
++	Me: ...The fan stops for a second. Just one.
++Me: I've been waiting for them to come back. Maybe they've been waiting for me to answer.
++Me: Where's my phone?
+ => END
+diff --git a/levels/flashbacks/level_1.tscn b/levels/flashbacks/level_1.tscn
+index 3bda8cf..6f8b82a 100644
+--- a/levels/flashbacks/level_1.tscn
++++ b/levels/flashbacks/level_1.tscn
+@@ -52,7 +52,7 @@ activity = NodePath("SequenceGame")
+ mistletoe_hint = "by the front door"
+ fog_color = Color(0.55, 0.36, 0.2, 1)
+ fog_density = 0.008
+-time_caption = "Twenty years ago"
++time_caption = "Ten years ago"
+ 
+ [node name="House" parent="." index="3" unique_id=1677042501]
+ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015633583, 0.08601391, 0.12567496)
+diff --git a/levels/flashbacks/level_2.tscn b/levels/flashbacks/level_2.tscn
+index 5a5dc2b..23f1b6b 100644
+--- a/levels/flashbacks/level_2.tscn
++++ b/levels/flashbacks/level_2.tscn
+@@ -48,7 +48,7 @@ size = Vector3(0.2564451, 0.2605253, 0.3798204)
+ activity = NodePath("Game")
+ mistletoe_hint = "in the kitchen"
+ fog_color = Color(0.45, 0.33, 0.25, 1)
+-time_caption = "Fifteen years ago"
++time_caption = "Seven years ago"
+ 
+ [node name="House" parent="." index="3" unique_id=1677042501]
+ light_color = Color(0.8847677, 0.7145957, 0.43766835, 1)
+diff --git a/levels/flashbacks/level_3.tscn b/levels/flashbacks/level_3.tscn
+index c485019..56e8991 100644
+--- a/levels/flashbacks/level_3.tscn
++++ b/levels/flashbacks/level_3.tscn
+@@ -47,7 +47,7 @@ activity = NodePath("Game")
+ mistletoe_hint = "in the hallway"
+ fog_color = Color(0.24, 0.3, 0.42, 1)
+ fog_density = 0.025
+-time_caption = "Ten years ago"
++time_caption = "Four years ago"
+ 
+ [node name="House" parent="." index="3" unique_id=1677042501]
+ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022644997, 0.0014089346, -0.0028254986)
+@@ -145,7 +145,7 @@ shape = SubResource("BoxShape3D_bu1ry")
+ visible = false
+ 
+ [node name="Bunso" parent="Examinables/bunso" index="2" unique_id=58041194 instance=ExtResource("9_gkjum")]
+-transform = Transform3D(0.45961937, 0, -0.45961937, 0, 0.65, 0, 0.45961937, 0, 0.45961937, 0, 0, 0)
++transform = Transform3D(0.6010408, 0, -0.6010408, 0, 0.85, 0, 0.6010408, 0, 0.6010408, 0, 0, 0)
+ 
+ [node name="CharacterPose" type="Node" parent="Examinables/bunso/Bunso" index="2" unique_id=1420975637]
+ script = ExtResource("6_o7n3w")
+diff --git a/levels/flashbacks/level_4.tscn b/levels/flashbacks/level_4.tscn
+index f5accf0..bc4e22a 100644
+--- a/levels/flashbacks/level_4.tscn
++++ b/levels/flashbacks/level_4.tscn
+@@ -42,7 +42,7 @@ activity = NodePath("Game")
+ mistletoe_hint = "on the far wall of the dining room"
+ fog_color = Color(0.1, 0.12, 0.2, 1)
+ fog_density = 0.035
+-time_caption = "Five years ago"
++time_caption = "Two years ago"
+ 
+ [node name="House" parent="." index="3" unique_id=1677042501]
+ light_energy = 0.35
+diff --git a/ui/menus/memory_album.gd b/ui/menus/memory_album.gd
+index e1b05a8..573d3fc 100644
+--- a/ui/menus/memory_album.gd
++++ b/ui/menus/memory_album.gd
+@@ -4,10 +4,10 @@ extends ColorRect
+ 
+ const PAGES := [
+ 	# flag, photo, line
+-	["level_1_done", "family", "The first one. Everybody was loud, and nobody was leaving."],
+-	["level_2_done", "tatay", "Handmade gifts. Tatay pretended it didn't bother him."],
+-	["level_3_done", "nanay", "The year Nanay left with one big bag. She said she'd call."],
+-	["level_4_done", "lolo", "The quiet one. His chair, his song, and us not knowing what to say."],
++	["level_1_done", "family", "Ten years ago. Everybody was loud, and nobody was leaving."],
++	["level_2_done", "tatay", "Small gifts, a new cough, and a flyer about working abroad."],
++	["level_3_done", "nanay", "Two suitcases. They said two years."],
++	["level_4_done", "lolo", "The quiet one. His chair, and everyone getting ready to go."],
+ ]
+ 
+ 
+diff --git a/ui/menus/start_menu.gd b/ui/menus/start_menu.gd
+index 6bad9c6..dd2d0c1 100644
+--- a/ui/menus/start_menu.gd
++++ b/ui/menus/start_menu.gd
+@@ -8,7 +8,7 @@ const GAME_SCENE := "res://main.tscn"
+ 
+ func _ready() -> void:
+ 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+-	start_button.pressed.connect(func(): get_tree().change_scene_to_file(GAME_SCENE))
++	start_button.pressed.connect(_start)
+ 	quit_button.pressed.connect(get_tree().quit)
+ 	start_button.grab_focus()
+ 	quit_button.visible = not OS.has_feature("web")
+@@ -18,6 +18,11 @@ func _ready() -> void:
+ 	drift.tween_property($Camera3D, "rotation_degrees:y", 50.0, 9.0)
+ 
+ 
++func _start() -> void:
++	Audio.play_sfx("game_start")
++	get_tree().change_scene_to_file(GAME_SCENE)
++
++
+ ## One line along the bottom so nobody has to guess the keys.
+ func _show_controls() -> void:
+ 	var keys := Label.new()
+diff --git a/ui/minigames/drawn_game.gd b/ui/minigames/drawn_game.gd
+index ad6fe2e..3b0059e 100644
+--- a/ui/minigames/drawn_game.gd
++++ b/ui/minigames/drawn_game.gd
+@@ -48,7 +48,6 @@ func _ready() -> void:
+ 
+ 
+ func start() -> void:
+-	fails = 0
+ 	clock = 0.0
+ 	_fade = 0.0
+ 	_say = ""
+diff --git a/ui/minigames/star_game.gd b/ui/minigames/star_game.gd
+index bc9825e..51cfc65 100644
+--- a/ui/minigames/star_game.gd
++++ b/ui/minigames/star_game.gd
+@@ -26,9 +26,10 @@ func _ready() -> void:
+ 
+ 
+ func start() -> void:
+-	var pool := range(BULBS)
+-	pool.shuffle()
+-	_puzzle.assign(pool.slice(0, scrambled))
++	if _puzzle.is_empty():   # leaving and coming back keeps the same puzzle
++		var pool := range(BULBS)
++		pool.shuffle()
++		_puzzle.assign(pool.slice(0, scrambled))
+ 	super()
+ 
+ 
+diff --git a/ui/prompt.gd b/ui/prompt.gd
+index a5303f9..db3b300 100644
+--- a/ui/prompt.gd
++++ b/ui/prompt.gd
+@@ -58,7 +58,7 @@ func _ready() -> void:
+ 	Events.prompt_changed.connect(_on_prompt_changed)
+ 	Events.flashback_started.connect(func(_s):
+ 		_in_memory = true
+-		objective.text = "Look around, talk to everyone, then use the object under the warm light.")
++		objective.text = "You're back there. Go find your family.")
+ 	Events.flashback_finished.connect(func(_s):
+ 		_in_memory = false
+ 		_refresh())
+@@ -71,13 +71,13 @@ func _refresh() -> void:
+ 	if _in_memory:
+ 		return   # a dialogue choice must not bring back the present-day goal
+ 	if GameState.has_flag(Flags.ALL_TASKS_DONE):
+-		objective.text = "Check your phone."
++		objective.text = "Your phone's still waiting."
+ 	elif GameState.has_flag(Flags.MISTLETOE):
+-		objective.text = "Follow the light."
++		objective.text = "See where the light goes."
+ 	elif GameState.has_flag(&"chores_done"):
+ 		objective.text = "Lolo left you something."
+ 	else:
+-		objective.text = "Look at the note, the fridge and the clock."
++		objective.text = "Wake up a little. Something to eat, the time, and that note..."
+ 
+ 
+ func _on_prompt_changed(text: String) -> void:
+-- 
+2.43.0
+
