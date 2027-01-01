@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://u0gnaprhvaop"]
 
-[ext_resource type="Script" path="res://components/clock_hands.gd" id="hands"]
 [ext_resource type="PackedScene" uid="uid://dvfsbe5s55wj2" path="res://assets/kit/props/Tree_Xmas_Tall_Lit.glb" id="50_ygcv1"]
 [ext_resource type="PackedScene" uid="uid://cfh0kbtswdic0" path="res://assets/kit/props/Rug_Holiday_Tattered.glb" id="51_1twu7"]
 [ext_resource type="PackedScene" uid="uid://c0pxnwl8j0x36" path="res://assets/kit/props/Gift_Box_Large_Plaid.glb" id="52_0l3xx"]
@@ -22,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://b6sm3bnpn1iyv" path="res://assets/kit/props/doorWood.glb" id="d_doorWood"]
 [ext_resource type="PackedScene" uid="uid://d4mpf8t8fyjou" path="res://assets/kit/props/doorWood2.glb" id="d_doorWood2"]
 [ext_resource type="PackedScene" uid="uid://c1k0ae4f1qdct" path="res://entities/furniture/furniture.tscn" id="furn"]
+[ext_resource type="Script" uid="uid://c441175aac8d3" path="res://components/clock_hands.gd" id="hands"]
 [ext_resource type="Script" uid="uid://dpeb7gkuqy85g" path="res://levels/house/house.gd" id="house_script"]
 [ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
 [ext_resource type="PackedScene" uid="uid://crtnfv3knmkuv" path="res://assets/kit/PS1RoomAssets.glb" id="kit_PS1R"]
@@ -414,7 +414,7 @@ transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 0.69, 0, -
 model = ExtResource("m_sideboard")
 
 [node name="TV" parent="Furniture" unique_id=1368684684 instance=ExtResource("furn")]
-transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 0.69, 0.724837, -2.4)
+transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, 0.69, 0.6186318, -2.4)
 model = ExtResource("m_tv")
 solid = false
 
@@ -457,8 +457,10 @@ transform = Transform3D(6.1232e-17, 0, -1, 0, 1, 0, 1, 0, 6.1232e-17, -3.2, 1.90
 model = ExtResource("m_clock")
 solid = false
 
-[node name="Hands" type="Node3D" parent="Furniture/Clock"]
+[node name="Hands" type="Node3D" parent="Furniture/Clock" unique_id=1808672917]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("hands")
+minutes = PackedInt32Array(0, 15, 30, 45, 55)
 
 [node name="Doormat" parent="Furniture" unique_id=1778542456 instance=ExtResource("furn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3.85)

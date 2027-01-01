@@ -1,7 +1,8 @@
 ~ start
-Me: ...Why is it so loud? Where...
-Me: Look at my hands. I'm a kid.
-Nanay: Anak! I've been calling you. Did you fall asleep standing up?
+Me: ...Why is it so loud? Where... 
+Me: Am i?
+Me: My hands? why are they so small?
+Nanay: Nak! I've been calling you. Did you fall asleep standing up? Haha
 Me: ...Nanay?
 Nanay: Yes, it's me. Who else would it be, the neighbor?
 Nanay: Come here, help me stir. If this sticks to the bottom, we're eating it anyway.
@@ -13,8 +14,10 @@ Nanay: What? Why are you looking at me like that?
 - Is this really happening?
 	Nanay: The onions are really burning, if that's what you mean.
 Lolo: Is that my apo? Come, come. Let me see if you've grown since lunch.
+Me: Lolo? You're alive?
 Me: He's standing. Dancing, even.
 Nanay: Go say hi first. But don't take forever.
+Me: What's happening? is this even real?
 => END
 
 ~ finish
@@ -64,7 +67,7 @@ Me: I used to turn up the TV to drown them out.
 
 ~ lolo_song
 Lolo: One more! This one's for your Nanay, whether she likes it or not!
-Me: Completely off-key. Everyone's clapping anyway.
+Me: Completely off-key. Asintonado! Haha.. Everyone's clapping anyway.
 Lolo: Hoy, apo. Your turn.
 - Okay. Sing it with me.
 	do GameState.set_flag("sang_with_lolo")
