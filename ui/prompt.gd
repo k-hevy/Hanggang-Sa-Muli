@@ -11,6 +11,7 @@ var button := PROMPT_BUTTON.new()
 var _in_memory := false
 var _shown := ""   ## the goal currently on screen
 var _pop: Tween
+var _held := false   ## on while something is still being said
 
 
 ## The goal sits on a card of its own, to match the button.
@@ -30,7 +31,12 @@ func _style_objective() -> void:
 
 ## A new goal slides in and glows for a moment, so it isn't missed.
 func _process(_delta: float) -> void:
+	# never give the goal away while someone is still talking
+	if _held or is_instance_valid(DialogueTrigger._open):
+		objective.visible = false
+		return
 	if objective.text == _shown:
+		objective.visible = _shown != ""
 		return
 	_shown = objective.text
 	objective.visible = _shown != ""
@@ -43,6 +49,11 @@ func _process(_delta: float) -> void:
 	_pop.tween_property(objective, "position:x", 20.0, 0.35)
 	_pop.tween_property(objective, "modulate:a", 1.0, 0.35)
 	_pop.tween_property(objective, "modulate", Color.WHITE, 1.2).set_delay(0.8)
+
+
+## Keeps the card away through a pause that leads into dialogue.
+func hold_objective(on: bool) -> void:
+	_held = on
 
 
 ## Used by memories to say what to do next.
@@ -58,7 +69,7 @@ func _ready() -> void:
 	Events.prompt_changed.connect(_on_prompt_changed)
 	Events.flashback_started.connect(func(_s):
 		_in_memory = true
-		objective.text = "Look around, talk to everyone, then use the object under the warm light.")
+		objective.text = "")
 	Events.flashback_finished.connect(func(_s):
 		_in_memory = false
 		_refresh())
@@ -71,13 +82,13 @@ func _refresh() -> void:
 	if _in_memory:
 		return   # a dialogue choice must not bring back the present-day goal
 	if GameState.has_flag(Flags.ALL_TASKS_DONE):
-		objective.text = "Check your phone."
+		objective.text = "The phone."
 	elif GameState.has_flag(Flags.MISTLETOE):
-		objective.text = "Follow the light."
+		objective.text = "See where the light goes."
 	elif GameState.has_flag(&"chores_done"):
-		objective.text = "Lolo left you something."
+		objective.text = "Something's new in the house."
 	else:
-		objective.text = "Look at the note, the fridge and the clock."
+		objective.text = "Get up. Have a look around."
 
 
 func _on_prompt_changed(text: String) -> void:

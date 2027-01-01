@@ -53,7 +53,7 @@ activity = NodePath("SequenceGame")
 mistletoe_hint = "by the front door"
 fog_color = Color(0.55, 0.36, 0.2, 1)
 fog_density = 0.008
-time_caption = "Twenty years ago"
+time_caption = "Ten years ago"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015633583, 0.08601391, 0.12567496)

@@ -1,175 +1,159 @@
 ~ start
-Me: ...What was that? Where am I?
-Me: My hands are so small.
-Nanay: Anak! I've been calling you for ages.
-Me: ...
-Me: Nanay?
-Nanay: Look at you, like you've seen a ghost. Come here, help me stir.
-Me: That voice. I haven't heard it this close in years.
-Nanay: What's wrong? You're staring.
-- You look so young.
-	Nanay: Young? I've got grey hair coming and it's your fault.
-	Me: She has no idea how young she is.
-- Nothing. I'm just happy.
-	Nanay: Happy? Over an onion? Strange child.
-- Is this real?
-	Nanay: The pot is real, and it's about to burn.
-	Me: Okay. Okay. Just... play along.
-Lolo: Is that my apo? Come here, let me look at you!
-Me: He's standing. He's standing all by himself.
-Nanay: Look around first if you like. The stove will wait. A little.
+Me: ...Why is it so loud? Where...
+Me: Look at my hands. I'm a kid.
+Nanay: Anak! I've been calling you. Did you fall asleep standing up?
+Me: ...Nanay?
+Nanay: Yes, it's me. Who else would it be, the neighbor?
+Nanay: Come here, help me stir. If this sticks to the bottom, we're eating it anyway.
+Nanay: What? Why are you looking at me like that?
+- You look really young.
+	Nanay: Young! Hear that, everybody? Say it again later, when your Tatay's listening.
+- Nothing. I'm just happy to see you.
+	Nanay: You saw me five minutes ago. What did you break?
+- Is this really happening?
+	Nanay: The onions are really burning, if that's what you mean.
+Lolo: Is that my apo? Come, come. Let me see if you've grown since lunch.
+Me: He's standing. Dancing, even.
+Nanay: Go say hi first. But don't take forever.
 => END
 
 ~ finish
-Nanay: Mmm, smell that! You're the official stirrer now.
-Nanay: Why are you crying?
-- I missed you.
+Nanay: Mmm. See? You're not useless in the kitchen after all.
+Nanay: Hala, why are you crying?
+- I just missed you.
 	do GameState.set_flag("said_miss_nanay")
-	Nanay: Huh? I've been right beside you. Come here, you.
-	Me: It's been so long since I smelled her hair.
-- It's just the smoke.
-	Nanay: Oh, please. Go open a door, then.
-	Me: Even here, I still can't say it.
+	Nanay: Missed me? I've been right here the whole night. Come, you're being strange.
+	Me: She still smells like garlic and that cheap shampoo.
+- It's the smoke.
+	Nanay: Then open the window, don't just stand in it.
 Tatay: Save me a plate! The high score comes first.
-Lolo: It's midnight! Merry Christmas!
-Me: Just five more minutes...
-Nanay: Next year, you cook it and I'll just sit.
-- I'll cook it every year.
+Lolo: Twelve o'clock! Merry Christmas! Somebody wake up the neighbors!
+Nanay: Next year you do all of this, ha? I'll just sit and complain.
+- Deal. Every year.
 	do GameState.set_flag("promised_cooking")
-	Nanay: Every year? I'm holding you to that.
-	Me: I haven't cooked it once.
-- Next year you're still doing it.
-	Nanay: Lazy! You got that from your Tatay.
+	Nanay: Every year. You said it. Your Lolo's my witness.
+- You'll still end up doing it.
+	Nanay: Lazy. You got that from your Tatay.
 	Tatay: I heard that!
-Me: If I blink, will all of this be gone?
+Me: I don't want to blink.
+=> END
+
+~ ask
+Nanay: Wait, before we start. Get me a plate from the kitchen, anak.
+Nanay: Not the nice one. The nice one is for visitors who never come.
+=> END
+
+~ waiting
+Nanay: The plate, anak. I can't put Noche Buena in my hands.
+=> END
+
+~ found
+Nanay: Ayan, that's the one. Even the chipped side, you remembered.
+Nanay: Okay. Stove. Come on.
 => END
 
 ~ table
-Me: There were so many of us back then.
-Me: Not one empty chair. Not even enough of them.
-Me: I used to sit on an upside-down pail. And I loved it.
+Me: We never had enough chairs.
+Me: I always got the upside-down pail. I used to fight for it.
 => END
 
 ~ sala
-Me: The living room was so loud. Laughing, singing, shouting.
-Me: I used to get annoyed because I couldn't hear the TV.
-Me: I'd take all this noise home with me if I could.
+Me: Everybody talking at once, and somehow they all understood each other.
+Me: I used to turn up the TV to drown them out.
 => END
 
 ~ lolo_song
-Lolo: One more! This one's for your Nanay!
-Me: Lolo sang so loud. Completely off-key.
-Me: Everyone still clapped.
-Lolo: Hey, apo! Your turn to sing!
-Me: Later, Lo.
-Me: Later. It was always later.
-Lolo: Well? You're looking at me like I'm a ghost.
-- Sing with me, Lo.
+Lolo: One more! This one's for your Nanay, whether she likes it or not!
+Me: Completely off-key. Everyone's clapping anyway.
+Lolo: Hoy, apo. Your turn.
+- Okay. Sing it with me.
 	do GameState.set_flag("sang_with_lolo")
-	Lolo: HA! Finally! Take the low part.
-	Me: I don't even know the low part.
-	Lolo: Nobody does. That's why it's free.
-- I miss your singing.
-	Lolo: Miss it? I've been singing since breakfast.
-	Me: You'll stop. One day you'll just hum.
-	Lolo: Then you'll have to sing louder, won't you?
-- Maybe later.
-	Lolo: Later, later. Later is a very busy day, apo.
+	Lolo: Ha! Finally. You take the low part.
+	Me: What's the low part?
+	Lolo: Nobody knows. Just sing quieter than me.
+- I like listening to you.
+	Lolo: Then you have very bad taste. Sit, sit.
+- Later, Lo.
+	Lolo: Later, later. You're always saving things for later.
 => END
 
 ~ kids
-Me: Ate and Bunso, chasing each other around.
-Me: Bunso couldn't even run in a straight line yet.
-Me: When was the last time we played tag? I didn't know it was the last.
-Ate: Don't just stand there. You're the taya!
+Ate: Finally! You're the taya. You can't just stand there.
+Bunso: Taya! Taya!
+Me: Bunso's still so small. Keeps tripping on those slippers.
 - Chase them.
-	Ate: Aaah! No fair, you've got long steps today!
-	Bunso: Again! Again!
+	Ate: No fair, you didn't even count!
+	Bunso: Again! Do it again!
 - Hug them both.
-	Ate: Eww! What's wrong with you?
-	Bunso: Me too! Tighter!
-	Me: I'm not letting go first.
-- I'm too tired to play.
-	Ate: You sound like a grown-up. Gross.
-	Me: ...Yeah. I really do.
+	Ate: Yuck. What's wrong with you? Are you sick?
+	Bunso: Me too!
+	Me: Just stay still for a second. Please.
+- I'm tired.
+	Ate: You sound like Tatay. Gross.
 => END
 
 ~ parol
-Me: The parol in the living room. Lolo made that one.
-Me: Bamboo, Japanese paper, and a single bulb.
-Me: He said it was so we could find the house, even late at night.
+Me: Lolo's parol. Bamboo, Japanese paper, one bulb.
+Me: He said you make it big so nobody in the family can say they couldn't find the house.
 => END
 
 ~ spaghetti
-Me: Sweet spaghetti. Ham. Keso de bola.
-Me: The whole house smells like Christmas.
-Me: Just one bite. Nanay won't notice.
-Nanay: I saw that!
+Me: Sweet spaghetti with the red hotdogs. Just one forkful...
+Nanay: I have eyes at the back of my head!
 => END
 
 ~ echo
-Me: No... that was a dream.
+Me: That felt longer than a dream.
 Me: My hands still smell like garlic.
-Me: Lo, what did you give me?
 => END
 
 ~ keso
-Me: Keso de bola. Lolo peels off the wax like it's gold.
-Lolo: Slice it thin! That has to last until New Year.
+Me: Keso de bola. Lolo peels the wax like he's opening a present.
+Lolo: Thin slices! That has to survive until New Year.
 => END
 
 ~ bibingka
-Me: Bibingka, still warm. It smells like banana leaves.
-Me: I burned my tongue on it every single year.
+Me: Still warm. I burned my tongue on this every single year and never learned.
 => END
 
 ~ videoke
-Me: The videoke. Tatay only ever sang one song.
-Tatay: One more! I haven't hit a hundred yet.
+Tatay: One more! I was robbed. That was a hundred, not ninety-four.
+Me: Same song. Always the same song.
 => END
 
 ~ talk_nanay
-Nanay: Yes? Is my helper hungry already?
+Nanay: Hungry already? Don't even try.
 - Are you happy, Nay?
-	Nanay: With this noise? This mess? *laughs* Very.
-	Me: I never asked her that. Not once.
+	Nanay: With this noise? This mess? Your Tatay singing?
+	Nanay: ...Yes. Very. Don't tell them, they'll get worse.
 - How do you make it taste like that?
-	Nanay: Garlic first, then patience. You always skip the patience.
-	Me: I'm writing that down.
-- Don't ever leave, okay?
+	Nanay: Garlic first, then you wait. You never wait.
+- You're not going anywhere, right?
 	Nanay: Where would I go? The pot's right here.
-	Me: An airport. You'll go to an airport.
 => END
 
 ~ leave
-Me: There it is. Dry again, but warm.
-Me: If I hold it, this ends.
-- Go back now.
+Me: That's the mistletoe. If I touch it, I think this is over.
+- Go back.
 	do GameState.set_flag("go_back")
-	Nanay: Anak? Where are you going?
-	Me: Not far, Nay. I hope.
-- Not yet. A little longer.
-	Me: One more minute. No one's counting here.
+	Nanay: Anak? Don't go too far, we're about to eat.
+	Me: ...Save me a plate, Nay.
+- Not yet.
+	Me: Five more minutes.
 => END
-
 
 ~ lolo_note
-Lolo (note): (a note in shaky handwriting)
-Lolo (note): Apo, the pot is never really about the food. It's so everyone stays in one room.
+Lolo (note): Apo, the pot was never about the food. It's just the only thing that keeps all of you in one room.
 => END
-
 
 ~ talk_tatay
 Tatay: There's my helper! Quick, which song should I sing?
-Me: He's here. No screen, no lag. Just him.
-- Your favorite one, Tay.
-	Tatay: Good answer! That's the only one I know anyway.
-	Me: I used to cover my ears. I wouldn't now.
+- Your favorite one.
+	Tatay: Good answer. It's the only one I know anyway.
+	Me: I used to cover my ears.
 - Will you always be here for Christmas?
 	Tatay: Where else would I be, anak?
-	Me: Far. Very far.
 - Can I just stand here with you?
 	Tatay: Hm? Sure. You're being sweet. What did you break?
-	Me: Nothing yet.
-Tatay: Go help your Nanay. If I go in there, she'll make me chop onions.
+Tatay: Now go help your Nanay. If I go in there, she'll make me chop onions.
 => END

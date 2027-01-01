@@ -1,176 +1,167 @@
-~ start
-Me: ...
-Me: The fan's still on. I left it running all day again.
-Me: What a waste of power. Oh well. No one's here to scold me anyway.
-Me: ...
-Me: It's already the twenty-fourth. It's already Christmas Eve.
-Me: it Felt like it was October yesterday.
-Phone: "Merry Christmas Son!"
-Me: There it is again.
-Me: It's been so long since I've seen my family. 
-Me: Christmas doesn't feel like christmas anymore.
-Me: Not when they're not here.
-Me: I should get something to eat. What time is it anyways?
+~ wake
+Me: ...Mm. Did I fall asleep again?
+Me: The fan's still on. I must have left it running the whole day.
+Me: What a waste of power. Oh well, it's not like anyone's here to scold me.
+Me: Eleven o'clock... at night. So it's still the twenty-fourth. Christmas Eve.
+Me: I swear it was October just yesterday.
+Phone: "Merry Christmas, son!"
+Me: ...There it is again.
+Me: It's been so long since I've seen any of them. I don't even know what I'd say anymore.
+Me: Christmas doesn't really feel like Christmas when they're not here.
+Me: I should eat something. I can't remember if I had lunch.
 => END
 
-~ mistletoe
-Me: What is this? a mistletoe?
-Me: This wasn't here before? Who put it here? a ghost? im the only one living here.
-Me: Maybe im just tired? 
-Me: is this what lolo wanted to give me? Lolo huh...
+~ note
+Me: Wait, that's Lolo's handwriting. That wasn't here before... was it?
+Lolo (note): "Hold on to it when you're sad, apo."
+Me: Hold on to what, Lo?
 => END
 
 ~ clock
-Me: Its already thhe afternoon. Time crawls when you've got nothing to do.
-Me: This year flew by quickly. I felt like i did  nothing tis year.
+Me: Almost midnight already. I slept through the whole afternoon.
+Me: That's the whole year, actually. It went by so fast, and I don't think I did anything with it.
 Me: Where was I all year?
 => END
 
 ~ fan
-Me: The fan's still spinning. In December.
-Me: It's not even that hot. I just can't stand the silence.
+Me: An electric fan in December. Nanay would laugh at me.
+Me: It's not even that hot. I just can't stand how quiet it gets when it's off.
 => END
 
 ~ fridge
-Me: Water and half an egg.
-Me: It's rotten.
-Me: When did I last eat a proper meal?
-Me: No paycheck yet. No job anymore, either.
+Me: Water and half an egg. And the egg's gone bad.
+Me: When was the last time I had a real meal?
+Me: Right... no job, and the last pay still hasn't come in. So it's not like I can fill this up.
+=> END
+
+~ mistletoe
+Me: Is that... mistletoe? Where did this come from?
+Me: It definitely wasn't here earlier. And I'm the only one living here, so unless it's a ghost...
+Me: Maybe I'm just really tired.
+Me: Or is this what Lolo meant? Is this what you wanted me to hold on to, Lo?
 => END
 
 ~ table
-Me: I shuld probably remove the other chairs. I only use one.
-Me: This one's Nanay's, by the kitchen. She was always getting up.
-Me: And this one's Lolo's, at the end. So he could see all of us, he said.
+Me: I should put the extra chairs away. It's only ever me.
+Me: ...But that one's Nanay's, by the kitchen. She never sat in it for more than a minute.
+Me: And Lolo's at the end, so he could see everybody.
+Me: Fine. They can stay.
 => END
 
 ~ box
-Me: Decorations. Still boxed up.
-Me: I said I'd take them out in November.
-Me: Who would I even hang them for?
+Me: The decorations. Still in the box.
+Me: I told myself I'd put them up in November. Then the first week of December.
+Me: I don't know... who would I even be putting them up for?
 => END
 
 ~ photos
-Me: I don't look at them anymore.
-Me: It's easier not to.
-Me: If I look, I'll start counting who's missing.
+Me: I don't really look at these anymore.
+Me: Because once I do, I start counting who's not here.
 => END
 
 ~ window
-Me: Lolo used to hang the parol here. The nail's still there.
-Me: Someone's singing next door. Videoke, probably.
-Me: How many Christmases has it been just the nail?
+Me: This is where Lolo's parol goes. The nail's still there.
+Me: I hung it once, when it became my job. Then everyone left, and what's the point?
+Me: Next door's already on the videoke.
 => END
 
 ~ door
-Me: It'll be Christmas at midnight.
-Me: No one's going to knock.
-Me: So why do I keep looking?
+Me: It's going to be Christmas in less than an hour.
+Me: Nobody's going to knock. I know that.
+Me: So why do I keep looking over here?
 => END
 
 ~ lolo_room
 Me: Lolo's room.
-Me: I still clean it sometimes. I just don't move his things.
-Me: Like he might come back looking for his glasses.
+Me: I still dust it once in a while. I just never move anything.
+Me: It's silly, but it feels like he might come back looking for his glasses.
 => END
 
 ~ tree
-Me: The tree. I can't remember the last time it lit up.
-Me: I used to put the star on. Tatay would lift me up.
+Me: The tree. I honestly can't remember the last time its lights were on.
+Me: I used to be the one who put the star on top. Tatay had to lift me up so I could reach.
 => END
 
 ~ tv
-Me: The TV's off. It never used to shut up at Christmas.
-Me: Same shows every year. We still watched them.
+Me: The TV's off. At Christmas, this thing never used to shut up.
+Me: Same specials every single year, and we still watched every one.
 => END
 
 ~ cookies
-Me: Milk and biscuits. I set them out from habit.
-Me: I'm the one who eats them anyway.
+Me: Milk and biscuits. I set them out without even thinking about it.
+Me: Well, we all know who's going to end up eating them.
 => END
 
 ~ teddy
-Me: This was Bunso's. Couldn't sleep without it.
-Me: Now Bunso has a kid.
-Me: I haven't even met the baby in person.
+Me: Bunso's bear. "College students don't bring bears," Bunso said, and left it here.
+Me: Pretty sure it was so I'd have company. It didn't work. Mostly.
 => END
 
 ~ box_now
-Me: Nanay's balikbayan box. I still haven't opened it.
+Me: A balikbayan box from Nanay and Tatay. I haven't opened it.
+Me: They keep sending things. I keep wanting people.
 => END
 
 ~ videoke_now
-Me: Tatay's videoke. I wonder when anyone will switch it on again.
-=> END
-
-~ wake
-Me: ...I dozed off again.
-Me: Eleven o'clock. Still the twenty-fourth.
-Me: I don't think I've been outside in three days.
-Me: Another text. Later.
-=> END
-
-~ note
-Me: That's Lolo's handwriting. This wasn't here before
-Lolo (note): "Hold on to it when you're sad apo."
-Me: Hold on to what, Lo?
+Me: Tatay's videoke. I wonder if anyone's ever going to switch this thing on again.
 => END
 
 ~ first_touch
-Me: Wait. why is that glowing?
-Me: What in the world?
-Me: Why is it ?
-Me: Wait, wait, huh?
-Me: huh... HUH?
+Me: Wait... is it glowing?
+Me: Okay, why is it glowing?
+Me: It's warm. It's a dead leaf, why is it warm?
+Me: Wait, wait, what's happening...
+Me: Huh... HUH?
 => END
 
 ~ back_1
-Me: ...I'm back. Same dust. Same fan.
+Me: ...I'm back. Same fan. Same dust.
 Me: My hands still smell like garlic.
-- That was real. I know it.
-	Me: I'm not crazy. Or if I am, let me stay crazy tonight.
-- It was just a dream.
-	Me: Dreams don't leave onion under your nails.
-- I want to go again.
-	Me: She was right there. She was RIGHT there.
-Me: The light stayed on. Lolo's light.
+- That was real.
+	Me: I'm not crazy. And if I am, let me be crazy just for tonight.
+- It had to be a dream.
+	Me: Since when do dreams leave onion under your fingernails?
+- I want to go back.
+	Me: Everybody was right there. Nobody had anywhere else to be.
+Me: The light's still on. Lolo's light.
 => END
 
 ~ back_2
-Me: Tatay sold his watch that year. I only found out later.
-Me: And I complained about the gift.
-- I should message him.
+Me: They were already asking agencies. While wrapping our gifts.
+Me: And I sat there complaining about mine.
+- I should message Tatay.
 	do GameState.set_flag("thought_of_tatay")
-	Me: What would I even say? "Thanks for the socks"?
-	Me: ...Actually, that might be enough.
-- It's too late at night over there.
-	Me: It isn't. I'm just scared.
+	Me: And say what? "Thanks for the socks"?
+	Me: ...Honestly, he'd probably be happy with just that.
+- They still left.
+	Me: They did. I don't have to be fine with it.
 - I was only a kid.
-	Me: I was. I'm not anymore.
+	Me: I was. I didn't know what anything cost.
 => END
 
 ~ back_3
-Me: She waved from the car. I didn't wave back.
-Me: I've been not waving back for years.
-- Scroll up through her messages.
-	Me: "Have you eaten?" "Have you eaten?" "Are you there?"
-	Me: Oh, Nay.
+Me: They waved from the van. I didn't wave back.
+Me: I wanted them to see that and stay.
+- Scroll up through the messages.
+	Me: "Have you eaten?" "Anak, have you eaten?" "Are you there?"
+	Me: Years of it. She never stopped asking.
 - Put the phone face down.
 	Me: Not yet. If I read them now, I'll fall apart.
-- Say sorry out loud.
-	Me: Sorry, Nay.
-	Me: The room doesn't answer. She would.
+- Be angry.
+	Me: You left. You all left.
+	Me: ...And I'd give anything to have you come back through that door.
 => END
 
 ~ back_4
 Me: ...
-Me: I'm crying in the dark like an idiot.
+Me: Look at me. Crying in the dark like an idiot.
 - Let it out.
-	Me: Ten years of it. It's a lot of water.
-- Wipe your face. There's work to do.
-	Me: Lolo would say a parol doesn't hang itself.
+	Me: I've been holding this in since that van. Might as well.
+- Wipe your face.
+	Me: A parol doesn't hang itself. That's what you'd say, right, Lo?
 - Talk to Lolo.
-	Me: Are you there, Lo? I looked back.
-	Me: The fan stops for a second. Just one.
-Me: The phone. I'm done saying later.
+	Me: Are you there, Lo? I looked back, like you said.
+	Me: ...The fan stops for a second. Just one.
+Me: I've been waiting for them to come back. Maybe they've been waiting for me to answer.
+Me: Where's my phone?
 => END

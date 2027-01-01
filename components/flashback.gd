@@ -36,21 +36,23 @@ const MUST_TALK := {
 	"level_1": {"talk_nanay": "Nanay", "talk_tatay": "Tatay", "lolo_song": "Lolo", "kids": "Ate and Bunso"},
 	"level_2": {"talk_nanay": "Nanay", "talk_tatay": "Tatay", "lolo_blanket": "Lolo"},
 	"level_3": {"talk_nanay": "Nanay", "tatay_door": "Tatay", "lolo_room": "Lolo", "bunso": "Bunso"},
-	"level_4": {"talk_tatay": "Tatay", "siblings": "Ate and Bunso", "photo": "Lolo's photo", "chair": "Lolo's chair"},
+	"level_4": {"siblings": "Ate and Bunso", "photo": "Lolo's photo", "chair": "Lolo's chair"},
 }
 
 var _waiting := {}   # Interactable -> name, for those not checked on yet
 
-## After everyone: one small favor before the activity.
+## After everyone: one small favor before the activity. Who asks for it; the words are
+## the "ask", "waiting" and "found" titles in each level's .dialogue file.
 const FAVORS := {
-	"level_1": {"who": "talk_nanay",
-			"ask": "Nanay: Anak, get me a plate from the kitchen.", "thanks": "Nanay: That's my helper."},
-	"level_2": {"who": "talk_tatay",
-			"ask": "Tatay: Where did the tape go? Check the bedroom by the sala.", "thanks": "Tatay: Ha. Found it. Don't peek."},
-	"level_3": {"who": "talk_nanay",
-			"ask": "Nanay: My phone, anak. I left it in the back bedroom.", "thanks": "Nanay: I'll call you on this. Promise."},
-	"level_4": {"who": "siblings",
-			"ask": "Bunso: I want my bear. It's in the room by the sala.", "thanks": "Bunso: Lolo gave me this one."},
+	"level_1": "talk_nanay", "level_2": "talk_tatay", "level_3": "talk_nanay", "level_4": "siblings",
+}
+
+## What the card says at each step.
+const GOALS := {
+	"level_1": {"find": "The kitchen.", "bring": "Back to Nanay.", "help": "The stove."},
+	"level_2": {"find": "The bedroom by the sala.", "bring": "Back to Tatay.", "help": "The gifts."},
+	"level_3": {"find": "The back bedroom.", "bring": "Back to Nanay.", "help": "The suitcases."},
+	"level_4": {"find": "The room by the sala.", "bring": "Back to Bunso.", "help": "Lolo's parol."},
 }
 
 enum Favor { NOT_ASKED, SEARCHING, CARRYING, DONE }
@@ -205,7 +207,7 @@ func _gather_family() -> void:
 			push_warning("Flashback: nobody called '%s' to talk to." % node_name)
 			continue
 		_waiting[found] = needed[node_name]
-		if node_name == FAVORS.get(_level(), {}).get("who", ""):
+		if node_name == FAVORS.get(_level(), ""):
 			_receiver = found
 			found.interacted.connect(_hand_over)
 		found.interacted.connect(_checked_on.bind(found))
@@ -231,17 +233,17 @@ func next_person() -> Interactable:
 func _show_family_objective() -> void:
 	if is_task_done or _activity_started:
 		return
-	var favor: Dictionary = FAVORS.get(_level(), {})
+	var goals: Dictionary = GOALS.get(_level(), {})
 	if not _waiting.is_empty():
-		_objective("First, check on: %s" % ", ".join(PackedStringArray(_waiting.values())))
+		_objective("Spend a moment with %s" % ", ".join(PackedStringArray(_waiting.values())))
 	elif _receiver and _favor == Favor.NOT_ASKED:
-		_ask_favor(favor)
+		_ask_favor()
 	elif _favor == Favor.SEARCHING:
-		_objective(favor.ask)
+		_objective(goals.find)
 	elif _favor == Favor.CARRYING:
-		_objective("Bring it back.")
+		_objective(goals.bring)
 	else:
-		_objective("Now help out.")
+		_objective(goals.get("help", "Lend a hand."))
 
 
 func _level() -> String:
@@ -250,7 +252,7 @@ func _level() -> String:
 
 # --- one small favor --------------------------------------------------------
 
-func _ask_favor(favor: Dictionary) -> void:
+func _ask_favor() -> void:
 	_favor = Favor.SEARCHING
 	_item = get_node("Favor")
 	_item.interacted.connect(func(_by: Node) -> void:
@@ -258,18 +260,35 @@ func _ask_favor(favor: Dictionary) -> void:
 		Puff.over(_item)
 		_item.queue_free()
 		_favor = Favor.CARRYING
+		_receiver_says("found")
 		_show_family_objective())
 	_item.set_present(true)
-	_objective(favor.ask)
+	_receiver_says("waiting")
+	# they ask out loud, then the card says where to go
+	if outro:
+		var talk := DialogueTrigger.new()
+		talk.dialogue = outro.dialogue
+		talk.title = "ask"
+		talk.balloon_scene = outro.balloon_scene
+		add_child(talk)
+		await talk.play()
+		talk.queue_free()
+	_show_family_objective()
+
+
+## Changes what the person waiting for the favor says when you talk to them.
+func _receiver_says(title: String) -> void:
+	(_receiver as Examinable).set_title(title)
 
 
 func _hand_over(_by: Node) -> void:
 	if _favor != Favor.CARRYING:
 		return
 	_favor = Favor.DONE
-	await DialogueManager.dialogue_ended
-	_objective(FAVORS[_level()].thanks)
+	await DialogueManager.dialogue_ended   # the "found it" lines
+	_receiver_says((_receiver as Examinable).title)
 	Audio.play_sfx("light_up")
+	_show_family_objective()
 
 
 # --- Lolo's notes -----------------------------------------------------------
@@ -325,11 +344,11 @@ func _show_mistletoe() -> void:
 	pulse.tween_property(light, "light_energy", 1.8, 0.9)
 	pulse.tween_property(light, "light_energy", 0.4, 0.9)
 	Audio.play_sfx("light_up")
-	_objective("Find Lolo's mistletoe to go back. (Take your time.)")
+	_objective("Go when you're ready.")
 	await get_tree().create_timer(40.0).timeout
 	if is_instance_valid(mistletoe) and not _has_left:
 		light.omni_range = 2.6
-		_objective("The mistletoe is %s." % mistletoe_hint)
+		_objective("Something's glowing %s." % mistletoe_hint)
 
 
 func _use_mistletoe(_by: Node, model: Node3D) -> void:

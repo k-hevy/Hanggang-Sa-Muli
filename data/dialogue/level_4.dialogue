@@ -1,150 +1,125 @@
 ~ start
-Me: No coughing. No singing.
-Ate: No parol this year, right?
-Ate: Tatay's joining Nanay abroad soon.
-Me: Back then, I just nodded.
-- I'll hang it.
+Me: It's quiet. No coughing. No singing.
+Me: Oh. This one.
+Ate: We're not putting up the parol this year, are we?
+Ate: I start work in Cebu in January. Bunso's leaving for college. It's a lot of trouble for one night.
+Me: Last time I just shrugged.
+- I'll put it up.
 	do GameState.set_flag("spoke_up")
-	Ate: ...You know how?
+	Ate: You? Do you even know how?
 	Me: I watched him every year.
-- (Stand up and get the parol.)
-	Ate: Hey. Where are you going?
-Me: No. Not this one. I'm not ready for this one.
-Ate: You've been standing by the door for ten minutes.
-- I keep waiting for him to walk in.
-	Ate: Me too. I made his coffee by mistake.
-- I'm fine.
-	Ate: Liar. Your ears turn red when you lie.
-- Why is everyone so quiet?
-	Ate: Because he was the loud one. Who's going to be loud now?
-Me: Someone has to be. Maybe not today.
+- (Go get the parol.)
+	Ate: Hey. I was talking to you.
+- Do you really have to go?
+	Ate: Somebody has to start earning. Nanay and Tatay can't do it forever.
+	Ate: ...And I can't stay in this house and keep hearing him. I'm sorry.
 => END
 
 ~ finish
-Me: The wires are tangled. Like always.
-Me: Come on. Light up...
-Me: ...
-Ate: It's beautiful. It's like he's still here.
-Me: I've got it now, Lo.
-Ate: Hey... did he ever tell you why he made it so big?
-- So we could find home.
-	Ate: ...Yeah. So nobody gets lost.
-	Me: I got lost anyway, Lo. But I saw the light.
-- Because he loved showing off.
-	Ate: *laughs* He really did.
-	Me: First laugh in the house all week.
-Bunso: Is Lolo watching it?
-- He is.
+Me: The wires are tangled. He always said that was how you know it's real Christmas.
+Me: Come on... light up.
+Ate: ...Oh.
+Ate: Okay. That's not fair. It looks exactly like when he did it.
+Ate: Did he ever tell you why he made it so big?
+- So we could find the house.
+	Ate: ...Yeah. Wherever we end up, I guess.
+- Because he was a show-off.
+	Ate: *laughs* He really was.
+	Me: First time anyone laughed all week.
+Bunso: Do you think Lolo can see it?
+- I think so.
 	do GameState.set_flag("told_bunso")
-	Bunso: Then I'll wave.
+	Bunso: Then he can see I'm not crying.
+	Bunso: Much.
 - I don't know. I hope so.
-	Bunso: I'll wave just in case.
+	Bunso: Yeah. Me too.
+=> END
+
+~ ask
+Bunso: Can you get my bear? It's in the room by the sala.
+Bunso: Don't laugh. I'm packing it. My roommate doesn't need to know.
+=> END
+
+~ waiting
+Bunso: Bear's still in the room. I'd get it, but then I'd have to stop pretending I'm packing.
+=> END
+
+~ found
+Bunso: You found him.
+Bunso: Lolo sewed that ear back on. Badly.
+Bunso: ...Actually, can he stay here? So at least one of us is keeping you company.
 => END
 
 ~ chair
-Me: Lolo's chair by the door.
-Me: No one moves it. No one sits in it.
-Me: The cushion's still sunken. In his shape.
+Me: His chair, by the door. Nobody's moved it. Nobody's sat in it.
 => END
 
 ~ photo
-Me: That smile in his picture.
-Me: He smiled like that last Christmas, even when it hurt.
-Me: No fair, Lo. You never told us that was the last one.
+Me: He smiled like this last Christmas, even when it hurt to breathe.
+Me: You didn't say it was the last one, Lo.
 => END
 
 ~ siblings
-Me: My siblings are so quiet.
-Me: Bunso keeps asking when Lolo's going to wake up.
-Me: No one wants to answer. Neither do I.
-Bunso: When you're old, will you sleep a long time too?
-- Not for a very, very long time.
-	Bunso: Good. You can teach me his song.
-	Me: I never did. It's not too late.
-- Hold them close.
-	Ate: ...Don't. I'll start again.
-	Ate: Okay. Just a bit.
-- Tell them a story about Lolo.
-	Me: Did you know he once sang through a brownout?
+Ate: I sent them a photo of the table. Nanay just replied with a crying face.
+Bunso: You're gonna be okay here by yourself, right?
+- Yeah. I'll be fine.
+	Ate: Liar. Your ears turn red.
+- Honestly? No.
+	Ate: ...Then say that more. We can't hear it if you don't.
+- Tell us about Lolo instead.
+	Me: Remember when he sang through a whole brownout?
 	Ate: And a typhoon.
-	Bunso: And a funeral that wasn't even ours!
+	Bunso: And a wake that wasn't even ours.
 Ate: Promise me something?
-- Anything.
+- Okay.
 	do GameState.set_flag("promised_ate")
-	Ate: Come home every Christmas. Even when you're busy.
-	Me: ...I broke that one.
-- Depends.
+	Ate: Christmas Eve, we eat together. Even if it's just on video. Even if we're busy.
+- Depends what it is.
 	Ate: Just answer your messages. That's all.
 => END
 
 ~ phone_nanay
-Me: Nanay's only here on video call. She couldn't come home.
-Me: Her eyes are puffy. She says it's just the signal.
-Me: We can't hug her. She can't hug us either.
+Me: Nanay and Tatay, squeezed into one small screen.
+Me: They couldn't get leave. Not even for the funeral.
+Me: Nanay keeps saying the signal's bad. Her eyes say it isn't.
 => END
 
 ~ food
-Me: The food's all laid out. It's gone cold.
-Me: No one's touched a spoon.
-Me: "Everyone at the table," Nanay always said. When was that last true?
+Me: The food's gone cold. Everyone's waiting for someone else to start.
 => END
 
 ~ candle
-Me: A candle beside his photo.
-Me: I watched it until it burned all the way down.
-Me: I didn't want it going out with no one looking.
+Me: A candle by his photo. I stayed until it burned out.
 => END
 
 ~ drawer
-Me: Lolo's drawer. I can't open it yet.
-Me: His glasses are probably in there. His dentures. His receipts.
-Me: And maybe that mistletoe.
+Me: His drawer. Glasses, receipts, probably that mistletoe.
+Me: I can't open it yet.
 => END
 
 ~ echo
 Me: So I was the last one to hang it.
-Me: It's not too late. Right, Lo?
+Me: ...And then they all left, and I stopped.
 => END
 
 ~ banig_lolo
-Me: His mat's still rolled out. No one wants to fold it.
+Me: His mat's still rolled out. Nobody wants to be the one to fold it.
 => END
 
 ~ keso_lolo
-Me: Tatay still bought keso de bola.
-Me: No one knows how to slice it thin.
+Me: Tatay sent money just for keso de bola.
+Me: Nobody here knows how to slice it thin.
 => END
-
 
 ~ leave
-Me: Lolo's mistletoe. Right where he'd see the whole table.
-Me: This is the last one, isn't it?
-- Go back. I know what to do now.
+Me: Right where he could see the whole table.
+- Go back.
 	do GameState.set_flag("go_back")
-	Me: Goodbye, Lo. Properly, this time.
-- One more look first.
-	Me: His chair. His cup. Let me keep all of it.
+	Me: Bye, Lo. Properly, this time.
+- One more look.
+	Me: Ate's boxes. Bunso's bag. I want to see their faces a bit longer.
 => END
-
 
 ~ lolo_note
-Lolo (note): (a note in shaky handwriting)
-Lolo (note): By the time you read this, my chair is empty. Sit with each other anyway.
-=> END
-
-
-~ talk_tatay
-Tatay: Anak. Have you slept at all?
-Me: His suitcase is already by the door. I forgot that part.
-Tatay: I leave to join your Nanay after New Year.
-- Do you really have to go?
-	Tatay: The bills don't stop for grief, anak.
-	Me: He said it to the floor, not to me.
-- Who will look after us?
-	Tatay: Your tita. And you. I'm sorry it has to be you.
-- I'll take care of the house, Tay.
-	Tatay: ...When did you get so tall?
-	Me: You missed some of it. So did I.
-Tatay: Your Lolo made me promise. Hang the parol, even if no one feels like it.
-Tatay: I can't even look at it. Maybe you can.
+Lolo (note): By now my chair is empty, and maybe a few others. They didn't go to get away from you, apo.
 => END

@@ -62,6 +62,7 @@ func _travel(task: Task) -> void:
 	Audio.play_sfx("memory_out")
 	await Transition.fade_out()
 	memory.queue_free()
+	get_tree().call_group(&"hud", "hold_objective", true)
 	_show_world()
 	_place_player(return_transform)
 	Events.flashback_finished.emit(task.stage_id)
@@ -73,6 +74,7 @@ func _travel(task: Task) -> void:
 	_returns += 1
 	await get_tree().create_timer(1.6).timeout
 	await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "back_%d" % mini(_returns, 4), load("res://ui/balloons/balloon_cold.tscn"))
+	get_tree().call_group(&"hud", "hold_objective", false)
 	player.unlock(self)
 
 

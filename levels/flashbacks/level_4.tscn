@@ -19,7 +19,6 @@
 [ext_resource type="Script" uid="uid://b85ubwwb1sf4a" path="res://components/pinoy_prop.gd" id="pinoy"]
 [ext_resource type="PackedScene" path="res://entities/weather/rain.tscn" id="rain_s"]
 [ext_resource type="Script" uid="uid://l7ebsu5d0tf4" path="res://components/reveal.gd" id="reveal"]
-[ext_resource type="PackedScene" path="res://entities/characters/tatay/tatay.tscn" id="tatay_s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xswjo"]
 size = Vector3(1.18, 0.94, 0.98)
@@ -44,7 +43,7 @@ activity = NodePath("Game")
 mistletoe_hint = "on the far wall of the dining room"
 fog_color = Color(0.1, 0.12, 0.2, 1)
 fog_density = 0.035
-time_caption = "Five years ago"
+time_caption = "Two years ago"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 light_energy = 0.35
@@ -234,9 +233,6 @@ prompt_text = "Read: Lolo's note"
 
 [node name="WayHome" parent="." index="15" unique_id=1216107989 instance=ExtResource("mistle")]
 transform = Transform3D(-6.8313617e-09, -0.15628333, -0.8863269, 0.9, -3.934025e-08, 0, -3.874258e-08, -0.8863269, 0.15628333, -3.1939504, 1.5272256, 2.4147177)
-
-[node name="Tatay" parent="." index="16" unique_id=1798013457 instance=ExtResource("tatay_s")]
-transform = Transform3D(-0.98163104, 0, -0.1908097, 0, 1, 0, 0.1908097, 0, -0.98163104, -0.1402595, 0.0509212, 1.9316883)
 
 [node name="Rain" parent="." index="17" unique_id=525581027 instance=ExtResource("rain_s")]
 

@@ -1,152 +1,154 @@
 ~ start
-Me: It worked again.
-Me: The tree's smaller. This was the year money was tight.
-Lolo: *cough* I'm still the loudest one in here!
-Me: That cough. This is where it started.
-Tatay: Anak, help me with the gifts. Just a few this year, okay?
-Me: Lolo's thinner. Did I really not notice?
-Tatay: Hey. You with me?
+Me: It worked again. The tree's smaller this time.
+Me: This was the year money got tight.
+Lolo: *cough* *cough* Don't look at me, I'm still the loudest one here.
+Me: That cough. I thought it was just a cold.
+Tatay: Anak, give me a hand with these. We're keeping it simple this year.
+Tatay: Hoy. Are you listening?
 - What do you need, Tay?
-	Tatay: Just your hands. And your patience. I wrap like a crocodile.
-- Why so few gifts, Tay?
-	Tatay: ...Work cut my hours, anak. Don't tell your sister.
-	Me: He told me this before. I rolled my eyes.
-- You look tired, Tay.
-	Tatay: Me? Never. *yawns* Maybe a little.
+	Tatay: Your fingers. Mine keep sticking to the tape.
+- Why so few gifts?
+	Tatay: They cut my hours at work. It's fine. Don't bring it up with your sister.
+- You look tired.
+	Tatay: Me? This is just my face now.
 Tatay: Don't tell your Lolo, but I sold my watch. It was slow anyway.
 Me: It wasn't slow.
-Nanay: Walk around if you want. The wrapping paper isn't going anywhere.
+Nanay: Go look around if you want. The wrapper's not running away.
 => END
 
 ~ finish
-Me: There's no gift from Tatay to himself.
-Tatay: Sorry, anak. Next time it'll be bigger.
-- This is more than enough, Tay.
+Tatay: There. Not pretty, but it's closed.
+Tatay: Sorry it's not much this year, anak.
+- It's more than enough, Tay.
 	do GameState.set_flag("thanked_tatay")
-	Tatay: ...Thank you, anak.
-	Me: I'd never seen him smile like that before.
-- I hope so, Tay.
-	Tatay: It will. I promise.
-	Me: I said the same thing once.
-Lolo: Apo. Do you know why there's mistletoe by the door?
-Lolo: So you'll stop and look back before you leave.
-Tatay: Not bad. You're better at this than me.
-- You taught me.
-	Tatay: Did I? Then I'm a genius.
-	Me: He laughs exactly like Bunso does now.
-- Next year I'll buy yours.
+	Tatay: ...Yeah? Okay. Good.
+	Me: He turned away fast. Pretended he was looking for the scissors.
+- Next year, then.
+	Tatay: Next year. Bigger ones. You'll see.
+Nanay: Did you call that agency back?
+Tatay: Later. Not in front of the kids.
+Nanay: They're going to find out. If one of us goes abroad, or both...
+Tatay: Not tonight. Please.
+Me: Abroad. So it started this early.
+Lolo: Apo, you know why there's mistletoe by the door?
+Lolo: So whoever's leaving stops and looks back first.
+Tatay: You're better at this than me, you know.
+- I learned from you.
+	Tatay: Then I'm a genius. Tell your mother.
+- Next year I'm buying yours.
 	do GameState.set_flag("promised_gift")
 	Tatay: With what money?
-	Me: Money I'll earn. And then forget to send.
-	Tatay: A pair of socks. That's all I'm asking.
+	Me: I'll have some.
+	Tatay: Socks, then. I'm not asking for a car.
+=> END
+
+~ ask
+Tatay: Where did the tape go? I had it a second ago.
+Tatay: Check the bedroom by the sala. Your Lolo probably used it on his slippers again.
+=> END
+
+~ waiting
+Tatay: No tape yet? I'm holding this corner with my chin.
+=> END
+
+~ found
+Tatay: You found it! Where... on the slippers, wasn't it?
+Tatay: Don't answer. I don't want to know. Come, sit.
 => END
 
 ~ piggybank
-Me: The family piggy bank. It's so light.
-Me: I dropped one peso in and felt so proud of myself.
-Me: Now I know how far from enough it was.
+Me: The family piggy bank. It barely rattles.
+Me: I dropped in one peso and felt like I saved the whole family.
 => END
 
 ~ medicine
-Me: Lolo's medicine. Three kinds now.
-Me: Nanay wrote down the times. Some are crossed out.
-Me: Maybe we couldn't afford them.
-Me: He still kept laughing, though.
+Me: Three bottles now. Nanay wrote the times on tape.
+Me: Some are crossed out. I don't think he skipped them by choice.
 => END
 
 ~ calendar
-Me: Payday is circled. Still three days away.
-Me: Christmas would be over by then.
-Me: So that's why all we had was pancit.
+Me: Payday's circled. It's after Christmas.
+Me: That's why it was only pancit.
 => END
 
 ~ bills
-Me: The electric bill. Stamped in red.
-Me: So that's why Nanay switched the tree lights off before bed.
-Me: I thought she just didn't want them to break.
+Me: The electric bill, stamped in red.
+Me: Under it there's a flyer. "Caregivers and factory workers. Apply now, work abroad."
+Me: Someone folded it, opened it, folded it again.
 => END
 
 ~ handmade
 Me: Gifts wrapped in old calendar pages.
-Me: Nanay sewed them herself. She'd been up every night.
-Me: I wonder where mine went. I wish I'd kept it.
+Me: Nanay sewed these at night. I thought she just couldn't sleep.
 => END
 
 ~ lolo_blanket
-Lolo: Don't look at me like that. I'm still strong!
-Me: I know, Lo. You're just cold.
-Lolo: That's right, just cold. That's our secret, okay?
-Me: I kept the secret. I wish I hadn't.
-Lolo: While you're here. Tell me something. What do you want to be?
-- Someone who makes you proud.
-	Lolo: Too late. You did that by being born. Pick another.
+Lolo: Don't give me that face. I'm only cold.
+Lolo: While you're here. What do you want to be when you're big?
+- Someone you're proud of.
+	Lolo: Too late, that's done already. Pick another one.
 - I don't know yet.
-	Lolo: Good. Then you've still got time.
-	Me: I still don't know, Lo.
-- I want you to see a doctor.
+	Lolo: Good. Means you still have time.
+	Me: I still don't, Lo.
+- Someone who takes you to a doctor.
 	do GameState.set_flag("told_lolo_doctor")
 	Lolo: ...Aren't you sharp today.
-	Lolo: After Christmas. I promise.
-	Me: He never went. But he looked glad I asked.
+	Lolo: After Christmas. When there's money. Don't tell your Nanay I coughed.
 => END
 
 ~ radio
-Me: Christmas on the radio. Broken antenna and all, it still sings.
-Me: Tatay sings along, very quietly. Like he doesn't want anyone to hear.
+Me: The antenna's held up with a fork. Still works.
+Me: Tatay's humming along, quiet, like he doesn't want anyone to catch him.
 => END
 
 ~ echo
-Me: Look back.
-Me: I want to see more. One more time, Lo.
+Me: He said look back.
+Me: Show me the next one, Lo. Even if I already know.
 => END
 
 ~ ricecooker
-Me: Nanay said plain rice can still be a feast.
-Me: I thought she was joking.
+Me: Nanay said plain rice can still be a feast. She said it very cheerfully.
 => END
 
 ~ banig
-Me: I slept on a mat in here when Lolo was sick.
-Me: So I'd hear him if he called.
+Me: I used to sleep on this mat, next to Lolo. In case he called at night.
 => END
 
 ~ talk_nanay
-Nanay: Are you hungry? There's rice.
-- I'm sorry I complained about the food.
-	Nanay: You haven't complained yet.
-	Me: I will. In about an hour.
-- Let me help with something.
-	Nanay: Who are you, and what did you do with my child?
+Nanay: Hungry? There's rice.
+- Are you really going abroad?
+	Nanay: ...Who told you that? Your ears are too big.
+	Nanay: We're only asking around, anak. Asking is free.
+- Let me help.
+	Nanay: Who are you and what did you do with my child?
 - Are we going to be okay?
-	Nanay: We're eating, we're together. That's okay, anak.
-=> END
-
-~ leave
-Me: The mistletoe. In the kitchen, of all places.
-Lolo: *from the sala* Don't forget to look back!
-- Go back now.
-	do GameState.set_flag("go_back")
-	Me: I'm looking, Lo. I'm looking.
-- Stay a while.
-	Me: The tree's small. I want to remember it anyway.
+	Nanay: We're eating and we're together. That's okay for tonight.
+	Me: For tonight.
 => END
 
 ~ talk_tatay
-Tatay: What's up, anak? Want to swap jobs? You wrap, I'll watch.
+Tatay: Want to swap? You wrap, I'll supervise.
 - What do you want for Christmas, Tay?
 	Tatay: Me? Nobody's asked me that in a while.
-	Tatay: ...Honestly? All of you in one room next year.
-	Me: And then he spent ten of them on a video call.
-- Are you working abroad too someday?
-	Tatay: Who told you that? ...Maybe. If your Nanay needs me to.
-	Me: He already knew. He was already scared.
-- Thanks for the gifts, Tay.
+	Tatay: ...All of you in one room next year. And the year after.
+- What's with the agency, Tay?
+	Tatay: You heard that, huh.
+	Tatay: Your Nanay and I are just looking. Somebody has to pay for your school, and your Lolo's medicine.
+	Tatay: Looking isn't leaving, okay?
+- Thanks for the gifts.
 	Tatay: You haven't even opened yours.
-	Me: I don't need to. I know what it cost.
+	Me: I don't have to.
 => END
 
+~ leave
+Lolo: *from the sala* Don't forget to look back!
+- Go back.
+	do GameState.set_flag("go_back")
+	Me: I'm looking, Lo.
+- Stay a while.
+	Me: The tree's tiny. I want to remember it anyway.
+=> END
 
 ~ lolo_note
-Lolo (note): (a note in shaky handwriting)
-Lolo (note): If there's no money for gifts, give them your time. They'll remember that longer.
+Lolo (note): No money for gifts? Then give them your time. Nobody remembers what was in the box.
 => END

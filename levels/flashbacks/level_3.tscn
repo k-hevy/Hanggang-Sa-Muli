@@ -48,7 +48,7 @@ activity = NodePath("Game")
 mistletoe_hint = "in the hallway"
 fog_color = Color(0.24, 0.3, 0.42, 1)
 fog_density = 0.025
-time_caption = "Ten years ago"
+time_caption = "Four years ago"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022644997, 0.0014089346, -0.0028254986)
@@ -146,7 +146,7 @@ shape = SubResource("BoxShape3D_bu1ry")
 visible = false
 
 [node name="Bunso" parent="Examinables/bunso" index="2" unique_id=58041194 instance=ExtResource("9_gkjum")]
-transform = Transform3D(0.45961937, 0, -0.45961937, 0, 0.65, 0, 0.45961937, 0, 0.45961937, 0, 0, 0)
+transform = Transform3D(0.6010408, 0, -0.6010408, 0, 0.85, 0, 0.6010408, 0, 0.6010408, 0, 0, 0)
 
 [node name="CharacterPose" type="Node" parent="Examinables/bunso/Bunso" index="2" unique_id=1420975637]
 script = ExtResource("6_o7n3w")

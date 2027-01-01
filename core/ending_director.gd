@@ -17,8 +17,8 @@ class_name EndingDirector
 @export var title_card: TitleCard
 @export var ending_camera: Camera3D   ## aim this at the empty chair in the editor
 
-@export var chat_lines: PackedStringArray = ["Nanay: Are you coming home?"]
-@export var reply_text: String = "Yes. I'm home."
+@export var chat_lines: PackedStringArray = ["Nanay: Merry Christmas, son!", "Nanay: Are you okay there by yourself?"]
+@export var reply_text: String = "I miss you all."
 @export var call_contact: String = "Nanay"
 @export var doorbell_delay: float = 1.5
 @export var hold_time: float = 4.0
@@ -48,7 +48,7 @@ func _run() -> void:
 		phone_ui.close()
 		await reply_line.play()
 		phone_ui.open()
-		for choice: Array in [["reply_sorry", "I'm sorry it took so long."], ["reply_come", "Come home. Please."]]:
+		for choice: Array in [["reply_sorry", "I'm sorry I stopped answering."], ["reply_come", "Come home. Please."]]:
 			if GameState.has_flag(choice[0]):
 				reply_text = choice[1]
 	await phone_ui.ask_reply(reply_text)

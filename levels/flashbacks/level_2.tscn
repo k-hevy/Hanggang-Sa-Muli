@@ -48,7 +48,7 @@ size = Vector3(0.2564451, 0.2605253, 0.3798204)
 activity = NodePath("Game")
 mistletoe_hint = "in the kitchen"
 fog_color = Color(0.45, 0.33, 0.25, 1)
-time_caption = "Fifteen years ago"
+time_caption = "Seven years ago"
 
 [node name="House" parent="." index="3" unique_id=1677042501]
 light_color = Color(0.8847677, 0.7145957, 0.43766835, 1)

@@ -1,105 +1,101 @@
 ~ phone
 Me: Twenty-three messages.
-Me: No more "later."
+Me: I thought they'd stopped trying.
 => END
 
 ~ no_answer
-Me: No one's picking up.
-Me: That's okay. They waited long enough.
-Me: My turn.
+Me: No answer.
+Me: That's okay. I made them wait a lot longer than this.
 => END
 
 ~ doorbell
-Me: Wait.
 Me: Was that the doorbell?
-Me: At this hour? Who could...
-Me: Don't get your hopes up. It's probably just carolers.
+Me: Carolers. It's just carolers.
+Me: ...They're not singing.
 => END
 
 ~ reply_choice
-Me: (What do I say to her?)
-- "I'm home."
+Me: (What do I even say?)
+- "I miss you all."
 	do GameState.set_flag("reply_home")
-- "I'm sorry it took so long."
+- "I'm sorry I stopped answering."
 	do GameState.set_flag("reply_sorry")
 - "Come home. Please."
 	do GameState.set_flag("reply_come")
 => END
 
 ~ guests
-Ate: Wow, it's so bright in here!
+Ate: Why is it so dark in here? Do you live like this?
 if GameState.has_flag("spoke_up")
-	Ate: Did you hang that parol?
-Me: Ate?
-Nanay: Anak, we're here.
+	Ate: And where's the parol?
+Me: Ate? You're supposed to be in Cebu.
+Nanay: Anak.
 if GameState.has_flag("reply_sorry")
-	Nanay: No sorry. You answered. That's enough.
+	Nanay: Don't say sorry. You answered. That's the part I was waiting for.
 elif GameState.has_flag("reply_come")
-	Nanay: You asked us to come home. So we ran.
+	Nanay: You said come home. We were already on the road, but it was nice to hear.
 if GameState.has_flag("told_nanay_truth")
-	Nanay: Still mad?
-	Me: I just missed you.
+	Nanay: Are you still mad at me?
+	Me: A little.
+	Nanay: Good. Be mad while you eat.
 elif GameState.has_flag("said_miss_nanay")
-	Me: I missed you all.
-	Nanay: You've told me that before. When you were little.
+	Nanay: Say it to my face, too.
+	Me: I missed you, Nay.
 else
-	Nanay: You've lost weight.
-Me: Nay. How did you...
-Nanay: You replied. We were already at the corner.
-Bunso: We brought spaghetti. Ate said you hadn't cooked a thing.
+	Nanay: You've gotten so thin.
+Me: How are you here?
+Nanay: You stopped answering, so we stopped waiting to be asked.
+Bunso: I skipped my org party for this. We brought spaghetti. Ate said you wouldn't have cooked anything.
 if GameState.has_flag("told_bunso")
-	Bunso: And I waved at your parol from the corner.
-Me: She was right. There's only water in the fridge.
+	Bunso: Also, you'd better still have that parol. I've been waiting to wave at it.
+Me: ...There's water in the fridge.
 Tatay: Make room. This bag is heavy.
-Me: Tay? You're supposed to be abroad.
-Tatay: Your Nanay said you might answer this year. I wasn't going to hear it through a screen.
+Me: Tay? I thought you couldn't get leave.
+Tatay: I asked until they got tired of me. I wasn't going to watch this through a screen.
 if GameState.has_flag("thanked_tatay")
-	Tatay: This is still more than enough, anak.
+	Tatay: Look at that. Everybody in one room. That's all I wanted.
 if GameState.has_flag("promised_gift")
 	Tatay: And where are my socks?
-	Me: ...I owe you ten pairs.
+	Me: ...I owe you a few pairs.
 Tatay: Now, where's my videoke?
-Me: Right where you left it, Tay.
-Me: There. I finally said it.
-Me: Come in, everyone.
+Me: Right where you left it.
+Me: Come in. All of you. Before I cry in front of the neighbors.
 if GameState.has_flag("promised_cooking")
-	Nanay: And the ham? Don't tell me you forgot your promise.
-	Me: Tomorrow. I'll cook. You sit.
+	Nanay: And who's cooking? I seem to remember a promise.
+	Me: Me. You sit and complain.
 if GameState.has_flag("kept_scarf")
-	Nanay: Is that my old scarf in your drawer?
+	Nanay: Is that my scarf on your chair?
 	Me: You said until you're back.
 if GameState.has_flag("promised_ate")
-	Ate: Every Christmas. You owe me a few.
-	Me: Then I'll start paying.
+	Ate: Christmas Eve, together. You owe me one.
+	Me: I know. I'm starting with this one.
 if GameState.has_flag("sang_with_lolo")
 	Ate: Who's singing first? Don't look at me.
-	Me: I know the low part now.
+	Me: I'll take the low part.
 => END
 
 ~ mistletoe_door
 Me: You stay right here, Lo. By the door.
-Me: So we've got a reason to stop and look back.
-Me: I looked back.
-Me: I can't get those years back, Lo. But I still have tonight.
-Me: Thank you for the light.
+Me: They left, and it hurt. I thought that meant they'd left me.
+Me: I didn't look back long enough to see them looking too.
+Me: Thanks for the light.
 if GameState.has_flag("all_notes")
-	Me: (All four of your notes, Lo.)
-	Me: Keep their place at the table. Give them your time.
-	Me: I will. Every Christmas, for as long as I have one.
+	Me: (All four notes, Lo. I kept them.)
+	Me: Keep their chairs where they are. Give them your time. I will.
 => END
 
 ~ keep_1
-Me: Nanay's plate. She always saved me the first serving.
+Me: Nanay's plate. The chipped one.
 => END
 
 ~ keep_2
-Me: Tatay's tape. He wrapped everything twice.
+Me: Tatay's tape. He never did find the end of it without me.
 => END
 
 ~ keep_3
-Me: Nanay's old phone. The calls always started with "Have you eaten?"
+Me: Nanay's old phone. Every call started with "Have you eaten?"
 => END
 
 ~ keep_4
-Me: Bunso's bear. Lolo stitched this ear back on.
+Me: Bunso's bear. Still keeping me company.
 => END

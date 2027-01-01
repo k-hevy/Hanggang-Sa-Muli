@@ -8,23 +8,22 @@ const LINES := {
 		"Nanay": ["There you are!", "Wash those hands first.", "Don't touch the ham yet!", "Stay close, the pot's hot."],
 		"Lolo": ["Apo! Come sing with me!", "Did I hit that note? I did.", "Your Lolo was famous once. In this sala."],
 		"Ate": ["You can't catch me!", "Stop copying me!", "Nanay, look at your favourite."],
-		"Bunso": ["Wait for meee!", "Up! Carry me!", "I want the star one."],
+		"Bunso": ["Wait for me!", "Up! Carry me!", "I want the star one."],
 	},
 	"level_2": {
 		"Lolo": ["*cough* I'm fine. Stop staring.", "You've grown again.", "Sit. Keep an old man company."],
 		"Tatay": ["Don't peek at yours.", "Tape, anak? Where's the tape?", "You're quiet today."],
-		"Nanay": ["We'll make do this year.", "Have you eaten?"],
+		"Nanay": ["We'll make do this year.", "Have you eaten?", "Where did I put that paper..."],
 	},
 	"level_3": {
-		"Nanay": ["Anak, have you seen my other slipper?", "Don't look at me like that.", "I'll call every Sunday.", "Come here a second."],
+		"Nanay": ["Did we pack the vitamins?", "Don't look at me like that.", "I'll call every Sunday.", "Come here a second."],
 		"Tatay": ["I'm fine. Just dust in my eye.", "Go to your Nanay."],
 		"Lolo": ["My apo...", "Is she gone already?"],
-		"Bunso": ["Is Nanay going to the mall?", "I'm coming too."],
+		"Bunso": ["I'm fine.", "Two years isn't that long... right?"],
 	},
 	"level_4": {
-		"Tatay": ["Come here, anak.", "I keep buying for six."],
-		"Ate": ["You okay?", "I keep expecting him to start singing.", "Sit with us."],
-		"Bunso": ["Is Lolo still sleeping?", "He said he'd teach me a song.", "Are you sad too?"],
+		"Ate": ["You okay?", "I keep expecting him to start singing.", "My bus is on the second."],
+		"Bunso": ["Dorm rules say no rice cooker.", "He never finished teaching me that song.", "You'll call, right?"],
 	},
 }
 

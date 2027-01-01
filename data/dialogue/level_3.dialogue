@@ -1,156 +1,148 @@
 ~ start
-Me: No. Not this night.
-Me: Take me back.
-Nanay: Anak? Help me with my suitcase. My flight's early.
-Me: ...
-Me: Last time, I locked myself in my room.
-Me: My chest hurts. I know exactly what happens tonight.
-Nanay: Anak? You look pale.
-- Please don't go.
-	Nanay: ...Who will pay for school, hm? Don't make this harder.
-	Me: I never knew her voice shook like that.
-- I'm here. I'll help.
+Me: No. Not this one.
+Me: Please, not tonight.
+Nanay: Anak, help me close this suitcase. Our flight's early.
+Me: "Our." Both of them.
+Me: The first time, I stayed in my room until I heard the van.
+Nanay: Anak? Say something.
+- Do you both have to go?
+	Nanay: ...If one of us stays, it's not enough for school and the medicine. We counted. Many times.
+- Okay. I'll help you pack.
 	do GameState.set_flag("helped_nanay")
-	Nanay: You will? I thought you'd hide in your room.
-	Me: I did. Last time.
-- Say nothing.
-	Nanay: Still angry. That's all right.
-	Me: I'm not. I just can't talk yet.
+	Nanay: You will? I thought you weren't speaking to me.
+- (Say nothing.)
+	Nanay: Still angry. That's fine. Be angry here, where I can see you.
 => END
 
 ~ finish
-Nanay: There, all zipped up.
-Nanay: Are you mad at me?
-- Yes. You'll be gone so long.
+Nanay: There. It closed. I don't know how, but it closed.
+Nanay: You're mad at us, aren't you?
+- Yes. You're leaving us here.
 	do GameState.set_flag("told_nanay_truth")
-	Nanay: I know. You're allowed to be mad. Just wait for me.
+	Nanay: I know. You're allowed. Just don't stay mad so long that you forget to answer.
 - No.
-	Nanay: You're a terrible liar, anak.
+	Nanay: You're a terrible liar.
 - (Hug her.)
-	Nanay: Go ahead. Let's just stay like this a while.
-Nanay: I'm leaving, but I'm coming back. I promise.
-Lolo: Apo... the parol. I don't think I can hang it anymore.
-Lolo: It's up to you...
-Nanay: Here. Keep this receipt... no, this. My old scarf.
-- I'll keep it forever.
+	Nanay: ...Okay. Okay. One minute. If I cry now I won't get on that plane.
+Nanay: It's two years. We'll come home.
+Me: Two years. Then two more. Then I stopped asking.
+Lolo: Apo... that parol. My arms can't lift it anymore.
+Lolo: Next one's yours.
+Nanay: Here. My old scarf. It's too hot to wear where we're going. That's a lie, just take it.
+- I'll keep it.
 	do GameState.set_flag("kept_scarf")
-	Nanay: Just until I'm back.
+	Nanay: Just until we're back.
 	Me: It's still in my drawer.
-- Take it with you, it's cold there.
-	Nanay: Look at you, worrying about me.
-	Nanay: Who taught you to be a parent?
+- Take it. It's cold there.
+	Nanay: Listen to you. Who taught you to be the parent?
+=> END
+
+~ ask
+Nanay: My phone. I think I left it in the back bedroom.
+Nanay: Can you get it, anak? It has all your pictures. I'm not leaving without them.
+=> END
+
+~ waiting
+Nanay: The phone, anak. Back bedroom. Quickly, before your Tatay asks me for the third time.
+=> END
+
+~ found
+Nanay: There it is. Thank you.
+Nanay: I'll call you on this every Sunday. You'd better pick up.
 => END
 
 ~ photo
-Me: A photo of all of us. Back when no one was missing.
-Me: I'm frowning. I didn't want my picture taken.
-Me: Turns out this was the only one like it.
+Me: The last one with all of us in it. I wouldn't smile.
 => END
 
 ~ lolo_room
-Me: He's just sitting on the edge of the bed, still out of breath.
-Me: He doesn't sing anymore. He only hums.
-Me: I should've come in here more.
-Lolo: Is that you, apo? Sit. My legs won't.
-- I'll take care of you while she's away.
+Lolo: Is that you, apo? Sit. I'd stand, but my legs are on strike.
+Me: He used to fill the whole house. Now he barely fills the bed.
+- I'll take care of you while they're away.
 	do GameState.set_flag("cared_for_lolo")
-	Lolo: Then you'd better learn which pills are the white ones.
-	Me: I did learn. Too slowly.
-- Aren't you sad she's leaving?
-	Lolo: Sad? Of course. But doors open both ways.
-- Hum something for me.
-	Lolo: Hm, hm-hm... that's all the breath I've got.
-	Me: It's enough. It's more than enough.
+	Lolo: Then learn which pills are the white ones. There are two white ones. Good luck.
+- Aren't you sad they're leaving?
+	Lolo: Of course. He's my son. But I can't feed him anymore. He has to feed you.
+- Sing something for me.
+	Lolo: Hm... hm-hm... that's all the breath I have tonight.
+	Me: That's enough, Lo.
 => END
 
 ~ luggage
-Me: That suitcase is huge.
-Me: The house feels so small without Nanay.
-Me: I wanted to hide her shoes so she couldn't go.
+Me: Two suitcases by the door. The house already sounds bigger.
+Me: I wanted to hide Nanay's shoes.
 => END
 
 ~ passport
-Me: A passport and a contract. Two years.
-Me: Two, they said. How many has it been now?
-Me: I stopped counting.
+Me: Two passports, two contracts. "Twenty-four months."
 => END
 
 ~ bunso
-Me: Bunso's clinging tight to Nanay's leg.
-Me: Won't let go.
-Me: I wanted to do that too. But I was "too big" for it.
-Bunso: Tell her to put me in the bag. I'm small!
-- You're too cute to fit.
-	Bunso: Then make her stay.
-	Me: I tried. In my head, I tried so hard.
-- Come here. Hold my hand instead.
+Me: Bunso's been staring at the same phone screen for an hour.
+Bunso: I'm not crying. The screen's just bright.
+Bunso: You're not leaving too, are you?
+- No. I'm staying right here.
 	do GameState.set_flag("held_bunso")
-	Bunso: ...You won't go too?
-	Me: ...
 	Bunso: Promise?
-	Me: I'll come back. I promise.
+	Me: Promise.
+	Me: And I did stay. I was the only one who did.
+- I don't know. Maybe someday.
+	Bunso: Wow. At least lie properly.
 => END
 
 ~ tatay_door
-Tatay: I'll just be outside, anak.
-Tatay: I can't watch her carry that suitcase out.
-Me: Tatay's crying.
-Me: I'd never seen that before. Or maybe I just never looked.
-Tatay: Don't tell them you saw this.
-Tatay: One day it'll be me with the suitcase. Will you be angry at me too?
+Tatay: I'm just checking if the van's here.
+Me: The van's not due for an hour. His eyes are red.
+Tatay: Don't tell your mother. One of us has to look like we know what we're doing.
 - It's okay to cry, Tay.
-	Tatay: Is it? Nobody told me.
-	Me: Nobody told me either.
-- Stand beside him quietly.
-	Tatay: ...Thanks. That's better than talking.
-- Go inside, she needs you.
-	Tatay: You're right. One minute. Then I'll be brave.
+	Tatay: If I start, I'll unpack.
+- (Stand beside him.)
+	Tatay: ...Thanks, anak.
+- Do you want to go?
+	Tatay: No.
+	Tatay: But I want you to eat three times a day more than I want to stay.
+	Me: He never said that the first time. I wasn't there to hear it.
 => END
 
 ~ taxi
-Me: Honking. The ride's already outside.
-Me: It's still early. Why is it here already?
-Me: Not yet, kuya. Just a little longer.
+Me: The van's honking. It's early.
+Me: Not yet, kuya. Drive around the block or something.
 => END
 
 ~ echo
-Me: She did come back. I'm the one who stopped coming home.
-Me: ...One more. I already know which.
+Me: They didn't want to go.
+Me: ...That doesn't make the house less empty. But they didn't want to.
 => END
 
 ~ balikbayan
-Me: A box with nothing in it yet.
-Nanay: I'm going to fill that with chocolate for you, anak.
-Me: I'd rather have you come home.
+Nanay: When that box arrives, it'll be full of chocolates.
+Me: I didn't want chocolates.
 => END
 
 ~ videoke_quiet
-Me: No one's singing. It's already under a cloth.
+Me: Tatay put a cloth over it. Nobody asked him why.
 => END
 
 ~ talk_nanay
-Nanay: Ask me anything. I've got until the taxi.
-- Will you miss me?
-	Nanay: Every meal. Every morning. Every stupid commercial with a child in it.
-	Me: She never said that the first time. Did I ever ask?
+Nanay: Ask me anything. I have until the van.
+- Will you miss us?
+	Nanay: Every meal. Every morning. Every time I see somebody else's kid.
 - What if you forget us?
-	Nanay: Then why is half my suitcase your photos?
-- Eat before you go.
-	Nanay: *laughs* Now you're stealing my lines.
+	Nanay: Then why is half my suitcase your pictures?
+- Have you eaten?
+	Nanay: Ha. Now you're stealing my lines.
 => END
 
 ~ leave
-Me: Here. In the hallway. Where I used to hide and listen.
-- Go back now.
+Me: This is where I was supposed to say goodbye.
+- Say it, then go back.
 	do GameState.set_flag("go_back")
-	Nanay: Anak! Text me, okay? Always reply.
-	Me: ...I will, Nay. This time I will.
-- Stay until the taxi leaves.
-	Me: I missed this goodbye once. Not yet.
+	Nanay: Text us, okay? Even just "I ate."
+	Me: Bye, Nay. Bye, Tay. Take care.
+- Stay until the van leaves.
+	Me: I missed this once. Not yet.
 => END
 
-
 ~ lolo_note
-Lolo (note): (a note in shaky handwriting)
-Lolo (note): When someone has to leave, don't count the days. Keep their place at the table.
+Lolo (note): When somebody has to leave, don't count the days. Just keep their chair where it is.
 => END

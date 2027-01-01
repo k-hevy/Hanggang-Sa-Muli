@@ -36,6 +36,11 @@ func _ready() -> void:
 	interacted.connect(_on_interacted)
 
 
+## Swaps which "~ title" plays next, without changing the sound or the setting above.
+func set_title(next: String) -> void:
+	_trigger.title = next
+
+
 func _on_interacted(_by: Node) -> void:
 	Audio.play_varied(LOOK_SOUNDS.get(title, "interact_look"))
 	var switch := get_node_or_null(also_toggles) as Switch

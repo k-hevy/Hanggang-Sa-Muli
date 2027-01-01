@@ -4,10 +4,10 @@ extends ColorRect
 
 const PAGES := [
 	# flag, photo, line
-	["level_1_done", "family", "The first one. Everybody was loud, and nobody was leaving."],
-	["level_2_done", "tatay", "Handmade gifts. Tatay pretended it didn't bother him."],
-	["level_3_done", "nanay", "The year Nanay left with one big bag. She said she'd call."],
-	["level_4_done", "lolo", "The quiet one. His chair, his song, and us not knowing what to say."],
+	["level_1_done", "family", "Ten years ago. Everybody was loud, and nobody was leaving."],
+	["level_2_done", "tatay", "Small gifts, a new cough, and a flyer about working abroad."],
+	["level_3_done", "nanay", "Two suitcases. They said two years."],
+	["level_4_done", "lolo", "The quiet one. His chair, and everyone getting ready to go."],
 ]
 
 
