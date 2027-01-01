@@ -30,6 +30,7 @@ Nanay: Why are you crying?
 - It's just the smoke.
 	Nanay: Oh, please. Go open a door, then.
 	Me: Even here, I still can't say it.
+Tatay: Save me a plate! The high score comes first.
 Lolo: It's midnight! Merry Christmas!
 Me: Just five more minutes...
 Nanay: Next year, you cook it and I'll just sit.
@@ -155,4 +156,20 @@ Me: If I hold it, this ends.
 ~ lolo_note
 Lolo (note): (a note in shaky handwriting)
 Lolo (note): Apo, the pot is never really about the food. It's so everyone stays in one room.
+=> END
+
+
+~ talk_tatay
+Tatay: There's my helper! Quick, which song should I sing?
+Me: He's here. No screen, no lag. Just him.
+- Your favorite one, Tay.
+	Tatay: Good answer! That's the only one I know anyway.
+	Me: I used to cover my ears. I wouldn't now.
+- Will you always be here for Christmas?
+	Tatay: Where else would I be, anak?
+	Me: Far. Very far.
+- Can I just stand here with you?
+	Tatay: Hm? Sure. You're being sweet. What did you break?
+	Me: Nothing yet.
+Tatay: Go help your Nanay. If I go in there, she'll make me chop onions.
 => END

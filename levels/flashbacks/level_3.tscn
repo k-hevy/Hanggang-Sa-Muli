@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b8nau74h86sr6"]
 
+[ext_resource type="PackedScene" path="res://entities/weather/rain.tscn" id="rain_s"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_ll1m1"]
 [ext_resource type="Resource" uid="uid://douu6qe3v5m1k" path="res://data/dialogue/level_3.dialogue" id="2_7ei7j"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="3_qtil0"]
@@ -292,6 +293,8 @@ prompt_text = "Read: Lolo's note"
 
 [node name="WayHome" parent="." index="17" unique_id=1213556894 instance=ExtResource("mistle")]
 transform = Transform3D(-3.934025e-08, -0.9, 0, 0.9, -3.934025e-08, 0, 0, 0, 0.9, 6.0331206, 0.77248716, 0.28283226)
+
+[node name="Rain" parent="." instance=ExtResource("rain_s")]
 
 [editable path="Examinables/photo"]
 [editable path="Examinables/lolo_room"]

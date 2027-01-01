@@ -131,3 +131,20 @@ Me: This is the last one, isn't it?
 Lolo (note): (a note in shaky handwriting)
 Lolo (note): By the time you read this, my chair is empty. Sit with each other anyway.
 => END
+
+
+~ talk_tatay
+Tatay: Anak. Have you slept at all?
+Me: His suitcase is already by the door. I forgot that part.
+Tatay: I leave to join your Nanay after New Year.
+- Do you really have to go?
+	Tatay: The bills don't stop for grief, anak.
+	Me: He said it to the floor, not to me.
+- Who will look after us?
+	Tatay: Your tita. And you. I'm sorry it has to be you.
+- I'll take care of the house, Tay.
+	Tatay: ...When did you get so tall?
+	Me: You missed some of it. So did I.
+Tatay: Your Lolo made me promise. Hang the parol, even if no one feels like it.
+Tatay: I can't even look at it. Maybe you can.
+=> END

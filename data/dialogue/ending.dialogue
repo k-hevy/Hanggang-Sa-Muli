@@ -50,10 +50,16 @@ Bunso: We brought spaghetti. Ate said you hadn't cooked a thing.
 if GameState.has_flag("told_bunso")
 	Bunso: And I waved at your parol from the corner.
 Me: She was right. There's only water in the fridge.
-Tatay: Anak, I'm on video. Next Christmas, I'll be there.
+Tatay: Make room. This bag is heavy.
+Me: Tay? You're supposed to be abroad.
+Tatay: Your Nanay said you might answer this year. I wasn't going to hear it through a screen.
 if GameState.has_flag("thanked_tatay")
-	Tatay: Just seeing you all is enough for me.
-Me: I'll be waiting for you, Tay.
+	Tatay: This is still more than enough, anak.
+if GameState.has_flag("promised_gift")
+	Tatay: And where are my socks?
+	Me: ...I owe you ten pairs.
+Tatay: Now, where's my videoke?
+Me: Right where you left it, Tay.
 Me: There. I finally said it.
 Me: Come in, everyone.
 if GameState.has_flag("promised_cooking")

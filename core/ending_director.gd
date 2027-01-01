@@ -81,7 +81,7 @@ func _run() -> void:
 		warm.tween_property(house, "light_color", Color(1.0, 0.72, 0.38), 2.0)
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
-	await get_tree().create_timer(3.4).timeout   # let all of them get inside
+	await get_tree().create_timer(4.1).timeout   # let all of them get inside
 	await _say(guests_line)
 	await _say(mistletoe_line)
 

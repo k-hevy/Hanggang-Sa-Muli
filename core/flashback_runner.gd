@@ -17,6 +17,12 @@ func _ready() -> void:
 	Events.task_requested.connect(_on_task_requested)
 
 
+## Quitting to the menu during a memory: the house is out of the tree, so free it here.
+func _exit_tree() -> void:
+	if world and not world.is_inside_tree():
+		world.queue_free()
+
+
 func _on_task_requested(task: Task) -> void:
 	if _busy:
 		return
@@ -34,11 +40,9 @@ func _travel(task: Task) -> void:
 		GameState.set_flag(&"first_touch")
 		Audio.present.stop()
 		Audio.music.stop()
-		Player.freeze(self)
 		await get_tree().create_timer(1.0).timeout
 		Audio.play_sfx("first_touch")
 		await DialogueTrigger.show_line(load("res://data/dialogue/opening.dialogue"), "first_touch", load("res://ui/balloons/balloon_cold.tscn"))
-		Player.unfreeze(self)
 	Audio.play_sfx("memory_in")
 	await Transition.fade_out()
 	_hide_world()

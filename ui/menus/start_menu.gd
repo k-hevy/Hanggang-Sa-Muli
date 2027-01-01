@@ -8,7 +8,9 @@ const GAME_SCENE := "res://main.tscn"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	start_button.pressed.connect(func(): get_tree().change_scene_to_file(GAME_SCENE))
+	start_button.pressed.connect(func():
+		Audio.play_sfx("game_start")
+		get_tree().change_scene_to_file(GAME_SCENE))
 	quit_button.pressed.connect(get_tree().quit)
 	start_button.grab_focus()
 	quit_button.visible = not OS.has_feature("web")

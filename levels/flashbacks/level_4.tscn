@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dnsbr1tnbanvg"]
 
+[ext_resource type="PackedScene" path="res://entities/weather/rain.tscn" id="rain_s"]
+[ext_resource type="PackedScene" path="res://entities/characters/tatay/tatay.tscn" id="tatay_s"]
 [ext_resource type="PackedScene" uid="uid://cfrqpfaqxyy8x" path="res://levels/flashbacks/flashback_base.tscn" id="1_r2umn"]
 [ext_resource type="Resource" uid="uid://eyevme7w2e1d" path="res://data/dialogue/level_4.dialogue" id="2_3x6gf"]
 [ext_resource type="PackedScene" uid="uid://br35qftd51o5i" path="res://entities/props/examinables/examinable.tscn" id="3_yxnds"]
@@ -232,6 +234,11 @@ prompt_text = "Read: Lolo's note"
 
 [node name="WayHome" parent="." index="15" unique_id=1216107989 instance=ExtResource("mistle")]
 transform = Transform3D(-6.8313617e-09, -0.15628333, -0.8863269, 0.9, -3.934025e-08, 0, -3.874258e-08, -0.8863269, 0.15628333, -3.1939504, 1.5272256, 2.4147177)
+
+[node name="Tatay" parent="." instance=ExtResource("tatay_s")]
+transform = Transform3D(0.50000, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.50000, -4.6, 0.0, -1.4)
+
+[node name="Rain" parent="." instance=ExtResource("rain_s")]
 
 [editable path="Examinables/chair"]
 [editable path="Examinables/photo"]

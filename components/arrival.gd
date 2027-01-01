@@ -9,9 +9,10 @@ extends Node
 @export var seconds := 1.6
 ## Where each person ends up (world position). Edit to restage the ending.
 @export var spots: Dictionary[String, Vector3] = {
-	"Nanay": Vector3(-1.65, 0.0, -3.6),
+	"Nanay": Vector3(-1.55, 0.0, -3.5),
 	"Ate": Vector3(0.15, 0.0, -3.55),
-	"Bunso": Vector3(-2.75, 0.0, -3.75),
+	"Bunso": Vector3(-2.9, 0.0, -3.7),
+	"Tatay": Vector3(-2.2, 0.0, -3.8),
 }
 
 

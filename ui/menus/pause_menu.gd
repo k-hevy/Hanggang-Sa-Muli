@@ -5,6 +5,8 @@ class_name PauseMenu
 @onready var resume_button: Button = %ResumeButton
 @onready var quit_button: Button = %QuitButton
 
+var _hidden_hud: Array[Node] = []   ## HUD layers hidden while paused
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # keep working while the game is paused
@@ -44,6 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open() -> void:
 	show()
+	# so the interact button and objective do not show through the dimmed screen
+	_hidden_hud = get_tree().get_nodes_in_group(&"hud").filter(func(n: Node) -> bool: return n.visible)
+	for layer in _hidden_hud:
+		layer.hide()
 	Audio.play_sfx("ui_pause")
 	get_tree().paused = true
 	Player.freeze(self, true)
@@ -55,6 +61,10 @@ func close() -> void:
 		if child is MemoryAlbum:
 			child.queue_free()
 	hide()
+	for layer in _hidden_hud:
+		if is_instance_valid(layer):
+			layer.show()
+	_hidden_hud.clear()
 	get_tree().paused = false
 	Player.unfreeze(self)
 

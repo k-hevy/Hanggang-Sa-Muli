@@ -4,6 +4,7 @@ extends Label3D
 
 const LINES := {
 	"level_1": {
+		"Tatay": ["Anak! Taste-tester reporting?", "Who moved my microphone?", "Big boy now, ha?"],
 		"Nanay": ["There you are!", "Wash those hands first.", "Don't touch the ham yet!", "Stay close, the pot's hot."],
 		"Lolo": ["Apo! Come sing with me!", "Did I hit that note? I did.", "Your Lolo was famous once. In this sala."],
 		"Ate": ["You can't catch me!", "Stop copying me!", "Nanay, look at your favourite."],
@@ -21,6 +22,7 @@ const LINES := {
 		"Bunso": ["Is Nanay going to the mall?", "I'm coming too."],
 	},
 	"level_4": {
+		"Tatay": ["Come here, anak.", "I keep buying for six."],
 		"Ate": ["You okay?", "I keep expecting him to start singing.", "Sit with us."],
 		"Bunso": ["Is Lolo still sleeping?", "He said he'd teach me a song.", "Are you sad too?"],
 	},

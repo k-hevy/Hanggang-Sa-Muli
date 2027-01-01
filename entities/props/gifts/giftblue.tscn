@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.12, 0.26, 0.62, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="ribbon"]
+albedo_color = Color(0.93, 0.93, 0.95, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="body"]
+material = SubResource("paper")
+size = Vector3(0.3, 0.24, 0.3)
+
+[sub_resource type="BoxMesh" id="lid"]
+material = SubResource("paper")
+size = Vector3(0.33, 0.07, 0.33)
+
+[sub_resource type="BoxMesh" id="band_x"]
+material = SubResource("ribbon")
+size = Vector3(0.07, 0.246, 0.336)
+
+[sub_resource type="BoxMesh" id="band_z"]
+material = SubResource("ribbon")
+size = Vector3(0.336, 0.246, 0.07)
+
+[sub_resource type="TorusMesh" id="loop"]
+material = SubResource("ribbon")
+inner_radius = 0.035
+outer_radius = 0.065
+
+[node name="GiftBlue" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.120, 0)
+mesh = SubResource("body")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.208, 0)
+mesh = SubResource("lid")
+
+[node name="RibbonA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123, 0)
+mesh = SubResource("band_x")
+
+[node name="RibbonB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123, 0)
+mesh = SubResource("band_z")
+
+[node name="BowLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, -0.866, 0, 0, 0, -1, 0.866, 0.5, 0, -0.05, 0.290, 0)
+mesh = SubResource("loop")
+
+[node name="BowRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0.866, 0, 0, 0, -1, -0.866, 0.5, 0, 0.05, 0.290, 0)
+mesh = SubResource("loop")

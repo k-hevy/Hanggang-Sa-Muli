@@ -14,35 +14,35 @@ var _open := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var back := _box(Color(0.13, 0.08, 0.06, 0.92), GOLD, 18, 3)
-	back.set_content_margin_all(10.0)
-	back.content_margin_right = 22.0
+	var back := _box(Color(0.13, 0.08, 0.06, 0.92), GOLD, 13, 2)
+	back.set_content_margin_all(6.0)
+	back.content_margin_right = 14.0
 	back.shadow_color = Color(0, 0, 0, 0.45)
 	back.shadow_size = 10
 	add_theme_stylebox_override("panel", back)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation", 9)
 	add_child(row)
 	var key := Label.new()
 	key.text = "E"
-	key.custom_minimum_size = Vector2(46, 46)
+	key.custom_minimum_size = Vector2(32, 32)
 	key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	key.add_theme_font_size_override("font_size", 28)
+	key.add_theme_font_size_override("font_size", 20)
 	key.add_theme_color_override("font_color", INK)
 	var cap := _box(CREAM, GOLD.darkened(0.35), 10, 0)
-	cap.border_width_bottom = 5   # looks like a key you can push
+	cap.border_width_bottom = 4   # looks like a key you can push
 	key.add_theme_stylebox_override("normal", cap)
 	row.add_child(key)
 	var words := VBoxContainer.new()
 	words.add_theme_constant_override("separation", -4)
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(words)
-	_verb.add_theme_font_size_override("font_size", 26)
+	_verb.add_theme_font_size_override("font_size", 19)
 	_verb.add_theme_color_override("font_color", CREAM)
 	words.add_child(_verb)
-	_thing.add_theme_font_size_override("font_size", 18)
+	_thing.add_theme_font_size_override("font_size", 14)
 	_thing.add_theme_color_override("font_color", GOLD)
 	words.add_child(_thing)
 	for child: Control in [row, key, words, _verb, _thing]:

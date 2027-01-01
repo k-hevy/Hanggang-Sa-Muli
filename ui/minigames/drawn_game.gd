@@ -48,7 +48,6 @@ func _ready() -> void:
 
 
 func start() -> void:
-	fails = 0
 	clock = 0.0
 	_fade = 0.0
 	_say = ""

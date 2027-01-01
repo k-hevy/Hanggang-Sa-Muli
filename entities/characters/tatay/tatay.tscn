@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/characters/tatay/Character_Male_52.fbx" id="model"]
+[ext_resource type="Script" path="res://components/character_pose.gd" id="pose"]
+[ext_resource type="Script" path="res://components/idle_life.gd" id="idle"]
+
+[node name="Tatay" instance=ExtResource("model")]
+
+[node name="CharacterPose" type="Node" parent="."]
+script = ExtResource("pose")
+
+[node name="IdleLife" type="Node" parent="."]
+script = ExtResource("idle")

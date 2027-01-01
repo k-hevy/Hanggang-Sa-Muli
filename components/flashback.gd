@@ -33,10 +33,10 @@ const FLOATING := preload("res://components/floating.gd")
 ## Who you have to check on in each memory before the activity will start:
 ## the node to interact with -> the name shown in the objective.
 const MUST_TALK := {
-	"level_1": {"talk_nanay": "Nanay", "lolo_song": "Lolo", "kids": "Ate and Bunso"},
+	"level_1": {"talk_nanay": "Nanay", "talk_tatay": "Tatay", "lolo_song": "Lolo", "kids": "Ate and Bunso"},
 	"level_2": {"talk_nanay": "Nanay", "talk_tatay": "Tatay", "lolo_blanket": "Lolo"},
 	"level_3": {"talk_nanay": "Nanay", "tatay_door": "Tatay", "lolo_room": "Lolo", "bunso": "Bunso"},
-	"level_4": {"siblings": "Ate and Bunso", "photo": "Lolo's photo", "chair": "Lolo's chair"},
+	"level_4": {"talk_tatay": "Tatay", "siblings": "Ate and Bunso", "photo": "Lolo's photo", "chair": "Lolo's chair"},
 }
 
 var _waiting := {}   # Interactable -> name, for those not checked on yet
@@ -307,8 +307,6 @@ func _show_mistletoe() -> void:
 	var model := get_node("WayHome") as Node3D   # placed in each level's scene
 	mistletoe.position = model.position + Vector3.UP * 0.15
 	model.show()
-	var hover := FLOATING.new()
-	model.add_child(hover)
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	shape.shape.size = Vector3(0.55, 0.65, 0.55)
@@ -318,7 +316,7 @@ func _show_mistletoe() -> void:
 	light.omni_range = 1.3
 	mistletoe.add_child(light)
 	add_child(mistletoe)
-	mistletoe.interacted.connect(_use_mistletoe.bind(model, hover))
+	mistletoe.interacted.connect(_use_mistletoe.bind(model))
 	SPARKLE.glitter(mistletoe)
 	var path := SPARKLE_PATH.new()
 	path.goal = mistletoe
@@ -334,13 +332,12 @@ func _show_mistletoe() -> void:
 		_objective("The mistletoe is %s." % mistletoe_hint)
 
 
-func _use_mistletoe(_by: Node, model: Node3D, hover: Node) -> void:
+func _use_mistletoe(_by: Node, model: Node3D) -> void:
 	if _holding_mistletoe or _has_left:
 		return
 	_holding_mistletoe = true
 	# it rises into your hands while you decide
 	var resting := model.transform
-	hover.process_mode = Node.PROCESS_MODE_DISABLED
 	SPARKLE.burst(self, model.global_position)
 	Audio.play_sfx("pickup_mistletoe")
 	FLOATING.present(model)
@@ -358,7 +355,6 @@ func _use_mistletoe(_by: Node, model: Node3D, hover: Node) -> void:
 	else:   # not yet: it floats back to where it was
 		model.create_tween().tween_property(model, "transform", resting, 0.6).set_trans(Tween.TRANS_SINE)
 		await get_tree().create_timer(0.6).timeout
-		hover.process_mode = Node.PROCESS_MODE_INHERIT
 		_holding_mistletoe = false
 
 

@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/loops/rain.ogg" id="sound"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.7, 0.8, 1, 0.45)
+
+[sub_resource type="BoxMesh" id="drop"]
+material = SubResource("mat")
+size = Vector3(0.012, 0.35, 0.012)
+
+[node name="Rain" type="Node3D"]
+
+[node name="Front" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6.0)
+amount = 260
+lifetime = 0.45
+preprocess = 0.5
+mesh = SubResource("drop")
+emission_shape = 3
+emission_box_extents = Vector3(7.6, 0.1, 1.1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 8.5
+initial_velocity_max = 10.0
+
+[node name="Back" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7.0)
+amount = 260
+lifetime = 0.45
+preprocess = 0.5
+mesh = SubResource("drop")
+emission_shape = 3
+emission_box_extents = Vector3(7.6, 0.1, 1.1)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 8.5
+initial_velocity_max = 10.0
+
+[node name="West" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 4, 0.5)
+amount = 260
+lifetime = 0.45
+preprocess = 0.5
+mesh = SubResource("drop")
+emission_shape = 3
+emission_box_extents = Vector3(1.1, 0.1, 5.2)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 8.5
+initial_velocity_max = 10.0
+
+[node name="East" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 4, 0.5)
+amount = 260
+lifetime = 0.45
+preprocess = 0.5
+mesh = SubResource("drop")
+emission_shape = 3
+emission_box_extents = Vector3(1.1, 0.1, 5.2)
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 8.5
+initial_velocity_max = 10.0
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -14.0
+autoplay = true

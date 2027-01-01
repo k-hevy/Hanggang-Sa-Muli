@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://oxd10it6fm0x"]
 
+[ext_resource type="PackedScene" uid="uid://p3txtefbfc11" path="res://assets/kit/props/box.glb" id="balikbayan"]
+[ext_resource type="PackedScene" path="res://entities/characters/tatay/tatay.tscn" id="tatay_s"]
 [ext_resource type="PackedScene" uid="uid://u0gnaprhvaop" path="res://levels/house/house.tscn" id="1_getpj"]
 [ext_resource type="PackedScene" uid="uid://conhj0n6vdapn" path="res://entities/props/tasks/task_prop_1.tscn" id="2_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cddp8my2jh6s0" path="res://entities/props/mistletoe.tscn" id="3_074og"]
@@ -15,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dran71fpp7v5d" path="res://ui/balloons/balloon_warm.tscn" id="12_82xsv"]
 [ext_resource type="PackedScene" uid="uid://omynleassfdm" path="res://phone_ui/phone_ui.tscn" id="12_a6jrf"]
 [ext_resource type="Script" uid="uid://dimirxmxdohig" path="res://components/spinner.gd" id="12_xuqvo"]
-[ext_resource type="PackedScene" uid="uid://p3txtefbfc11" path="res://assets/kit/props/box.glb" id="13_qsp4k"]
+[ext_resource type="PackedScene" path="res://entities/props/gifts/giftred.tscn" id="13_qsp4k"]
 [ext_resource type="PackedScene" uid="uid://dbdj6htuylsof" path="res://ui/prompt.tscn" id="13_xuqvo"]
 [ext_resource type="Script" uid="uid://cqa3qh84ef7de" path="res://components/dialogue_trigger.gd" id="14_qsp4k"]
 [ext_resource type="Script" uid="uid://cnbqcinf2xbhp" path="res://core/stage_camera.gd" id="15_getpj"]
@@ -39,8 +41,8 @@
 [ext_resource type="Script" uid="uid://cbyx80rv2uwbx" path="res://components/keepsakes.gd" id="keeps"]
 [ext_resource type="Script" uid="uid://msre5tt1wplq" path="res://components/kit_piece.gd" id="kitp"]
 [ext_resource type="PackedScene" uid="uid://grrq0htqic4s" path="res://assets/kit/props/PSX_Food.glb" id="kit_PSX_"]
-[ext_resource type="PackedScene" uid="uid://csoenqmr66we6" path="res://assets/kit/props/box2.glb" id="m_box2"]
-[ext_resource type="PackedScene" uid="uid://dlrqso42okasu" path="res://assets/kit/props/box3.glb" id="m_box3"]
+[ext_resource type="PackedScene" path="res://entities/props/gifts/giftgreen.tscn" id="m_box2"]
+[ext_resource type="PackedScene" path="res://entities/props/gifts/giftblue.tscn" id="m_box3"]
 [ext_resource type="PackedScene" uid="uid://b2y7ccql5tr0i" path="res://assets/kit/props/cup.glb" id="m_cup"]
 [ext_resource type="PackedScene" uid="uid://dlqqisq77dg2g" path="res://assets/kit/props/cup2.glb" id="m_cup2"]
 [ext_resource type="PackedScene" uid="uid://cmtpvou75fmy8" path="res://assets/kit/props/photoFrame.glb" id="m_photoFrame"]
@@ -236,7 +238,7 @@ shape = SubResource("BoxShape3D_4k2k6")
 [node name="Visual" parent="World/Examinables/box" index="1" unique_id=573185333]
 visible = false
 
-[node name="Model" parent="World/Examinables/box" unique_id=534047505 instance=ExtResource("13_qsp4k")]
+[node name="Model" parent="World/Examinables/box" unique_id=534047505 instance=ExtResource("balikbayan")]
 transform = Transform3D(-0.45516214, 0, 0.6334251, 0, 0.78, 0, -0.6334251, 0, -0.45516214, 0, 0, -0.3)
 
 [node name="photos" parent="World/Examinables" unique_id=1927362375 instance=ExtResource("8_0odxb")]
@@ -408,6 +410,9 @@ transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -2.8, 0, -3.2)
 
 [node name="CharacterPose" type="Node" parent="World/Guests/Bunso" unique_id=2034168298]
 script = ExtResource("g_pose")
+
+[node name="Tatay" parent="World/Guests" instance=ExtResource("tatay_s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -3.2)
 
 [node name="WindowLight" type="OmniLight3D" parent="World" unique_id=407694190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -4.1)
@@ -670,7 +675,10 @@ metadata/_custom_type_script = "uid://cqa3qh84ef7de"
 
 [node name="Prompt" parent="." unique_id=218368124 instance=ExtResource("13_xuqvo")]
 
-[node name="PauseMenu" parent="." unique_id=430045580 instance=ExtResource("21_getpj")]
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="PauseMenu" parent="PauseLayer" unique_id=430045580 instance=ExtResource("21_getpj")]
 visible = false
 
 [editable path="World/TaskProps/TaskProp1"]

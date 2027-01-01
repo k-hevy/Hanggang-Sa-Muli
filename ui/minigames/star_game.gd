@@ -26,9 +26,10 @@ func _ready() -> void:
 
 
 func start() -> void:
-	var pool := range(BULBS)
-	pool.shuffle()
-	_puzzle.assign(pool.slice(0, scrambled))
+	if _puzzle.is_empty():   # leaving and coming back keeps the same puzzle
+		var pool := range(BULBS)
+		pool.shuffle()
+		_puzzle.assign(pool.slice(0, scrambled))
 	super()
 
 
