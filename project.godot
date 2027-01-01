@@ -31,6 +31,8 @@ runtime/balloon_path="uid://b0v70fqw8lo28"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="res://assets/ui/cursor_parol.png"
+mouse_cursor/custom_image_hotspot=Vector2(3, 3)
 
 [editor_plugins]
 

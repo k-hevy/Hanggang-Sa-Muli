@@ -4,10 +4,10 @@ extends ColorRect
 
 const PAGES := [
 	# flag, photo, line
-	["level_1_done", "family", "Ten years ago. Everybody was loud, and nobody was leaving."],
-	["level_2_done", "tatay", "Small gifts, a new cough, and a flyer about working abroad."],
-	["level_3_done", "nanay", "Two suitcases. They said two years."],
-	["level_4_done", "lolo", "The quiet one. His chair, and everyone getting ready to go."],
+	["level_1_done", "album_1", "Ten years ago. Everybody was loud, and nobody was leaving."],
+	["level_2_done", "album_2", "Small gifts, a new cough, and a flyer about working abroad."],
+	["level_3_done", "album_3", "Two suitcases. They said two years."],
+	["level_4_done", "album_4", "The quiet one. His chair, and everyone getting ready to go."],
 ]
 
 
@@ -27,9 +27,9 @@ func _ready() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 18)
 		var photo := TextureRect.new()
-		photo.custom_minimum_size = Vector2(110, 90)
+		photo.custom_minimum_size = Vector2(144, 108)
 		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		if done:
 			photo.texture = load("res://assets/portraits/%s.jpg" % PAGES[i][1])
 		row.add_child(photo)

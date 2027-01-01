@@ -17,6 +17,8 @@ enum State { LOCKED, READY, ACTIVE, DONE }
 @export var warmth: Warmth
 @export var flashback_scene: PackedScene
 
+var _shimmer := AudioStreamPlayer3D.new()   # soft glitter around the prop that is waiting
+
 var state: State = State.LOCKED:
 	set(value):
 		if state == value:
@@ -28,11 +30,33 @@ var state: State = State.LOCKED:
 func _ready() -> void:
 	add_to_group(&"tasks")
 	interactable.prompt_text = prompt
+	_add_shimmer()
 	interactable.interacted.connect(_on_interacted)
 	GameState.flag_changed.connect(_on_flag_changed)
 	state_changed.connect(_on_state_changed)
 	_refresh_lock()
 	_sync_interactable()
+
+
+func _add_shimmer() -> void:
+	var stream := Audio.sfx["prop_shimmer"].duplicate() as AudioStreamWAV
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = int(stream.get_length() * stream.mix_rate)
+	_shimmer.stream = stream
+	_shimmer.volume_db = -14.0    # louder or softer: change this
+	_shimmer.max_distance = 5.0   # how far away you can hear it
+	_shimmer.tree_entered.connect(_sync_shimmer, CONNECT_DEFERRED)
+	interactable.add_child.call_deferred(_shimmer)
+
+
+## Plays only while the prop is waiting for you.
+func _sync_shimmer() -> void:
+	if not _shimmer.is_inside_tree():
+		return
+	if state != State.READY:
+		_shimmer.stop()
+	elif not _shimmer.playing:
+		_shimmer.play()
 
 
 func complete() -> void:
@@ -73,6 +97,7 @@ func _refresh_lock() -> void:
 
 func _on_state_changed(_s: State) -> void:
 	_sync_interactable()
+	_sync_shimmer()
 	if warmth == null:
 		return
 	match state:

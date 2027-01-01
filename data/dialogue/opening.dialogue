@@ -42,7 +42,7 @@ Me: Or is this what Lolo meant? Is this what you wanted me to hold on to, Lo?
 => END
 
 ~ table
-Me: I should put the extra chairs away. It's only ever me.
+Me: I should put the extra chairs away. 
 Me: ...But that one's Nanay's, by the kitchen. She never sat in it for more than a minute.
 Me: And Lolo's at the end, so he could see everybody.
 Me: Fine. They can stay.
@@ -99,7 +99,7 @@ Me: Pretty sure it was so I'd have company. It didn't work. Mostly.
 
 ~ box_now
 Me: A balikbayan box from Nanay and Tatay. I haven't opened it.
-Me: They keep sending things. I keep wanting people.
+Me: They keep sending things. 
 => END
 
 ~ videoke_now
@@ -109,13 +109,14 @@ Me: Tatay's videoke. I wonder if anyone's ever going to switch this thing on aga
 ~ first_touch
 Me: Wait... is it glowing?
 Me: Okay, why is it glowing?
-Me: It's warm. It's a dead leaf, why is it warm?
+Me: Why is the kaldero doing that?
 Me: Wait, wait, what's happening...
 Me: Huh... HUH?
 => END
 
 ~ back_1
-Me: ...I'm back. Same fan. Same dust.
+Me: ...I'm back?
+Me: What was that? a dream?
 Me: My hands still smell like garlic.
 - That was real.
 	Me: I'm not crazy. And if I am, let me be crazy just for tonight.
@@ -123,7 +124,9 @@ Me: My hands still smell like garlic.
 	Me: Since when do dreams leave onion under your fingernails?
 - I want to go back.
 	Me: Everybody was right there. Nobody had anywhere else to be.
-Me: The light's still on. Lolo's light.
+Me: What in the world is happening? Was that magic?
+Me: Was that because of...
+Me: The mistletoe?
 => END
 
 ~ back_2
@@ -156,7 +159,7 @@ Me: I wanted them to see that and stay.
 Me: ...
 Me: Look at me. Crying in the dark like an idiot.
 - Let it out.
-	Me: I've been holding this in since that van. Might as well.
+	Me: I've been holding this in since then. I've been so alone.
 - Wipe your face.
 	Me: A parol doesn't hang itself. That's what you'd say, right, Lo?
 - Talk to Lolo.

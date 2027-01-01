@@ -3,7 +3,7 @@ extends DrawnGame
 ## needs two ribbons, the band gets thinner, and from the second gift it moves.
 
 @export var names: PackedStringArray = ["Nanay", "Ate", "Bunso", "Lolo"]
-@export var pull_speed := 0.75
+@export var pull_speed := 0.85
 
 const BAR := Rect2(340, 500, 600, 34)
 const PAPERS := [Color(0.75, 0.16, 0.16), Color(0.18, 0.46, 0.27), Color(0.2, 0.34, 0.66), Color(0.55, 0.24, 0.52)]
@@ -24,7 +24,7 @@ func _stop_creak() -> void:
 func _ready() -> void:
 	super()
 	helper = "tatay"
-	how_to = ["Hold E or the mouse to pull the ribbon.", "Let go while the knob is inside the gold.", "Each gift needs two ribbons, and the gold starts moving."]
+	how_to = ["Hold E or the mouse to pull the ribbon.", "Let go while the knob is inside the gold.", "Each gift needs two ribbons, and the gold never stays still."]
 	cheers = ["Tatay: Clean! Very clean.", "Tatay: Look at those hands.", "Tatay: Better than mine."]
 	oops = ["Tatay: Oops, too loose.", "Tatay: Easy, we only have one roll.", "Me: Almost..."]
 
@@ -48,10 +48,8 @@ func _gift() -> int:
 
 
 func _band() -> Vector2:
-	var width := 0.13 - 0.016 * _gift() + 0.02 * mini(fails, 3)
-	var center := 0.7
-	if _gift() > 0:
-		center = 0.66 + sin(clock * (1.0 + 0.45 * _gift())) * 0.2
+	var width := 0.11 - 0.014 * _gift() + 0.015 * mini(fails, 3)
+	var center := 0.66 + sin(clock * (1.2 + 0.45 * _gift())) * 0.2   # it moves from the first gift
 	return Vector2(center - width / 2.0, center + width / 2.0)
 
 

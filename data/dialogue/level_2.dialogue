@@ -152,3 +152,14 @@ Lolo: *from the sala* Don't forget to look back!
 ~ lolo_note
 Lolo (note): No money for gifts? Then give them your time. Nobody remembers what was in the box.
 => END
+
+~ kids
+Bunso: Ate says we only get one gift each.
+Ate: I said it's fine if we only get one.
+- I'm giving you mine.
+	Bunso: Really? Even if it's socks?
+	Me: Especially if it's socks.
+- One is plenty.
+	Ate: See? Somebody's growing up.
+	Bunso: Not me.
+=> END

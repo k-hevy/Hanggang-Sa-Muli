@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="fam_nanay"]
 [ext_resource type="PackedScene" uid="uid://dyk2c15n6ja7w" path="res://entities/characters/tatay/Character_Male_52.fbx" id="fam_tatay"]
 [ext_resource type="Script" uid="uid://bgblry20ke6sc" path="res://ui/minigames/wrap_game.gd" id="game"]
+[ext_resource type="PackedScene" uid="uid://ltklkm6iolq8" path="res://entities/characters/tita1/character_36_female.tscn" id="kid_ate"]
+[ext_resource type="PackedScene" uid="uid://dhaqwu3x3yi10" path="res://entities/characters/bunso/character_40_female.tscn" id="kid_bunso"]
 [ext_resource type="PackedScene" uid="uid://cisc44lvxpfv1" path="res://assets/kit/props/mistletoeBundle.glb" id="mistle"]
 [ext_resource type="PackedScene" path="res://entities/props/gifts/giftred.tscn" id="m_box"]
 [ext_resource type="PackedScene" path="res://entities/props/gifts/giftgreen.tscn" id="m_box2"]
@@ -43,6 +45,9 @@ size = Vector3(0.6, 1.75, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_807jy"]
 size = Vector3(0.2564451, 0.2605253, 0.3798204)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kids"]
+size = Vector3(1.2, 1.4, 0.6)
 
 [node name="FlasbackBase" unique_id=2119407484 node_paths=PackedStringArray("activity") instance=ExtResource("1_ndir1")]
 activity = NodePath("Game")
@@ -205,6 +210,32 @@ prompt_text = "Look: The banig"
 script = ExtResource("pinoy")
 kind = 3
 
+[node name="kids" parent="Examinables" index="8" unique_id=958499937 instance=ExtResource("3_x44jk")]
+transform = Transform3D(0.999999, -0.00044441977, 0.0013709599, 0.00044362826, 0.99999976, 0.00058640336, -0.0013712163, -0.0005858037, 0.9999989, -0.114959836, 0, 1.4590206)
+dialogue = ExtResource("2_p6je6")
+title = "kids"
+balloon_scene = ExtResource("4_wi8oe")
+prompt_text = "Talk: Ate and Bunso"
+
+[node name="Collision" parent="Examinables/kids" index="0" unique_id=1391387367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_kids")
+
+[node name="Visual" parent="Examinables/kids" index="1" unique_id=573185333]
+visible = false
+
+[node name="Bunso" parent="Examinables/kids" index="2" unique_id=1585680535 instance=ExtResource("kid_bunso")]
+transform = Transform3D(0, 0, 0.72, 0, 0.72, 0, -0.72, 0, 0, -0.4, 0, 0)
+
+[node name="CharacterPose" type="Node" parent="Examinables/kids/Bunso" index="3" unique_id=863108980]
+script = ExtResource("11_75r2t")
+
+[node name="Ate" parent="Examinables/kids" index="3" unique_id=304468803 instance=ExtResource("kid_ate")]
+transform = Transform3D(0, 0, -0.88, 0, 0.88, 0, 0.88, 0, 0, 0.4, 0, 0)
+
+[node name="CharacterPose" type="Node" parent="Examinables/kids/Ate" index="3" unique_id=1046016396]
+script = ExtResource("11_75r2t")
+
 [node name="Game" type="Control" parent="." index="10" unique_id=536126053]
 layout_mode = 3
 anchors_preset = 0
@@ -284,3 +315,4 @@ transform = Transform3D(-3.934025e-08, -0.9, 0, 0.9, -3.934025e-08, 0, 0, 0, 0.9
 [editable path="Examinables/bills"]
 [editable path="Examinables/lolo_blanket"]
 [editable path="Examinables/radio"]
+[editable path="Examinables/kids"]

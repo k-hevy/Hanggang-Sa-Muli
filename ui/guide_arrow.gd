@@ -1,5 +1,5 @@
 extends CanvasLayer
-## A gold arrow that points at whatever the player should do next.
+## A parol-style arrow that points at whatever the player should do next.
 ## On screen it bobs above the object; otherwise it sits at the edge and points the way.
 
 @export var world: Node3D    ## the present-day house
@@ -7,16 +7,14 @@ extends CanvasLayer
 @export var chores: Chores
 @export var margin := 60.0
 
-var _arrow := Polygon2D.new()
+var _arrow := Sprite2D.new()
 var _talking := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS   # so it can hide itself on pause
 	add_to_group(&"hud")   # hidden together with the rest of the HUD
-	_arrow.polygon = PackedVector2Array([Vector2(0, 22), Vector2(-18, -6), Vector2(-7, -6),
-			Vector2(-7, -24), Vector2(7, -24), Vector2(7, -6), Vector2(18, -6)])
-	_arrow.color = Color(1.0, 0.8, 0.3)
+	_arrow.texture = preload("res://assets/ui/guide_arrow.png")
 	add_child(_arrow)
 	DialogueManager.dialogue_started.connect(func(_r): _talking = true)
 	DialogueManager.dialogue_ended.connect(func(_r): _talking = false)
@@ -35,7 +33,7 @@ func _process(_delta: float) -> void:
 	var point := camera.unproject_position(at)
 	var bob := sin(Time.get_ticks_msec() * 0.006) * 6.0
 	if not camera.is_position_behind(at) and inner.has_point(point):
-		_arrow.position = point + Vector2(0, -30 + bob)
+		_arrow.position = point + Vector2(0, -44 + bob)
 		_arrow.rotation = 0.0
 		return
 	# off screen: use the direction as seen by the camera (works behind us too)

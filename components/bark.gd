@@ -14,6 +14,8 @@ const LINES := {
 		"Lolo": ["*cough* I'm fine. Stop staring.", "You've grown again.", "Sit. Keep an old man company."],
 		"Tatay": ["Don't peek at yours.", "Tape, anak? Where's the tape?", "You're quiet today."],
 		"Nanay": ["We'll make do this year.", "Have you eaten?", "Where did I put that paper..."],
+		"Ate": ["Don't ask Nanay for toys.", "I can share mine."],
+		"Bunso": ["Is that one for me?", "Just one gift?"],
 	},
 	"level_3": {
 		"Nanay": ["Did we pack the vitamins?", "Don't look at me like that.", "I'll call every Sunday.", "Come here a second."],

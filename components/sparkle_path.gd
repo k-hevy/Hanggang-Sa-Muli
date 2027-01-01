@@ -7,6 +7,7 @@ const CELL := 0.25                            ## size of one square of the floor
 const AREA := Rect2(-8.0, -7.0, 16.0, 14.0)   ## the part of the house the grid covers (x, z)
 const MAX_DOTS := 90
 const GAP := 0.28                             ## metres between two sparkles
+const CHIME_EVERY := 2.6                      ## seconds between shimmer sounds
 
 var goal: Node3D
 
@@ -14,6 +15,7 @@ var _grid: AStarGrid2D
 var _floor := 0.0
 var _points := PackedVector3Array()
 var _wait := 0.0
+var _chime := 0.0
 
 
 func _ready() -> void:
@@ -38,6 +40,10 @@ func _process(delta: float) -> void:
 	if _wait <= 0.0:
 		_wait = 0.4
 		_find_path(player)
+	_chime -= delta
+	if _chime <= 0.0:
+		_chime = CHIME_EVERY
+		Audio.play_sfx("mistletoe_spark", -9.0)
 	_draw_dots()
 
 
