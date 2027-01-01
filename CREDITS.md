@@ -1,38 +1,32 @@
-HANGGANG SA MULI
-WHAT IS IT?
-Hanggang Sa Muli is a short 3D story game set in one Filipino home on Christmas Eve. The house is quiet and you're alone. With Lolo's mistletoe, you step back into Christmases past and bring the warmth back, one memory at a time.
-Submitted to The Jame Gam. The theme was "Time" and the special object was "Mistletoe".
-Theme: Time
-Years have passed, and the house has changed with them. Each memory takes you back to a different Christmas, and each one you finish leaves the present a little warmer.
+# Credits & Sources
 
-Controls
-| Action | Mechanic |
-| :--- | :--- |
-| WASD | Move |
-| Mouse | Look |
-| E | Interact, continue dialogue, hit the timing ring |
-| Ctrl (hold) | Fast-forward dialogue |
-| Esc | Pause |
+## Tools & Code
+- Godot Engine 4.8 (MIT)
+- Dialogue Manager by Nathan Hoad (MIT) — https://github.com/nathanhoad/godot_dialogue_manager
+- Font: Edu QLD Beginner (SIL Open Font License)
 
-How to play
-- Follow the gold arrow if you're not sure what to do next.
-- Look around the house, then use the mistletoe to revisit your memories.
-- In timing games, press E while the arrow is inside the glowing zone. One miss starts that round over.
-- Dialogue is in Filipino.
+## 3D Models
+- Suitcase ("Suitcase | Itachi @justlogo921") by itachiill — CC BY 4.0
+  https://sketchfab.com/3d-models/suitcase-itachi-justlogo921-7c328078c9974f5188a7003e26b764a9
+- Christmas Parol by jerryblessed — https://pixabay.com/3d-models/christmas-parol-filipino-5125/
+- PSX Characters — https://elbolilloduro.itch.io/characters-psx
+- PSX Retro Interior Pack — https://dissonantvoid.itch.io/psx-retro-interior-pack
+- PSX Sampler — https://vacancylights.itch.io/psx-sampler
+- PSX Christmas Horror Sampler — https://mistystormrain.itch.io/psx-christmas-horror-sampler
+- Pine Trees — https://happykeys.itch.io/pine-trees
+- PSX Food — https://geouug.itch.io/psx-food
+- Low Poly Phone — https://tekilor.itch.io/lowpoly-phone
+- Electric Desk Fan — https://sketchfab.com/3d-models/electric-desk-fan-879a32a914cf4f848477819965871d87
+- Retro PS1 Room Props Pack — https://sketchfab.com/3d-models/retro-ps1-room-props-pack-4f071c335f3943d39114a9c6bc3ad6cf
+- PS1/PS2 Kitchen Props — https://sketchfab.com/3d-models/ps1ps2-kitchen-props-assets-free-5b2ba064ce2b4493b3184f914d2c29e6
+- Original/assisted helper props (wreath, garlands, mistletoe, fan, candle, piggy bank, calendar, photo frame): no attribution required.
 
-Credits
-| Category | Credit |
-| :--- | :--- |
-| Engine | Godot 4.8 (MIT) |
-| Dialogue | Dialogue Manager by Nathan Hoad (MIT) |
-| Audio | Synthesized audio plus CC0 and Pixabay SFX (AntumDeluge, craigsmith, BigSoundBank, Jurij, DRAGON-STUDIO, thijs knaap, freesound_community, u_gjlrf01xif, VibeHorn) |
-| Music | ferrnmusic, crossedkiller, b1678 |
-| Font | Edu QLD Beginner (SIL Open Font License) |
-| Characters | PSX Characters by elbolilloduro |
-| House | PSX Retro Interior Pack by dissonantvoid |
-| Props | PSX Sampler (vacancylights), PSX Christmas Horror Sampler (mistystormrain), Pine Trees (happykeys), PSX Food (geouug), Low Poly Phone (tekilor), Electric Desk Fan, Retro PS1 Room Props, PS1/PS2 Kitchen Props, custom helper props |
-| Suitcase | Suitcase by itachiill (CC BY 4.0) |
-| Parol | Christmas Parol by jerryblessed (Pixabay) |
-| Voices | None credited yet |
+## Music
+- ferrnmusic — https://ferrnmusic.itch.io/8-free-sad-piano-music-forrestyvng
+- crossedkiller — https://crossedkiller.itch.io/lighthouse-free-nostalgia-music
+- b1678 — https://b1678.itch.io/heavy-suspense-and-nostalgic-ambient
 
-Full links and license notes in CREDITS.md.
+## Sound Effects & Ambience
+- Synthesized audio (in-code)
+- CC0: AntumDeluge (old man cough), craigsmith (dinner party crowd), BigSoundBank (laughter of children)
+- Pixabay SFX: Jurij, DRAGON-STUDIO, thijs knaap, freesound_community, u_gjlrf01xif, VibeHorn
