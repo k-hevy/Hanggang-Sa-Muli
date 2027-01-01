@@ -15,6 +15,7 @@
 
 [node name="Mistletoe" type="StaticBody3D" unique_id=1322469987]
 script = ExtResource("1_20dn6")
+prompt_text = "Take: The mistletoe"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=581247560]
 shape = SubResource("BoxShape3D_1276g")

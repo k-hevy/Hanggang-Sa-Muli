@@ -15,6 +15,7 @@ const INK := Color(0.24, 0.13, 0.07)
 const RED := Color(0.76, 0.18, 0.15)
 const GREEN := Color(0.22, 0.5, 0.27)
 const WOOD := Color(0.36, 0.19, 0.09)
+const LEAVE := Rect2(22, 22, 190, 54)   ## the "leave" button, top left
 
 @export var title := ""
 @export var help := ""
@@ -66,6 +67,10 @@ func finish() -> void:
 	Audio.play_sfx("minigame_solved")
 	for i in 7:
 		pop(Vector2(randf_range(250, 1030), randf_range(180, 450)), [GOLD, RED, GREEN, CREAM][i % 4])
+	var stars := create_tween()   # one chime per star on the win screen, climbing
+	for i in 3 - mini(_misses + fails, 2):
+		stars.tween_interval(0.18)
+		stars.tween_callback(Audio.play_sfx.bind("win_star", -3.0, 1.0 + i * 0.19))
 	await get_tree().create_timer(1.8).timeout
 	super()
 
@@ -126,12 +131,13 @@ func _process(delta: float) -> void:
 	if _done_for >= 0.0:
 		_done_for += delta
 	if _count > 0.0:
-		var before := ceili(_count)
+		var before := ceili(_count / 0.8)   # the number on screen
 		_count -= delta
 		if _count <= 0.0:
 			_begun = true
-		elif ceili(_count) != before:
-			Audio.play_sfx("ui_click")
+			Audio.play_sfx("count_go")
+		elif ceili(_count / 0.8) != before:
+			Audio.play_sfx("count_tick")
 	if active and _begun:
 		tick(delta)
 	queue_redraw()
@@ -139,6 +145,15 @@ func _process(delta: float) -> void:
 
 func tick(_delta: float) -> void:
 	pass
+
+
+var _hovered := -1
+
+## Call every frame with the thing under the mouse (-1 = nothing). Brushes once per new thing.
+func hover(id: int) -> void:
+	if id != _hovered and id >= 0:
+		Audio.play_varied("card_hover", 0.0, 0.15)
+	_hovered = id
 
 
 func press(_at: Vector2) -> void:
@@ -160,11 +175,13 @@ func mouse() -> Vector2:
 
 func _gui_input(event: InputEvent) -> void:
 	if active and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if _begun:
+		if LEAVE.has_point(_fit().affine_inverse() * event.position):
+			leave()
+		elif _begun:
 			press(_fit().affine_inverse() * event.position)
 		elif _count < 0.0:
 			_count = 2.4
-			Audio.play_sfx("ui_click")
+			Audio.play_sfx("count_tick")
 
 
 # --- drawing -----------------------------------------------------------------
@@ -187,12 +204,24 @@ func _draw() -> void:
 	_paint_footer()
 	if not _begun:
 		_paint_intro()
+	if active:
+		_paint_leave()
 	if _done_for >= 0.0:
 		_paint_win()
 	for s in _sparks:
 		star(s.at, 4.0 + 7.0 * s.life, Color(s.color, s.life), s.life * 6.0)
 	if _flash > 0.0:
 		draw_rect(Rect2(-CANVAS, CANVAS * 3.0), Color(RED, 0.22 * _flash))
+
+
+func _paint_leave() -> void:
+	var over := LEAVE.has_point(mouse())
+	var r := LEAVE.grow(3.0 if over else 0.0)
+	box(r, RED if over else Color(0.13, 0.08, 0.06, 0.92), 18, GOLD, 3)
+	var key := Rect2(r.position + Vector2(10, 10), Vector2(52, r.size.y - 20))
+	box(key, CREAM, 8)
+	label("Esc", key.get_center(), 20, INK)
+	label("Leave", Vector2(r.position.x + 124, r.get_center().y), 26, CREAM)
 
 
 func _paint_bokeh() -> void:

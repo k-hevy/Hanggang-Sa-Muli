@@ -26,6 +26,9 @@ signal finished    ## the player actually left the flashback
 @export var mistletoe_hint := "by a door"                      ## shown if the player takes a while
 
 const BARKS := preload("res://components/bark.gd")
+const SPARKLE := preload("res://components/sparkle.gd")
+const SPARKLE_PATH := preload("res://components/sparkle_path.gd")
+const FLOATING := preload("res://components/floating.gd")
 
 ## Who you have to check on in each memory before the activity will start:
 ## the node to interact with -> the name shown in the objective.
@@ -62,6 +65,7 @@ var _receiver: Interactable
 
 var is_task_done := false
 var _activity_started := false
+var _holding_mistletoe := false
 var _has_left := false
 var _exit_layer := 0
 
@@ -78,6 +82,8 @@ func _ready() -> void:
 	if activity:
 		if activity.has_signal(&"solved") and activity.has_method(&"start"):
 			activity.connect(&"solved", complete_task)
+			if activity.has_signal(&"cancelled"):
+				activity.connect(&"cancelled", _activity_left)
 		else:
 			push_error("%s: the activity needs a `solved` signal and a `start()` method." % name)
 	_gather_family()
@@ -116,6 +122,14 @@ func _start_activity(_by: Node = null) -> void:
 	activity.call(&"start")
 
 
+## Backed out of the minigame: the object can be used again.
+func _activity_left() -> void:
+	_activity_started = false
+	if activity_trigger:
+		activity_trigger.enabled = true
+	_show_family_objective()
+
+
 ## Called when the activity is solved.
 func complete_task() -> void:
 	if is_task_done:
@@ -125,9 +139,18 @@ func complete_task() -> void:
 		activity_trigger.get_node("Glow").hide()
 	_set_exit_enabled(true)
 	task_done.emit()
+	_celebrate()
 	if outro:
 		await outro.play()
 	_show_mistletoe()
+
+
+## Sparks, falling glitter and a little fanfare when a memory's activity is done.
+func _celebrate() -> void:
+	Audio.play_sfx("level_done", -3.0)
+	SPARKLE.shower(get_tree())
+	if activity_trigger:
+		SPARKLE.burst(self, activity_trigger.global_position + Vector3.UP * 0.6)
 
 
 func leave(_by: Node = null) -> void:
@@ -280,10 +303,12 @@ func _hide_note() -> void:
 func _show_mistletoe() -> void:
 	var mistletoe := Interactable.new()
 	mistletoe.name = "WayHome"
-	mistletoe.prompt_text = "Hold the mistletoe"
+	mistletoe.prompt_text = "Hold: The mistletoe"
 	var model := get_node("WayHome") as Node3D   # placed in each level's scene
 	mistletoe.position = model.position + Vector3.UP * 0.15
 	model.show()
+	var hover := FLOATING.new()
+	model.add_child(hover)
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
 	shape.shape.size = Vector3(0.55, 0.65, 0.55)
@@ -293,7 +318,11 @@ func _show_mistletoe() -> void:
 	light.omni_range = 1.3
 	mistletoe.add_child(light)
 	add_child(mistletoe)
-	mistletoe.interacted.connect(_use_mistletoe)
+	mistletoe.interacted.connect(_use_mistletoe.bind(model, hover))
+	SPARKLE.glitter(mistletoe)
+	var path := SPARKLE_PATH.new()
+	path.goal = mistletoe
+	add_child(path)
 	var pulse := light.create_tween().set_loops()
 	pulse.tween_property(light, "light_energy", 1.8, 0.9)
 	pulse.tween_property(light, "light_energy", 0.4, 0.9)
@@ -305,7 +334,16 @@ func _show_mistletoe() -> void:
 		_objective("The mistletoe is %s." % mistletoe_hint)
 
 
-func _use_mistletoe(_by: Node) -> void:
+func _use_mistletoe(_by: Node, model: Node3D, hover: Node) -> void:
+	if _holding_mistletoe or _has_left:
+		return
+	_holding_mistletoe = true
+	# it rises into your hands while you decide
+	var resting := model.transform
+	hover.process_mode = Node.PROCESS_MODE_DISABLED
+	SPARKLE.burst(self, model.global_position)
+	Audio.play_sfx("pickup_mistletoe")
+	FLOATING.present(model)
 	var talk := DialogueTrigger.new()
 	talk.dialogue = outro.dialogue
 	talk.title = "leave"
@@ -317,6 +355,11 @@ func _use_mistletoe(_by: Node) -> void:
 	if GameState.has_flag(&"go_back"):
 		GameState.set_flag(&"go_back", false)
 		leave()
+	else:   # not yet: it floats back to where it was
+		model.create_tween().tween_property(model, "transform", resting, 0.6).set_trans(Tween.TRANS_SINE)
+		await get_tree().create_timer(0.6).timeout
+		hover.process_mode = Node.PROCESS_MODE_INHERIT
+		_holding_mistletoe = false
 
 
 func _objective(words: String) -> void:
@@ -340,7 +383,7 @@ func _add_people() -> void:
 		if person.get_parent() == self and outro and outro.dialogue and _has_title(outro.dialogue, title):
 			var chat := Examinable.new()
 			chat.name = title
-			chat.prompt_text = "Talk to " + String(person.name)
+			chat.prompt_text = "Talk: " + String(person.name)
 			chat.dialogue = outro.dialogue
 			chat.title = title
 			chat.balloon_scene = outro.balloon_scene

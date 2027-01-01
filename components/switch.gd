@@ -18,7 +18,7 @@ func _ready() -> void:
 	shape.shape.size = box
 	add_child(shape)
 	interacted.connect(_toggle)
-	prompt_text = ["Light switch", "Turn on the TV"][kind]
+	prompt_text = ["Switch: The light", "Turn on: The TV"][kind]
 
 
 ## The TV picture flickers while it is on.

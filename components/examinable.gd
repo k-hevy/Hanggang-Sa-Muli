@@ -14,6 +14,19 @@ class_name Examinable
 
 var _trigger := DialogueTrigger.new()
 
+## What each thing sounds like when you look at it. Anything not listed just "ticks".
+const LOOK_SOUNDS := {
+	"note": "paper_rustle", "passport": "paper_rustle", "bills": "paper_rustle",
+	"calendar": "paper_rustle", "handmade": "paper_rustle", "photos": "paper_rustle",
+	"photo": "paper_rustle", "box": "paper_rustle", "box_now": "paper_rustle",
+	"piggybank": "coin_drop", "medicine": "pill_bottle", "drawer": "drawer_rattle",
+	"table": "plate_clink", "spaghetti": "plate_clink", "food": "plate_clink",
+	"cookies": "plate_clink", "keso": "plate_clink", "bibingka": "plate_clink",
+	"chair": "chair_creak", "sala": "chair_creak",
+	"lolo_blanket": "cloth_fold", "teddy": "cloth_fold", "luggage": "cloth_fold",
+	"tree": "ornament_hang", "parol": "ornament_hang",
+}
+
 
 func _ready() -> void:
 	_trigger.dialogue = dialogue
@@ -24,7 +37,7 @@ func _ready() -> void:
 
 
 func _on_interacted(_by: Node) -> void:
-	Audio.play_sfx("paper_rustle" if title == "note" else "interact_look")
+	Audio.play_varied(LOOK_SOUNDS.get(title, "interact_look"))
 	var switch := get_node_or_null(also_toggles) as Switch
 	if switch:
 		switch._toggle()

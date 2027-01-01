@@ -30,7 +30,7 @@
 [ext_resource type="Script" uid="uid://b16yn1sir5djs" path="res://components/examinable.gd" id="ex"]
 [ext_resource type="PackedScene" uid="uid://d4b06lyc273si" path="res://entities/characters/mama/character_33_female.tscn" id="guest0"]
 [ext_resource type="PackedScene" uid="uid://ltklkm6iolq8" path="res://entities/characters/tita1/character_36_female.tscn" id="guest1"]
-[ext_resource type="PackedScene" uid="uid://du3be4dleu67s" path="res://entities/characters/tita2/character_38_female.tscn" id="guest2"]
+[ext_resource type="PackedScene" uid="uid://dhaqwu3x3yi10" path="res://entities/characters/bunso/character_40_female.tscn" id="guest2"]
 [ext_resource type="Script" uid="uid://bos87070icj" path="res://ui/guide_arrow.gd" id="guide"]
 [ext_resource type="Script" uid="uid://cmyhub1mpk1xf" path="res://components/character_pose.gd" id="g_pose"]
 [ext_resource type="Script" uid="uid://dmsqu7n3dvcud" path="res://components/flag_toggle.gd" id="g_toggle"]
@@ -168,7 +168,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.9, -4.45)
 dialogue = ExtResource("15_kq58d")
 title = "clock"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The clock"
 
 [node name="Collision" parent="World/Examinables/clock" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_kq58d")
@@ -181,7 +181,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 1.9)
 dialogue = ExtResource("15_kq58d")
 title = "fan"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The old fan"
 
 [node name="Collision" parent="World/Examinables/fan" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6964058, 0)
@@ -201,7 +201,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0.99, 3.4)
 dialogue = ExtResource("15_kq58d")
 title = "fridge"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The fridge"
 
 [node name="Collision" parent="World/Examinables/fridge" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_htxhm")
@@ -214,7 +214,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.36, 1)
 dialogue = ExtResource("15_kq58d")
 title = "table"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The dining table"
 
 [node name="Collision" parent="World/Examinables/table" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_jq2sk")
@@ -227,7 +227,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -2.65)
 dialogue = ExtResource("15_kq58d")
 title = "box"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Boxed decorations"
 
 [node name="Collision" parent="World/Examinables/box" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.003546e-07, 0.18818754, -1.1622906e-06)
@@ -244,7 +244,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.93, 1.7, -1.05)
 dialogue = ExtResource("15_kq58d")
 title = "photos"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Family photos"
 
 [node name="Collision" parent="World/Examinables/photos" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_0rl1p")
@@ -257,7 +257,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.45)
 dialogue = ExtResource("15_kq58d")
 title = "window"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The window"
 
 [node name="Collision" parent="World/Examinables/window" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_ok6jj")
@@ -270,7 +270,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.3, -4.45)
 dialogue = ExtResource("15_kq58d")
 title = "door"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The front door"
 
 [node name="Collision" parent="World/Examinables/door" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_facbu")
@@ -283,7 +283,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.35, -1.45)
 dialogue = ExtResource("15_kq58d")
 title = "lolo_room"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Lolo's room"
 
 [node name="Collision" parent="World/Examinables/lolo_room" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_b1qrp")
@@ -296,7 +296,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.2, -3.9)
 dialogue = ExtResource("15_kq58d")
 title = "tree"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: The Christmas tree"
 
 [node name="Collision" parent="World/Examinables/tree" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_come4")
@@ -310,7 +310,7 @@ dialogue = ExtResource("15_kq58d")
 title = "tv"
 balloon_scene = ExtResource("16_seu75")
 also_toggles = NodePath("../../House/Switches/Remote")
-prompt_text = "Look"
+prompt_text = "Look: The TV"
 
 [node name="Collision" parent="World/Examinables/tv" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00999999, 0.18000007)
@@ -324,7 +324,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.6, -2.37)
 dialogue = ExtResource("15_kq58d")
 title = "cookies"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Milk and biscuits"
 
 [node name="Collision" parent="World/Examinables/cookies" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_4lmeg")
@@ -337,7 +337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.75, 4.7)
 dialogue = ExtResource("15_kq58d")
 title = "teddy"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Bunso's teddy"
 
 [node name="Collision" parent="World/Examinables/teddy" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_0cp0l")
@@ -351,7 +351,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "box_now"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Balikbayan box"
 
 [node name="Prop" type="Node3D" parent="World/Examinables/Pinoy_box_now" unique_id=1697810538]
 script = ExtResource("pinoy")
@@ -363,7 +363,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "videoke_now"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Look"
+prompt_text = "Look: Tatay's videoke"
 
 [node name="Prop" type="Node3D" parent="World/Examinables/Pinoy_videoke_now" unique_id=1498711032]
 script = ExtResource("pinoy")
@@ -375,7 +375,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("15_kq58d")
 title = "note"
 balloon_scene = ExtResource("16_seu75")
-prompt_text = "Read"
+prompt_text = "Read: Lolo's note"
 
 [node name="Prop" type="Node3D" parent="World/Examinables/LoloNote" unique_id=1717263095]
 script = ExtResource("pinoy")
@@ -403,10 +403,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 0, -3.1)
 [node name="CharacterPose" type="Node" parent="World/Guests/Ate" unique_id=187028547]
 script = ExtResource("g_pose")
 
-[node name="Tita" parent="World/Guests" unique_id=389821360 instance=ExtResource("guest2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -3.2)
+[node name="Bunso" parent="World/Guests" unique_id=389821360 instance=ExtResource("guest2")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -2.8, 0, -3.2)
 
-[node name="CharacterPose" type="Node" parent="World/Guests/Tita" unique_id=2034168298]
+[node name="CharacterPose" type="Node" parent="World/Guests/Bunso" unique_id=2034168298]
 script = ExtResource("g_pose")
 
 [node name="WindowLight" type="OmniLight3D" parent="World" unique_id=407694190]
@@ -535,28 +535,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1786107, 0.74, 5.05364)
 script = ExtResource("pickup")
 model_path = "res://assets/kit/props/plate.glb"
 size = 0.35
-prompt_text = "Nanay's plate"
+prompt_text = "Look: Nanay's plate"
 
 [node name="keep_2" type="StaticBody3D" parent="World/Keepsakes" unique_id=58908230]
 transform = Transform3D(-0.7325429, 0, 0.6807209, 0, 1, 0, -0.6807209, 0, -0.7325429, 4.6410093, 0.7513652, 1.2879578)
 script = ExtResource("pickup")
 model_path = "res://assets/kit/props/scotch.glb"
 size = 0.2
-prompt_text = "Tatay's tape"
+prompt_text = "Look: Tatay's tape"
 
 [node name="keep_3" type="StaticBody3D" parent="World/Keepsakes" unique_id=1794887813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.74, -2.8066516)
 script = ExtResource("pickup")
 model_path = "res://assets/kit/props/phone.glb"
 size = 0.22
-prompt_text = "Nanay's old phone"
+prompt_text = "Look: Nanay's old phone"
 
 [node name="keep_4" type="StaticBody3D" parent="World/Keepsakes" unique_id=657934575]
 transform = Transform3D(0.0069812723, 0, 0.9999756, 0, 1, 0, -0.9999756, 0, 0.0069812723, -2.1, 0.4625067, -1.952538)
 script = ExtResource("pickup")
 model_path = "res://assets/kit/props/teddybear.glb"
 size = 0.4
-prompt_text = "Bunso's bear"
+prompt_text = "Look: Bunso's bear"
 
 [node name="Systems" type="Node3D" parent="." unique_id=430552784]
 

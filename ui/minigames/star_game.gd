@@ -71,12 +71,14 @@ func press(at: Vector2) -> void:
 	for i in BULBS:
 		if at.distance_to(_spot(i)) > 32.0:
 			continue
-		Audio.play_sfx("light_switch")
 		_flip(i)
+		# brighter when more bulbs are lit, so you can hear yourself getting closer
+		Audio.play_sfx("bulb_on" if _on[i] else "bulb_off", 0.0, 0.85 + 0.035 * _on.count(true))
 		_moves += 1
 		pop(_spot(i))
 		if not _on.has(false):
 			_wired = true
+			Audio.play_sfx("parol_lit")
 			help = "Now plug it in"
 			say_step()
 		elif _moves >= scrambled + spare_moves:
@@ -87,6 +89,14 @@ func press(at: Vector2) -> void:
 		elif _moves % 2 == 0:
 			say_step()
 		return
+
+
+func tick(_delta: float) -> void:
+	var under := -1
+	for i in BULBS:
+		if not _wired and mouse().distance_to(_spot(i)) <= 32.0:
+			under = i
+	hover(under)
 
 
 func paint() -> void:
@@ -110,11 +120,11 @@ func paint() -> void:
 			draw_line(top, top + Vector2((j - 3) * 6.0 + sway, 62), [RED, GOLD, GREEN][j % 3], 4.0, true)
 	for i in BULBS:
 		var at := _spot(i)
-		var hover := active and not _wired and at.distance_to(mouse()) < 32.0
+		var hovering := active and not _wired and at.distance_to(mouse()) < 32.0
 		if _on[i]:
 			draw_circle(at, 40.0 + sin(clock * 4.0 + i) * 3.0, Color(GOLD, 0.28))
-		draw_circle(at, 27.0 if hover else 24.0, INK)
-		draw_circle(at, 21.0 if hover else 18.0, Color(1.0, 0.92, 0.6) if _on[i] else Color(0.27, 0.23, 0.24))
+		draw_circle(at, 27.0 if hovering else 24.0, INK)
+		draw_circle(at, 21.0 if hovering else 18.0, Color(1.0, 0.92, 0.6) if _on[i] else Color(0.27, 0.23, 0.24))
 		draw_circle(at + Vector2(-6, -6), 5.0, Color(1, 1, 1, 0.7 if _on[i] else 0.15))
 		if fails >= 2 and _solution.has(i) and not _wired:
 			star(at, 14.0, Color(1, 1, 1, 0.5 + 0.5 * sin(clock * 6.0)), clock * 2.0)

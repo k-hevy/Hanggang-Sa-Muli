@@ -56,7 +56,7 @@ light_color = Color(0.50163317, 0.4220537, 0.23051584, 1)
 
 [node name="ActivityTrigger" parent="." index="4" unique_id=1355398491]
 transform = Transform3D(0.27060062, 0, -0.9626917, 0, 1, 0, 0.9626917, 0, 0.27060062, 4.768905, 0.08780205, -2.6)
-prompt_text = "Pack"
+prompt_text = "Pack: Nanay's suitcase"
 
 [node name="MeshInstance3D" parent="ActivityTrigger" index="1" unique_id=2079528267]
 visible = false
@@ -82,7 +82,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 1.6, 0.25)
 dialogue = ExtResource("2_7ei7j")
 title = "photo"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Look: Family photo"
 
 [node name="Collision" parent="Examinables/photo" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_2j54s")
@@ -95,7 +95,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 4.5332303)
 dialogue = ExtResource("2_7ei7j")
 title = "lolo_room"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Talk"
+prompt_text = "Talk: Lolo"
 
 [node name="Collision" parent="Examinables/lolo_room" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -118,7 +118,7 @@ transform = Transform3D(0.36487675, 0, 0.93105584, 0, 1, 0, -0.93105584, 0, 0.36
 dialogue = ExtResource("2_7ei7j")
 title = "passport"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Look: Nanay's passport"
 
 [node name="Collision" parent="Examinables/passport" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.013279e-06, 0.12499954, 5.066395e-07)
@@ -135,7 +135,7 @@ transform = Transform3D(-0.90107703, 0, -0.43365908, 0, 1, 0, 0.43365908, 0, -0.
 dialogue = ExtResource("2_7ei7j")
 title = "bunso"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Talk"
+prompt_text = "Talk: Bunso"
 
 [node name="Collision" parent="Examinables/bunso" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56874996, 0)
@@ -155,7 +155,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.095943, 0.06458211, -3.307
 dialogue = ExtResource("2_7ei7j")
 title = "tatay_door"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Talk"
+prompt_text = "Talk: Tatay"
 
 [node name="Collision" parent="Examinables/tatay_door" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -175,7 +175,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.5, -4.45)
 dialogue = ExtResource("2_7ei7j")
 title = "taxi"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Look: The taxi"
 
 [node name="Collision" parent="Examinables/taxi" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_1vyyx")
@@ -189,7 +189,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("2_7ei7j")
 title = "balikbayan"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Look: Balikbayan box"
 
 [node name="Prop" type="Node3D" parent="Examinables/Pinoy_balikbayan" index="0" unique_id=770145663]
 script = ExtResource("pinoy")
@@ -201,7 +201,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("2_7ei7j")
 title = "videoke_quiet"
 balloon_scene = ExtResource("4_efu12")
-prompt_text = "Look"
+prompt_text = "Look: The videoke"
 
 [node name="Prop" type="Node3D" parent="Examinables/Pinoy_videoke_quiet" index="0" unique_id=567884002]
 script = ExtResource("pinoy")
@@ -283,12 +283,12 @@ script = ExtResource("pickup")
 model_path = "res://assets/kit/props/phone.glb"
 size = 0.22
 drop_to_surface = false
-prompt_text = "Pick up"
+prompt_text = "Take: Nanay's phone"
 
 [node name="LoloNote" type="StaticBody3D" parent="." index="16" unique_id=1070599600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1.6)
 script = ExtResource("pickup")
-prompt_text = "Read the note"
+prompt_text = "Read: Lolo's note"
 
 [node name="WayHome" parent="." index="17" unique_id=1213556894 instance=ExtResource("mistle")]
 transform = Transform3D(-3.934025e-08, -0.9, 0, 0.9, -3.934025e-08, 0, 0, 0, 0.9, 6.0331206, 0.77248716, 0.28283226)

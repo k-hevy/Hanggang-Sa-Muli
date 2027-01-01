@@ -75,9 +75,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
-	elif event.is_action_pressed("interact") and can_move:
+	elif can_move and (event.is_action_pressed("interact") or _is_click(event)):
 		if interactor.try_interact(self):
 			_punch()
+
+
+## A left click works the pop-up button too (only once the mouse is captured).
+func _is_click(event: InputEvent) -> bool:
+	var click := event as InputEventMouseButton
+	return click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT \
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 
 
 ## Freeze the player. `source` is whoever asks, usually `self`.

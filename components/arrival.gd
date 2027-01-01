@@ -1,18 +1,17 @@
 class_name Arrival
 extends Node
 ## The family comes in: when `flag` is set, each person walks from the front door to their
-## spot, turns to Lolo's chair, then waves.
+## spot, turns to face you, then waves.
 ## Put it under the node that holds the characters.
 
 @export var flag: StringName = &"door_open"
 @export var door := Vector3(-2.0, 0.0, -4.3)    ## where they come in (world position)
-@export var chair := Vector3(-0.8, 0.0, -3.85)  ## Lolo's chair, which they turn to
 @export var seconds := 1.6
 ## Where each person ends up (world position). Edit to restage the ending.
 @export var spots: Dictionary[String, Vector3] = {
 	"Nanay": Vector3(-1.65, 0.0, -3.6),
 	"Ate": Vector3(0.15, 0.0, -3.55),
-	"Tita": Vector3(-2.75, 0.0, -3.75),
+	"Bunso": Vector3(-2.75, 0.0, -3.75),
 }
 
 
@@ -44,7 +43,9 @@ func _walk(person: Node3D, delay: float) -> void:
 	tween.tween_property(person, "global_position", spot, seconds)
 	await tween.finished
 	motion.play(MixamoMotion.IDLE)
-	_face(person, chair, 0.6)
+	var you := get_viewport().get_camera_3d()
+	if you:
+		_face(person, you.global_position, 0.6)
 	for life: IdleLife in person.find_children("*", "IdleLife", true, false):
 		life.wave()
 

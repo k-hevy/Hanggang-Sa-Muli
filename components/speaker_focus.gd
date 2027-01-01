@@ -4,7 +4,7 @@ extends Node
 ## A character is found by node name, which must match the dialogue name.
 
 @export var zoom_fov := 55.0
-@export var max_distance := 8.0
+@export var max_distance := 25.0   ## the whole house
 @export var time := 0.45
 
 @onready var _player: Player = get_parent()
@@ -24,7 +24,7 @@ func _on_line(line: DialogueLine) -> void:
 	if who == null:
 		_zoom(_fov)
 		return
-	var to := who.global_position + Vector3.UP * 1.5 * who.global_basis.get_scale().y - _camera.global_position
+	var to := _face_of(who) - _camera.global_position
 	if _pitch == INF:
 		_pitch = _player.head.rotation.x
 	_zoom(zoom_fov)
@@ -42,7 +42,7 @@ func _on_end(_resource: Resource) -> void:
 
 ## False when a wall or furniture is between the camera and the face.
 func _can_see(who: Node3D) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(_camera.global_position, who.global_position + Vector3.UP * 1.4 * who.global_basis.get_scale().y)
+	var query := PhysicsRayQueryParameters3D.create(_camera.global_position, _face_of(who))
 	query.exclude = [_player.get_rid()]
 	var hit := _camera.get_world_3d().direct_space_state.intersect_ray(query)
 	return hit.is_empty() or (hit.collider as Node).is_ancestor_of(who)
@@ -57,10 +57,30 @@ func _zoom(fov: float) -> void:
 	_tween.tween_property(_camera, "fov", fov, time)
 
 
+## Someone you can see comes first; if the speaker is behind something, still turn to them.
 func _find(character: String) -> Node3D:
 	if character == "" or character == "Me":
 		return null
+	var hidden: Node3D = null
+	var nearest := max_distance
 	for node: Node3D in get_tree().root.find_children(character, "Node3D", true, false):
-		if node.is_visible_in_tree() and node.global_position.distance_to(_player.global_position) < max_distance and _can_see(node):
+		var distance := node.global_position.distance_to(_player.global_position)
+		if not node.is_visible_in_tree() or distance >= max_distance:
+			continue
+		if _can_see(node):
 			return node
-	return null
+		if distance < nearest:
+			nearest = distance
+			hidden = node
+	return hidden
+
+
+## Where their head really is, whether they stand, sit or lie down.
+func _face_of(who: Node3D) -> Vector3:
+	var found := who.find_children("*", "Skeleton3D", true, false)
+	if not found.is_empty():
+		var skeleton := found[0] as Skeleton3D
+		for i in skeleton.get_bone_count():
+			if skeleton.get_bone_name(i).ends_with("Head"):
+				return (skeleton.global_transform * skeleton.get_bone_global_pose(i)).origin
+	return who.global_position + Vector3.UP * 1.5 * who.global_basis.get_scale().y

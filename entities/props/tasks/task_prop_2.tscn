@@ -17,7 +17,7 @@ balloon_scene = ExtResource("bal")
 
 [node name="Task" parent="." index="5" unique_id=1977868893 node_paths=PackedStringArray("echo")]
 echo = NodePath("../DialogueTrigger")
-prompt = "Balutin"
+prompt = "Remember: The gifts"
 task_id = &"level_2"
 stage_id = 2
 requires_flag = &"level_1_done"

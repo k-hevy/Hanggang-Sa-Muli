@@ -188,4 +188,4 @@ func _find_leaf(root: Node) -> Node3D:
 func _refresh_interaction() -> void:
 	if _body:
 		_body.enabled = not locked
-		_body.prompt_text = "Close door" if is_open else "Open door"
+		_body.prompt_text = "Close: Door" if is_open else "Open: Door"

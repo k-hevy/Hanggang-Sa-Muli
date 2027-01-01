@@ -28,6 +28,7 @@ var _limit := 1.0
 var _stirred := 0.0
 var _last_angle := 0.0
 var _splash := 0.0
+var _called := -1   # last ingredient Nanay has said out loud
 
 
 func _ready() -> void:
@@ -55,6 +56,7 @@ func _new_round() -> void:
 func _listen() -> void:
 	_phase = Phase.LISTEN
 	_step = 0
+	_called = -1
 	_timer = -0.6   # a short breath before the first call
 	_cards.assign(range(ITEMS.size()))
 	_cards.shuffle()
@@ -74,8 +76,8 @@ func press(at: Vector2) -> void:
 			_step += 1
 			_splash = 1.0
 			pop(POT + Vector2(0, -40))
-			Audio.play_sfx("minigame_hit")
-			Audio.play_sfx(hit_sound)
+			Audio.play_sfx("minigame_hit", -6.0, 1.0 + _step * 0.08)   # climbs as you go
+			Audio.play_varied("pot_plop", 0.0, 0.12)
 			cheer()
 			step_succeeded.emit(_step, _order.size())
 			if _step == _order.size():
@@ -87,6 +89,7 @@ func press(at: Vector2) -> void:
 
 func _next_round() -> void:
 	say_step()
+	Audio.play_sfx("ornament_hang")
 	_round += 1
 	if _round < rounds.size():
 		_new_round()
@@ -107,12 +110,22 @@ func tick(delta: float) -> void:
 	_timer += delta
 	match _phase:
 		Phase.LISTEN:
+			var calling := floori(_timer / (call_seconds + 0.15 * mini(fails, 3))) if _timer >= 0.0 else -1
+			if calling != _called and calling >= 0 and calling < _order.size():
+				_called = calling
+				Audio.play_sfx("ing_call", 0.0, 0.85 + _order[calling] * 0.06)   # one note per ingredient
 			if _timer >= _order.size() * (call_seconds + 0.15 * mini(fails, 3)):
 				_phase = Phase.PICK
 				_limit = _order.size() * seconds_per_item + mini(fails, 3) * 2.0
 				_timer = 0.0
 		Phase.PICK:
+			var under := -1
+			for i in _cards.size():
+				if _card(i).has_point(mouse()):
+					under = i
+			hover(under)
 			if _timer >= _limit:
+				Audio.play_sfx("boil_over")
 				_caption("Nanay: It's boiling over!")
 				_slip()
 		Phase.STIR:
@@ -121,10 +134,12 @@ func tick(delta: float) -> void:
 			if from.length() > 60.0 and from.length() < 330.0:
 				var turned := angle_difference(_last_angle, from.angle())
 				if turned > 0.0 and turned < 1.2:   # one direction, no jumping across
+					if int((_stirred + turned) / (PI / 2.0)) > int(_stirred / (PI / 2.0)):
+						Audio.play_varied("stir_swirl", -3.0, 0.12)   # every quarter turn
 					var before := int(_stirred / TAU)
 					_stirred += turned
 					if int(_stirred / TAU) > before:
-						Audio.play_sfx("spoon_stir")
+						Audio.play_sfx("spoon_stir", -4.0)
 						pop(POT + Vector2(0, -40))
 				_last_angle = from.angle()
 			if _stirred >= TAU * stirs_needed:

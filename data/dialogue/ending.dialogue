@@ -46,8 +46,10 @@ else
 	Nanay: You've lost weight.
 Me: Nay. How did you...
 Nanay: You replied. We were already at the corner.
-Tita: We brought spaghetti. We figured you hadn't cooked a thing.
-Me: You figured right. There's only water in the fridge.
+Bunso: We brought spaghetti. Ate said you hadn't cooked a thing.
+if GameState.has_flag("told_bunso")
+	Bunso: And I waved at your parol from the corner.
+Me: She was right. There's only water in the fridge.
 Tatay: Anak, I'm on video. Next Christmas, I'll be there.
 if GameState.has_flag("thanked_tatay")
 	Tatay: Just seeing you all is enough for me.

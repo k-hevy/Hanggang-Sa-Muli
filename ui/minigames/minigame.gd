@@ -5,6 +5,7 @@ class_name Minigame
 
 signal solved
 signal failed
+signal cancelled   ## the player backed out; start() begins it again from the top
 
 @export var lock_player: bool = true
 ## Click-based games turn this on so the mouse cursor appears.
@@ -34,6 +35,33 @@ func start() -> void:
 	_misses = 0
 	_on_start()
 	Audio.play_sfx("minigame_start")
+
+
+## Back out without winning (Esc, or the button on screen).
+func leave() -> void:
+	if not active:
+		return
+	active = false
+	_said = 0
+	_misses = 0
+	_on_leave()
+	Audio.play_sfx("ui_click")
+	if lock_player:
+		Player.unfreeze(self)
+	hide()
+	get_tree().call_group(&"hud", "show")
+	cancelled.emit()
+
+
+## Override to stop anything still running (a looping sound, say).
+func _on_leave() -> void:
+	pass
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if active and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		leave()
 
 
 ## Override in the minigame to build its UI or reset its state.

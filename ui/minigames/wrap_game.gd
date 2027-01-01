@@ -12,6 +12,13 @@ var _done := 0       # finished ribbons: two per gift
 var _pull := 0.0
 var _holding := false
 var _armed := false  # the button must be up once before a pull counts
+var _creak: AudioStreamPlayer   # the ribbon sound, only while pulling
+
+
+func _stop_creak() -> void:
+	if is_instance_valid(_creak):
+		_creak.queue_free()
+	_creak = null
 
 
 func _ready() -> void:
@@ -28,6 +35,12 @@ func _on_start() -> void:
 	_pull = 0.0
 	_holding = false
 	_armed = false
+	_stop_creak()
+
+
+func _on_leave() -> void:
+	_holding = false
+	_stop_creak()
 
 
 func _gift() -> int:
@@ -49,10 +62,14 @@ func tick(delta: float) -> void:
 			_release()
 		_armed = true
 	elif _armed:
+		if not _holding:
+			_creak = Audio.play_sfx("ribbon_pull")
 		_holding = true
 		_pull += pull_speed * (1.0 + 0.15 * _gift()) * delta
 		if _pull >= 1.0:
 			_caption("Me: It ripped!")
+			_stop_creak()
+			Audio.play_sfx("paper_rip")
 			_armed = false
 			_holding = false
 			_pull = 0.0
@@ -61,15 +78,17 @@ func tick(delta: float) -> void:
 
 func _release() -> void:
 	_holding = false
+	_stop_creak()
 	var band := _band()
 	if _pull >= band.x and _pull <= band.y:
 		_done += 1
-		Audio.play_sfx("cloth_fold")
-		Audio.play_sfx("minigame_hit")
+		Audio.play_varied("ribbon_tie")
+		Audio.play_sfx("minigame_hit", -6.0)
 		pop(Vector2(640, 330))
 		cheer()
 		if _done % 2 == 0:
 			say_step()
+			Audio.play_sfx("ornament_hang")   # that present is finished
 		_pull = 0.0
 		if _done >= names.size() * 2:
 			help = ""

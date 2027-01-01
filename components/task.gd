@@ -5,6 +5,7 @@ extends Node
 ## It never swaps scenes. It asks the FlashbackRunner, through Events.
 
 signal state_changed(new_state: State)
+const SPARKLE := preload("res://components/sparkle.gd")
 enum State { LOCKED, READY, ACTIVE, DONE }
 
 @export var echo: DialogueTrigger   ## optional line that plays in the present after the memory
@@ -39,6 +40,9 @@ func complete() -> void:
 	warmth.light_up()
 	Puff.over(interactable)
 	Audio.play_sfx("light_up")
+	Audio.play_sfx("glitter", -6.0)
+	SPARKLE.burst(get_tree().current_scene, interactable.global_position + Vector3.UP * 0.5)
+	SPARKLE.glitter(interactable)   # stays on, so you can see what is finished
 	Events.task_completed.emit(task_id)
 	if echo:
 		await get_tree().create_timer(1.5).timeout   # let the player see it light up first

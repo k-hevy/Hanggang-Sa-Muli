@@ -62,7 +62,7 @@ func _fits(rect: Rect2i) -> bool:
 
 func _turn() -> void:
 	_turned[_picked] = not _turned[_picked]
-	Audio.play_sfx("ui_click")
+	Audio.play_varied("item_rotate")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -74,25 +74,27 @@ func press(at: Vector2) -> void:
 	for i in ITEMS.size():
 		if not _placed.has(i) and _tray(i).has_point(at):
 			_picked = i
-			Audio.play_sfx("ui_click")
+			Audio.play_varied("item_pick")
 			return
 	var cell := Vector2i(((at - ORIGIN) / CELL).floor())
 	for i: int in _placed:
 		if (_placed[i] as Rect2i).has_point(cell):
 			_placed.erase(i)
 			_picked = i
-			Audio.play_sfx("cloth_fold")
+			Audio.play_varied("item_pick")
 			return
 	var rect := _target(at)
 	if not _fits(rect):
 		_shake = 0.6
+		Audio.play_sfx("item_reject")
 		return
 	_placed[_picked] = rect
-	Audio.play_sfx("cloth_fold")
+	Audio.play_varied("item_place", 0.0, 0.12)
 	pop(at)
 	cheer()
 	if _placed.size() == ITEMS.size():
 		Audio.play_sfx("zipper")
+		get_tree().create_timer(0.4).timeout.connect(Audio.play_sfx.bind("suitcase_close"))
 		help = ""
 		finish()
 		return
@@ -107,6 +109,13 @@ func tick(delta: float) -> void:
 	if right and not _right_was_down:
 		_turn()
 	_right_was_down = right
+	var under := -1
+	for i in ITEMS.size():
+		if not _placed.has(i) and _tray(i).has_point(mouse()):
+			under = i
+	hover(under)
+	if _left <= 10.0 and ceili(_left - delta) < ceili(_left):   # the last ten seconds tick
+		Audio.play_sfx("clock_tick", 0.0, 1.0 if ceili(_left) % 2 == 0 else 0.85)
 	_left -= delta
 	if _left <= 0.0:
 		Audio.play_sfx("taxi_horn")

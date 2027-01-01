@@ -24,6 +24,8 @@ class_name EndingDirector
 @export var hold_time: float = 4.0
 
 var _running := false
+var _home_view: Transform3D   ## where the ending camera was placed in the editor
+var _look: Tween
 
 
 func _ready() -> void:
@@ -63,6 +65,11 @@ func _run() -> void:
 	Audio.play_sfx("knock")
 	await get_tree().create_timer(1.4).timeout
 
+	# watch the door from where the family can look right at you
+	if ending_camera:
+		_home_view = ending_camera.global_transform
+		ending_camera.make_current()
+		DialogueManager.got_dialogue.connect(_look_at_speaker)
 	GameState.set_flag(Flags.DOOR_OPEN)
 	_firecrackers()
 	if ending_camera:   # the whole house turns warm as the family comes in
@@ -74,7 +81,7 @@ func _run() -> void:
 		warm.tween_property(house, "light_color", Color(1.0, 0.72, 0.38), 2.0)
 	for warmth: Warmth in get_tree().get_nodes_in_group(&"warmth"):
 		warmth.light_up()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(3.4).timeout   # let all of them get inside
 	await _say(guests_line)
 	await _say(mistletoe_line)
 
@@ -87,22 +94,37 @@ func _run() -> void:
 	get_tree().change_scene_to_file("res://ui/menus/start_menu.tscn")
 
 
-## Everyone turns to you and waves, then back to Lolo's chair, and we drift over to it.
+## Turns the camera part of the way toward whoever in the family is talking.
+func _look_at_speaker(line: DialogueLine) -> void:
+	var view := _home_view
+	var who: Node3D = null
+	if line.character != "":
+		who = ending_camera.get_parent().get_node("Guests").get_node_or_null(line.character) as Node3D
+	if who:
+		var face := who.global_position + Vector3.UP * 1.35
+		view = view.interpolate_with(view.looking_at(face), 0.65)
+	if _look:
+		_look.kill()
+	var start := ending_camera.global_transform
+	_look = create_tween().set_trans(Tween.TRANS_SINE)
+	_look.tween_method(func(t: float) -> void:
+		ending_camera.global_transform = start.interpolate_with(view, t), 0.0, 1.0, 0.5)
+
+
+## Everyone waves at you, still facing you, and we drift over to Lolo's chair.
 func _final_shot() -> void:
-	ending_camera.make_current()
+	DialogueManager.got_dialogue.disconnect(_look_at_speaker)
+	if _look:
+		_look.kill()
 	for person in ending_camera.get_parent().get_node("Guests").get_children():
 		if not person is Node3D:
 			continue
 		var towards: Vector3 = ending_camera.global_position - person.global_position
-		create_tween().tween_property(person, "rotation:y", atan2(towards.x, towards.z), 0.8)
+		var yaw: float = person.rotation.y + angle_difference(person.rotation.y, atan2(towards.x, towards.z))
+		create_tween().tween_property(person, "rotation:y", yaw, 0.8)
 		for life: IdleLife in person.find_children("*", "IdleLife", true, false):
 			life.wave()
 	await get_tree().create_timer(3.0).timeout
-	for person in ending_camera.get_parent().get_node("Guests").get_children():
-		if person is Node3D:   # they remember who is missing
-			var to_chair: Vector3 = Vector3(-0.8, 0.0, -3.85) - person.global_position
-			var yaw: float = person.rotation.y + angle_difference(person.rotation.y, atan2(to_chair.x, to_chair.z))
-			create_tween().tween_property(person, "rotation:y", yaw, 1.2)
 
 	var start := ending_camera.global_transform
 	var close := Transform3D(Basis(), Vector3(-0.35, 1.45, -2.25)).looking_at(Vector3(-0.8, 0.55, -3.85))

@@ -50,7 +50,7 @@ light_color = Color(0.32623187, 0.3084658, 0.28006762, 1)
 
 [node name="ActivityTrigger" parent="." index="4" unique_id=1355398491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.35)
-prompt_text = "Hang it up"
+prompt_text = "Hang: Lolo's parol"
 
 [node name="MeshInstance3D" parent="ActivityTrigger" index="1" unique_id=2079528267]
 visible = false
@@ -77,7 +77,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.47, -3.85)
 dialogue = ExtResource("2_3x6gf")
 title = "chair"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: Lolo's chair"
 
 [node name="Collision" parent="Examinables/chair" index="0" unique_id=1391387367]
 shape = SubResource("BoxShape3D_xswjo")
@@ -90,7 +90,7 @@ transform = Transform3D(0.8787997, 0.1771971, -0.4430712, -0.19765732, 0.9802711
 dialogue = ExtResource("2_3x6gf")
 title = "photo"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: Lolo's photo"
 
 [node name="Collision" parent="Examinables/photo" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004712403, 0.18, 0)
@@ -107,7 +107,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0, -2.45)
 dialogue = ExtResource("2_3x6gf")
 title = "siblings"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Talk"
+prompt_text = "Talk: Ate and Bunso"
 
 [node name="Collision" parent="Examinables/siblings" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, -0.006250024)
@@ -133,7 +133,7 @@ transform = Transform3D(-0.024432179, 0, 0.9997015, 0, 1, 0, -0.9997015, 0, -0.0
 dialogue = ExtResource("2_3x6gf")
 title = "phone_nanay"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: Video call"
 
 [node name="Collision" parent="Examinables/phone_nanay" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034458578, 0.125, 0.012751982)
@@ -146,11 +146,11 @@ visible = false
 transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)
 
 [node name="food" parent="Examinables" index="4" unique_id=1133743593 instance=ExtResource("3_yxnds")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.017744, 0.66, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.070894, 0.66, 1)
 dialogue = ExtResource("2_3x6gf")
 title = "food"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: The food"
 
 [node name="Collision" parent="Examinables/food" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12499984, -5.9604645e-08)
@@ -167,7 +167,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.670382, 0.6182589, -2.85)
 dialogue = ExtResource("2_3x6gf")
 title = "candle"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: The candle"
 
 [node name="Collision" parent="Examinables/candle" index="0" unique_id=1391387367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1565, 0)
@@ -184,7 +184,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("2_3x6gf")
 title = "banig_lolo"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: Lolo's banig"
 
 [node name="Prop" type="Node3D" parent="Examinables/Pinoy_banig_lolo" index="0" unique_id=819611941]
 script = ExtResource("pinoy")
@@ -196,7 +196,7 @@ script = ExtResource("ex")
 dialogue = ExtResource("2_3x6gf")
 title = "keso_lolo"
 balloon_scene = ExtResource("4_hk5q6")
-prompt_text = "Look"
+prompt_text = "Look: Keso de bola"
 
 [node name="Prop" type="Node3D" parent="Examinables/Pinoy_keso_lolo" index="0" unique_id=1536992432]
 script = ExtResource("pinoy")
@@ -218,16 +218,17 @@ when = 2
 house = NodePath("../House")
 
 [node name="Favor" type="StaticBody3D" parent="." index="13" unique_id=840363514]
-transform = Transform3D(-0.024432179, 0, 0.9997015, 0, 1, 0, -0.9997015, 0, -0.024432179, 2.0080378, 0.5863318, -2.6)
+transform = Transform3D(-0.024432179, 0, 0.9997015, 0, 1, 0, -0.9997015, 0, -0.024432179, 2.0080378, 0.47121376, -2.6)
 script = ExtResource("pickup")
 model_path = "res://assets/kit/props/teddybear.glb"
 size = 0.4
-prompt_text = "Pick up"
+drop_to_surface = false
+prompt_text = "Take: Bunso's bear"
 
 [node name="LoloNote" type="StaticBody3D" parent="." index="14" unique_id=1824751971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.035386, 0.81266654, 4.2054796)
 script = ExtResource("pickup")
-prompt_text = "Read the note"
+prompt_text = "Read: Lolo's note"
 
 [node name="WayHome" parent="." index="15" unique_id=1216107989 instance=ExtResource("mistle")]
 transform = Transform3D(-6.8313617e-09, -0.15628333, -0.8863269, 0.9, -3.934025e-08, 0, -3.874258e-08, -0.8863269, 0.15628333, -3.1939504, 1.5272256, 2.4147177)
